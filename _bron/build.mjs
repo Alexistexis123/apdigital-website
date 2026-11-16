@@ -414,11 +414,14 @@ const AI_STROOK = `<div class="ai-strook">${['Google-posities', 'Search Console'
 // Maandpakketten = lijn A uit de vault (Areas/AP Digital/aanbod.md), vastgesteld door Alex op 11-11-2026: €299 / €499 / €799 per maand.
 // Alleen wat daar als vastgesteld staat. Het klantdashboard met eigen login staat sinds 13-11-2026 als onderdeel van elk pakket op de
 // site (go Alex 13-11). Het bestaat nog niet: geen schermbeeld en geen loginlink tonen tot het er is.
-// Nog open bij Alex en daarom ongewijzigd gelaten: pakketnamen (Basis, Groei, Vol), excl. btw, minimaal 3 maanden, "5 AI's", gratis check binnen 5 werkdagen.
+// Nog open bij Alex en daarom ongewijzigd gelaten: pakketnamen (Basis, Groei, Vol), "5 AI's", gratis check binnen 5 werkdagen.
+// Looptijd (besluit Alex 16-11-2026, voorwaarden 1.4 art. 4.8 en 4.9): geen minimale looptijd, per maand opzegbaar; nulmeting €295 gratis
+// als je minstens 3 maanden blijft, eerder stoppen = €295. Maandoverleg tot 30 minuten bij alle drie (art. 5.7).
+const OVERLEG = 'Elke maand een overleg als je dat wilt, telefonisch of als meeting (tot 30 minuten)'
 const MAANDPAKKETTEN = [
-  { naam: 'Basis', prijs: '299', kop: 'Je weet waar je staat.', tekst: 'Elke maand gemeten en verbeterd, met tot 8 pagina\'s per maand.', punten: ['Tot 8 pagina\'s per maand, nieuw of verbeterd', '15 klantvragen gevolgd in Google en AI'] },
-  { naam: 'Groei', prijs: '499', uitgelicht: true, kop: 'Elke maand een stap vooruit.', tekst: 'Meer pagina\'s, meer klantvragen en we houden je concurrenten in de gaten.', punten: ['Tot 15 pagina\'s per maand, nieuw of verbeterd', '30 klantvragen gevolgd in Google en AI', 'We volgen je concurrenten', 'Elk kwartaal een gesprek'] },
-  { naam: 'Vol', prijs: '799', kop: 'Hard groeien.', tekst: 'De meeste pagina\'s en de meeste gevolgde klantvragen.', punten: ['Tot 30 pagina\'s per maand, nieuw of verbeterd', '60 klantvragen gevolgd in Google en AI', 'We volgen je concurrenten', 'Elk kwartaal een gesprek'] },
+  { naam: 'Basis', prijs: '299', kop: 'Je weet waar je staat.', tekst: 'Elke maand gemeten en verbeterd, met tot 8 pagina\'s per maand.', punten: ['Tot 8 pagina\'s per maand, nieuw of verbeterd', '15 klantvragen gevolgd in Google en AI', OVERLEG] },
+  { naam: 'Groei', prijs: '499', uitgelicht: true, kop: 'Elke maand een stap vooruit.', tekst: 'Meer pagina\'s, meer klantvragen en we houden je concurrenten in de gaten.', punten: ['Tot 15 pagina\'s per maand, nieuw of verbeterd', '30 klantvragen gevolgd in Google en AI', 'We volgen je concurrenten', OVERLEG, 'Elk kwartaal een gesprek'] },
+  { naam: 'Vol', prijs: '799', kop: 'Hard groeien.', tekst: 'De meeste pagina\'s en de meeste gevolgde klantvragen.', punten: ['Tot 30 pagina\'s per maand, nieuw of verbeterd', '60 klantvragen gevolgd in Google en AI', 'We volgen je concurrenten', OVERLEG, 'Elk kwartaal een gesprek'] },
 ]
 const IN_ELK_PAKKET = ['Klantdashboard met eigen login: je ziet zelf hoe je vindbaar bent in Google en AI, je reviews, wat we deden en wat het opleverde', 'Elke maand gemeten in Google en AI', 'Maandelijkse technische controle van je site', 'Zoekwoord- en vragenonderzoek', 'Google-bedrijfsprofiel bijhouden', 'Reviewbeheer: een reviewlink en een kant-en-klaar berichtje dat je zelf verstuurt', 'Wij schrijven de antwoorden op je reviews']
 const pakketKaarten = ({ kort = false, hosting = false } = {}) => `
@@ -431,7 +434,7 @@ const pakketKaarten = ({ kort = false, hosting = false } = {}) => `
   <a class="${p.uitgelicht ? 'knop' : 'knop-2'}" href="${CHECK}?pakket=${p.naam}">Begin met de gratis check</a>
 </div>`).join('')}</div>
 <div class="aanbod-grens" data-reveal><h3>In elk pakket</h3><ul class="vinklijst">${IN_ELK_PAKKET.map(x => `<li>${x}</li>`).join('')}</ul></div>
-<p class="mp-onder">Prijzen per maand, excl. btw. Bij de start doen we een nulmeting ter waarde van €295, gratis als je 3 maanden afneemt, en zetten we eenmalig je bedrijfsgegevens goed in de gidsen (Google, Bing, Apple Kaarten en enkele Nederlandse gidsen). Minimaal 3 maanden, daarna per maand opzegbaar.${hosting ? ` Staat je website bij ons, dan zit <a class="tekst-link" href="/onderhoud-en-hosting">${onlineHouden.naam}</a> bij elk maandpakket in. Zie <a class="tekst-link" href="#grens">wat er wel en niet onder valt</a>.` : ''}</p>`
+<p class="mp-onder">Prijzen per maand, excl. btw. Bij de start doen we een nulmeting ter waarde van €295 en zetten we eenmalig je bedrijfsgegevens goed in de gidsen (Google, Bing, Apple Kaarten en enkele Nederlandse gidsen). Geen minimale looptijd: je kunt elke maand opzeggen. Blijf je minstens 3 maanden, dan is de nulmeting gratis. Stop je eerder, dan rekenen we de €295.${hosting ? ` Staat je website bij ons, dan zit <a class="tekst-link" href="/onderhoud-en-hosting">${onlineHouden.naam}</a> bij elk maandpakket in. Zie <a class="tekst-link" href="#grens">wat er wel en niet onder valt</a>.` : ''}</p>`
 
 const GRENS = [
   ['Geen garantie op posities', 'Google en de AI\'s bepalen zelf wie ze laten zien. Wat we wel beloven: elke maand meten, verbeteren en laten zien wat het deed.'],
@@ -440,7 +443,7 @@ const GRENS = [
   ['Niet in het pakket', 'Linkbuilding, socialposts en advertentiebeheer zitten er niet in.'],
   [`${onlineHouden.naam} zit erbij in`, `Je betaalt geen ${onlineHouden.prijs} per maand voor <a class="tekst-link" href="/onderhoud-en-hosting">${onlineHouden.naam}</a> erbovenop. ${IN_PAKKET_GRENS}`],
   ['Nieuwe site of grote verbouwing', 'Valt niet onder het pakket. Daarvoor krijg je een aparte offerte, vóór we beginnen.'],
-  ['Minimaal 3 maanden', 'Vindbaarheid groeit niet in een week. Daarom minimaal 3 maanden, daarna per maand opzegbaar.'],
+  ['Per maand opzegbaar', 'Geen minimale looptijd, je zegt op met een maand opzegtermijn. Blijf je minstens 3 maanden, dan is de nulmeting gratis. Stop je eerder, dan rekenen we de €295. Alleen bij de actie met de gratis Startsite leg je het pakket een jaar vast.'],
 ]
 const grensBlok = `
 <div class="mp-grens" data-reveal>
@@ -576,13 +579,13 @@ ${ctaCheck}
 // ---------- TAK 1: VINDBAAR IN GOOGLE EN AI ----------
 const t1Faq = [
   ['Waarom zou ik in AI\'s willen staan?', 'Omdat je klanten het daar ook vragen. Wie ChatGPT of Google vraagt om een goede installateur of kapper in de buurt, krijgt een paar namen. Wij zorgen dat de jouwe daar een eerlijke kans maakt.'],
-  ['Hoe snel zie ik verschil?', 'Google en de AI\'s hebben tijd nodig om veranderingen op te pikken. Reken op een paar maanden. Daarom meten we elke maand en starten we met minimaal 3 maanden.'],
+  ['Hoe snel zie ik verschil?', 'Google en de AI\'s hebben tijd nodig om veranderingen op te pikken. Reken op een paar maanden. Daarom meten we elke maand, zodat je ziet wat er verandert.'],
   ['Heb ik een nieuwe website nodig?', 'Niet altijd. Is je site goed genoeg om op te bouwen, dan werken we daarop verder. Is hij dat niet, dan zeggen we dat na de check. Een nieuwe site valt buiten het pakket: daarvoor krijg je een aparte offerte, een Startsite kost €299.'],
   ['Wat krijg ik bij de gratis check?', 'Eén pagina: hoe je nu in Google staat op een paar belangrijke zoektermen, of de 5 AI\'s je noemen als iemand om een bedrijf zoals het jouwe vraagt, en de 3 grootste gaten. Binnen 5 werkdagen in je mailbox, en je zit nergens aan vast.'],
-  ['Kost de nulmeting extra?', 'Niet als je 3 maanden afneemt. De nulmeting bij de start heeft een waarde van €295 en is dan gratis.'],
+  ['Kost de nulmeting extra?', 'Niet als je minstens 3 maanden blijft. De nulmeting bij de start heeft een waarde van €295 en is dan gratis. Stop je eerder, dan rekenen we de €295.'],
   ['Wat staat er in het maandrapport?', 'Twee pagina\'s in gewone taal: waar je nu staat, vorige maand en je doel. Wat we deden en wat we volgende maand gaan doen.'],
   ['Wat zie ik in het klantdashboard?', 'Je krijgt een eigen login. Daar zie je zelf hoe je vindbaar bent in Google en AI, je reviews, wat we deden en wat het opleverde.'],
-  ['Kan ik opzeggen?', 'Na de eerste 3 maanden kun je per maand opzeggen.'],
+  ['Kan ik opzeggen?', 'Ja, elke maand, met een maand opzegtermijn. Er is geen minimale looptijd. Alleen bij de actie met de gratis Startsite leg je het pakket een jaar vast.'],
 ]
 const tak1 = pagina({
   pad: T1,
@@ -1269,7 +1272,7 @@ const FIXES = [
   [/Ja\. Je krijgt de bronbestanden, hosting en domein op jouw naam\. Je zit nergens aan vast en kan altijd wisselen\./g, 'Ja, na volledige betaling is de site van jou. Stop je met ons, dan leveren we op verzoek binnen 14 dagen de bestanden aan. Je zit nergens aan vast en kan altijd wisselen.', 'gelijk met voorwaarden art. 7 v1.2'],
   [/Bij ons altijd, ja\. Je site is van jou\. Wij geven toegang tot hosting, domein en bronbestanden zodat je nooit vastzit aan ons\./g, 'Ja. Na volledige betaling is je site van jou. Stop je met ons, dan leveren we op verzoek binnen 14 dagen de bestanden aan, zodat je nooit vastzit aan ons.', 'gelijk met voorwaarden art. 7 v1.2'],
   // Komt alleen voor in voorwaarden.html.
-  [/<div class="updated">Versie 1\.0, 4 mei 2026<\/div>/g, '<div class="updated">Versie 1.3, 11 november 2026</div>', 'voorwaarden v1.3 (lijn B, ter goedkeuring Alex; v1.2 was go Alex 10-11)'],
+  [/<div class="updated">Versie 1\.0, 4 mei 2026<\/div>/g, '<div class="updated">Versie 1.4, 16 november 2026</div>', 'voorwaarden v1.4 (go Alex 16-11-2026 "Meteen live")'],
   [/\s*[—–]\s*/g, ', ', 'geen em-dashes'],
 ]
 const FIX_LOG = {}
@@ -1317,13 +1320,11 @@ const MAANDKAARTEN_OUD = `<h2>Een maandbedrag mag, het hoeft niet</h2>
     <a class="btn btn-ghost" href="${T1}#pakketten">${OOK_KNOP}</a>
   </div>`
 const PAGINA_FIXES = {
-  // Voorwaarden versie 1.3 (juridisch, ter goedkeuring Alex bij de live-go). Alleen de pakketnamen, prijzen en termijnen die botsen
-  // met lijn B. Niet aangeraakt: betaalwijze, opzegtermijn, de 7 dagen na oplevering, artikel 8 (hosting en domein).
+  // Voorwaarden versie 1.4 (go Alex 16-11-2026, letterlijk "Meteen live", bewust zonder jurist). Bron: vault
+  // Areas/AP Digital/voorwaarden-1.4-concept.md. De hele tekst staat in _bron/voorwaarden-1.4.html en vervangt artikel 1 t/m 14.
+  // Dat bestand is ook de bron voor de PDF in apdigital/offerte-sjabloon/.
   'voorwaarden.html': [
-    [`Prijzen op de website (Starter €299, Groei €499, Premium €999) zijn richtprijzen voor standaard pakketten.`, `Prijzen op de website (Startsite €299, Website €595, Bedrijfssite €1.250, Maatwerk vanaf €2.500) zijn richtprijzen voor standaard pakketten.`, 'art. 3: pakketnamen en prijzen lijn B'],
-    [`<li><strong>Starter:</strong> binnen 7 dagen, vaak sneller</li>`, `<li><strong>Startsite:</strong> binnen 2 dagen</li>`, 'art. 5: termijnen lijn B'],
-    [`<li><strong>Groei:</strong> 7 tot 14 dagen</li>`, `<li><strong>Website:</strong> binnen 7 dagen</li>`, 'art. 5: termijnen lijn B'],
-    [`<li><strong>Premium:</strong> 2 tot 8 weken, afhankelijk van complexiteit</li>`, `<li><strong>Bedrijfssite:</strong> binnen 14 dagen</li>\n        <li><strong>Maatwerk:</strong> in overleg</li>`, 'art. 5: termijnen lijn B'],
+    [/<h2>1\. Definities<\/h2>[\s\S]*?<h2>14\. Contact<\/h2>[\s\S]*?<\/ul>/, readFileSync(join(D, 'voorwaarden-1.4.html'), 'utf8').trim(), 'voorwaarden v1.4, artikel 1 t/m 14 (go Alex 16-11-2026)'],
   ],
   'onderhoud-en-hosting.html': [
     [`Eén vast bedrag voor hosting, domein, back-ups, updates en kleine wijzigingen.`, `Eén vast bedrag van €49 per maand voor ${onlineHouden.inhoud}.`, 'Online houden €49, domein niet in het bedrag'],
