@@ -101,6 +101,8 @@
     { "source": "/clevair", "destination": "https://clevair-backup.vercel.app/clevair" },
     { "source": "/clevair/:path*", "destination": "https://clevair-backup.vercel.app/clevair/:path*" },
     { "source": "/loca", "destination": "https://restaurant-loca-demo.vercel.app/" },
-    { "source": "/loca/:path*", "destination": "https://restaurant-loca-demo.vercel.app/:path*" }
+    { "source": "/loca/:path*", "destination": "https://restaurant-loca-demo.vercel.app/:path*" },
+    { "source": "/t-eijnde", "destination": "https://t-eijnde-demo.vercel.app/" },
+    { "source": "/t-eijnde/:path*", "destination": "https://t-eijnde-demo.vercel.app/:path*" }
   ]
 }
