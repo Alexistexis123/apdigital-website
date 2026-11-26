@@ -414,14 +414,15 @@ const AI_STROOK = `<div class="ai-strook">${['Google-posities', 'Search Console'
 // Maandpakketten = lijn A uit de vault (Areas/AP Digital/aanbod.md), vastgesteld door Alex op 11-11-2026: €299 / €499 / €799 per maand.
 // Alleen wat daar als vastgesteld staat. Het klantdashboard met eigen login staat sinds 13-11-2026 als onderdeel van elk pakket op de
 // site (go Alex 13-11). Het bestaat nog niet: geen schermbeeld en geen loginlink tonen tot het er is.
-// Nog open bij Alex en daarom ongewijzigd gelaten: pakketnamen (Basis, Groei, Vol), "5 AI's", gratis check binnen 5 werkdagen.
+// Pakketnamen Basis, Groei, Compleet: gekozen door Alex op 26-11-2026 (aanbod.md punt 12).
+// Nog open bij Alex en daarom ongewijzigd gelaten: "5 AI's", gratis check binnen 5 werkdagen.
 // Looptijd (besluit Alex 16-11-2026, voorwaarden 1.4 art. 4.8 en 4.9): geen minimale looptijd, per maand opzegbaar; nulmeting €295 gratis
 // als je minstens 3 maanden blijft, eerder stoppen = €295. Maandoverleg tot 30 minuten bij alle drie (art. 5.7).
 const OVERLEG = 'Elke maand een overleg als je dat wilt, telefonisch of als meeting (tot 30 minuten)'
 const MAANDPAKKETTEN = [
   { naam: 'Basis', prijs: '299', kop: 'Je weet waar je staat.', tekst: 'Elke maand gemeten en verbeterd, met tot 8 pagina\'s per maand.', punten: ['Tot 8 pagina\'s per maand, nieuw of verbeterd', '15 klantvragen gevolgd in Google en AI', OVERLEG] },
   { naam: 'Groei', prijs: '499', uitgelicht: true, kop: 'Elke maand een stap vooruit.', tekst: 'Meer pagina\'s, meer klantvragen en we houden je concurrenten in de gaten.', punten: ['Tot 15 pagina\'s per maand, nieuw of verbeterd', '30 klantvragen gevolgd in Google en AI', 'We volgen je concurrenten', OVERLEG, 'Elk kwartaal een gesprek'] },
-  { naam: 'Vol', prijs: '799', kop: 'Hard groeien.', tekst: 'De meeste pagina\'s en de meeste gevolgde klantvragen.', punten: ['Tot 30 pagina\'s per maand, nieuw of verbeterd', '60 klantvragen gevolgd in Google en AI', 'We volgen je concurrenten', OVERLEG, 'Elk kwartaal een gesprek'] },
+  { naam: 'Compleet', prijs: '799', kop: 'Hard groeien.', tekst: 'De meeste pagina\'s en de meeste gevolgde klantvragen.', punten: ['Tot 30 pagina\'s per maand, nieuw of verbeterd', '60 klantvragen gevolgd in Google en AI', 'We volgen je concurrenten', OVERLEG, 'Elk kwartaal een gesprek'] },
 ]
 const IN_ELK_PAKKET = ['Klantdashboard met eigen login: je ziet zelf hoe je vindbaar bent in Google en AI, je reviews, wat we deden en wat het opleverde', 'Elke maand gemeten in Google en AI', 'Maandelijkse technische controle van je site', 'Zoekwoord- en vragenonderzoek', 'Google-bedrijfsprofiel bijhouden', 'Reviewbeheer: een reviewlink en een kant-en-klaar berichtje dat je zelf verstuurt', 'Wij schrijven de antwoorden op je reviews']
 const pakketKaarten = ({ kort = false, hosting = false } = {}) => `
