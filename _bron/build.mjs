@@ -804,7 +804,7 @@ function oudePagina(f, { pad, actief }) {
 }
 
 // ---------- VERVALLEN PAGINA'S: 301 EN LINKS (besluit Alex 07-12-2026) ----------
-// Elke vervallen pagina krijgt een 301 naar de beste van de vijf nieuwe pagina's, ook met .html en met een slash erachter.
+// Elke vervallen pagina krijgt een 301 naar de beste van de vijf nieuwe pagina's (.html en slash erachter komen via de 308 van Vercel).
 // De bouw schrijft deze lijst zelf in vercel.json (de overige redirects en rewrites blijven staan).
 const VERVALLEN = {
   portfolio: '/werk', 'case-casa5': '/werk', 'case-marketing-fit': '/werk', 'bb-websites': '/werk', 'case-rubens': '/werk', 'case-devide': '/werk',
@@ -914,9 +914,11 @@ if (dood) throw new Error(`${dood} dode interne links`)
 
 // 301's in vercel.json: de oude lijst behouden, behalve wat hier opnieuw wordt gezet.
 const vc = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'))
+// Alleen /x: Vercel stuurt /x.html en /x/ zelf eerst met 308 naar /x (cleanUrls, trailingSlash false), daarna volgt deze 301.
+// Een eigen regel voor /x.html of /x/ raakt nooit (gemeten op de preview, 07-12-2026). Oude varianten worden wel opgeruimd.
 const nieuwBron = new Set(Object.keys(VERVALLEN).flatMap(s => [`/${s}`, `/${s}.html`, `/${s}/`]))
 const behouden = vc.redirects.filter(r => !nieuwBron.has(r.source))
-vc.redirects = [...behouden, ...Object.entries(VERVALLEN).flatMap(([s, d]) => [`/${s}`, `/${s}.html`, `/${s}/`].map(source => ({ source, destination: d, statusCode: 301 })))]
+vc.redirects = [...behouden, ...Object.entries(VERVALLEN).map(([s, d]) => ({ source: `/${s}`, destination: d, statusCode: 301 }))]
 writeFileSync(join(ROOT, 'vercel.json'), JSON.stringify(vc, null, 2).replace(/\{\n\s+("source"[^}]*?)\n\s+\}/g, (m, b) => '{ ' + b.replace(/\n\s+/g, ' ') + ' }') + '\n')
 
 // Sitemap: de vijf pagina's, de stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden.
