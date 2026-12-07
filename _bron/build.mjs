@@ -347,7 +347,7 @@ const ICO2 = {
   apps: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
   auto: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg>',
 }
-const slot = (kop, tekst, href, knop, metRuit = false) => `
+const slot = (kop, tekst, href, knop, metRuit = true) => `
 <section class="slot${metRuit ? ' met-ruit' : ''}">${metRuit ? ruit() : ''}<div class="wrap" data-in>
   <h2>${kop}</h2>
   ${tekst ? `<p>${tekst}</p>` : ''}
