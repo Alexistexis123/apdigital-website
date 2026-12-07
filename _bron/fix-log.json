@@ -1,244 +1,146 @@
 {
- "websites-laten-maken-alkmaar.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-almere.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-amersfoort.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-amstelveen.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-amsterdam.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-apeldoorn.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-arnhem.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-breda.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-den-bosch.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-den-haag.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-doetinchem.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-ede.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-eindhoven.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-groningen.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-hilversum.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-leiden.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-nijmegen.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-oss.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-tiel.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-utrecht.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-veenendaal.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-wageningen.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-zaltbommel.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "websites-laten-maken-zwolle.html": [
-  "1x hosting/domein apart (besluit Alex 05-11)"
- ],
- "blog.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites"
- ],
- "restaurant-websites.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "1x hosting/domein apart (besluit Alex 05-11), hosting is een keuze uit twee, Online houden zit in een maandpakket (besluiten Alex 12-11)",
-  "1x lijn B: geen \"90+\" meer als belofte",
-  "1x lijn B: geen \"90+\" meer als belofte",
-  "1x lijn B: maten lijn B",
-  "2x lijn B: maten lijn B"
- ],
- "bb-websites.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "1x hosting/domein apart (besluit Alex 05-11), hosting is een keuze uit twee, Online houden zit in een maandpakket (besluiten Alex 12-11)",
-  "1x lijn B: geen \"90+\" meer als belofte",
-  "1x lijn B: maten lijn B",
-  "2x lijn B: maten lijn B"
- ],
- "website-redesign.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x Casa 5 staat live op casa5.nl, /casa5 is een 301 (go Alex 13-11)",
-  "1x pijlerpagina Websites",
-  "1x hosting/domein apart (besluit Alex 05-11), hosting is een keuze uit twee, Online houden zit in een maandpakket (besluiten Alex 12-11)",
-  "4x lijn B: geen \"90+\" meer als belofte",
-  "1x lijn B: geen \"90+\" meer als belofte",
-  "1x lijn B: geen \"90+\" meer als belofte",
-  "1x lijn B: herdesign kost hetzelfde als nieuw",
-  "1x lijn B: herdesign kost hetzelfde als nieuw",
-  "2x lijn B: herdesign kost hetzelfde als nieuw; hosting is een keuze uit twee, Online houden zit in een maandpakket (besluiten Alex 12-11)",
-  "2x lijn B: termijnen lijn B"
- ],
- "onderhoud-en-hosting.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x Casa 5 staat live op casa5.nl, /casa5 is een 301 (go Alex 13-11)",
-  "1x pijlerpagina Websites",
-  "1x lijn B: Online houden €49, domein niet in het bedrag",
-  "1x lijn B: Online houden €49, domein niet in het bedrag",
-  "1x lijn B: Brons, Zilver en Goud vervallen",
-  "1x lijn B: vastgesteld is \"back-ups\", niet dagelijks",
-  "1x lijn B: vastgesteld is \"back-ups\", niet dagelijks of binnen een uur",
-  "1x lijn B: geen wijzigingen meer in Online houden, altijd uurtarief (besluit Alex 13-11)",
-  "1x lijn B: geen wijzigingen meer in Online houden, altijd uurtarief (besluit Alex 13-11)",
-  "1x lijn B: domein niet in de €49 (standaardkeuze)",
-  "1x lijn B: domein niet in de €49 (standaardkeuze)",
-  "1x lijn B: Online houden: precies de drie onderdelen",
-  "1x lijn B: Brons, Zilver en Goud vervangen door de keuze uit twee (Online houden €49 of zelf hosten) plus het losse blok over het maandpakket (besluiten Alex 12-11)",
-  "2x lijn B: Online houden €49",
-  "2x lijn B: Brons, Zilver en Goud vervallen",
-  "2x lijn B: oude migratieprijs staat niet in het aanbod, extra werk is uurtarief",
-  "2x lijn B: maandbedrag is een keuze, hosting mag zelf (besluit Alex 12-11)",
-  "2x lijn B: maandbedrag is een keuze, hosting mag zelf, met de grens (besluit Alex 12-11)",
-  "1x lijn B: Brons, Zilver en Goud vervallen"
- ],
- "voorwaarden.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "1x voorwaarden art. 8 (besluit Alex 05-11, ter goedkeuring)",
-  "1x voorwaarden art. 7 v1.2 (go Alex 10-11)",
-  "1x voorwaarden v1.4 (go Alex 16-11-2026 \"Meteen live\")",
-  "1x lijn B: voorwaarden v1.4, artikel 1 t/m 14 (go Alex 16-11-2026)"
- ],
- "privacy.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites"
- ],
- "blog-casa5-in-5-dagen-live.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x Casa 5 staat live op casa5.nl (go Alex 13-11)",
-  "1x pijlerpagina Websites"
- ],
- "blog-moderne-website-vs-oude-website.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "2x lijn B: herdesign kost hetzelfde als nieuw"
- ],
- "blog-restaurant-website-voorbeelden.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "2x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "2x lijn B: maten lijn B"
- ],
- "blog-waarom-lokale-bedrijven-slechte-websites-hebben.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "1x lijn B: maten lijn B",
-  "3x lijn B: maten lijn B",
-  "2x lijn B: Online houden €49",
-  "1x lijn B: termijnen lijn B",
-  "1x lijn B: hosting is een keuze uit twee, Online houden zit in een maandpakket (besluiten Alex 12-11), Online houden €49"
- ],
- "blog-waarom-snelheid-belangrijk-is.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites"
- ],
- "blog-waarom-snelle-websites-meer-aanvragen-opleveren.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites"
- ],
- "blog-wat-kost-een-website-laten-maken.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "1x lijn C, vastgesteld door Alex 13-11",
-  "1x hosting/domein apart (besluit Alex 05-11)",
-  "1x hosting/domein apart (besluit Alex 05-11)",
-  "1x hosting/domein apart (besluit Alex 05-11)",
-  "1x hosting/domein apart (besluit Alex 05-11)",
-  "1x hosting/domein apart (besluit Alex 05-11), maandbedrag is een keuze (besluit Alex 12-11)",
-  "1x gelijk met voorwaarden art. 7 v1.2",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: webshop is Maatwerk; €1.250 is nu de Bedrijfssite",
-  "1x lijn B: koppelingen zijn Maatwerk",
-  "1x lijn B: Brons, Zilver en Goud vervangen door Online houden €49 of een maandpakket; geen verplichting meer (besluit Alex 12-11)",
-  "1x lijn B: zelf hosten met de grens uit voorwaarden art. 8 (besluit Alex 12-11); toegang en handleiding staan niet in art. 8",
-  "1x lijn B: termijnen lijn B",
-  "1x lijn B: termijnen lijn B",
-  "1x lijn B: geen wijzigingen meer in Online houden, altijd uurtarief (besluit Alex 13-11)",
-  "1x lijn B: webshop is Maatwerk; €1.250 is nu de Bedrijfssite"
- ],
- "blog-website-laten-maken-arnhem.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "2x lijn B en lijn C (13-11)",
-  "1x lijn C, vastgesteld door Alex 13-11",
-  "1x hosting/domein apart (besluit Alex 05-11), hosting is een keuze uit twee, Online houden zit in een maandpakket (besluiten Alex 12-11)",
-  "1x hosting/domein apart (besluit Alex 05-11)",
-  "2x gelijk met voorwaarden art. 7 v1.2",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: maatwerk staat nu in de lijst, herdesign kost hetzelfde, apps volgens lijn C",
-  "1x lijn B: termijnen lijn B",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: maten lijn B",
-  "2x lijn B: termijnen lijn B"
- ],
- "blog-website-laten-maken-of-zelf-bouwen.html": [
-  "1x /webshops krijgt een 301 naar /websites-laten-maken",
-  "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
-  "1x pijlerpagina Websites",
-  "1x gelijk met voorwaarden art. 7 v1.2",
-  "1x gelijk met voorwaarden art. 7 v1.2",
-  "1x lijn B: maten lijn B",
-  "1x lijn B: maten lijn B"
- ]
+ "fixes": {
+  "websites-laten-maken-alkmaar.html": [
+   "1x /webshops krijgt een 301 naar /websites-laten-maken",
+   "2x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-almere.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-amersfoort.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-amstelveen.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-amsterdam.html": [
+   "1x /webshops krijgt een 301 naar /websites-laten-maken",
+   "2x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-apeldoorn.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-arnhem.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-breda.html": [
+   "1x /webshops krijgt een 301 naar /websites-laten-maken",
+   "2x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-den-bosch.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-den-haag.html": [
+   "1x /webshops krijgt een 301 naar /websites-laten-maken",
+   "2x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-doetinchem.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-ede.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-eindhoven.html": [
+   "1x /webshops krijgt een 301 naar /websites-laten-maken",
+   "2x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-groningen.html": [
+   "1x /webshops krijgt een 301 naar /websites-laten-maken",
+   "2x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-hilversum.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-leiden.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-nijmegen.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-oss.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-tiel.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-utrecht.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-veenendaal.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-wageningen.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-zaltbommel.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "websites-laten-maken-zwolle.html": [
+   "1x pijlerpagina Websites",
+   "1x hosting/domein apart (besluit Alex 05-11)"
+  ],
+  "voorwaarden.html": [
+   "1x /webshops krijgt een 301 naar /websites-laten-maken",
+   "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
+   "2x pijlerpagina Websites",
+   "1x voorwaarden art. 8 (besluit Alex 05-11, ter goedkeuring)",
+   "1x voorwaarden art. 7 v1.2 (go Alex 10-11)",
+   "1x voorwaarden v1.4 (go Alex 16-11-2026 \"Meteen live\")",
+   "1x lijn B: voorwaarden v1.4, artikel 1 t/m 14 (go Alex 16-11-2026)"
+  ],
+  "privacy.html": [
+   "1x /webshops krijgt een 301 naar /websites-laten-maken",
+   "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
+   "2x pijlerpagina Websites"
+  ]
+ },
+ "herlink": {
+  "websites-laten-maken-alkmaar.html": 3,
+  "websites-laten-maken-almere.html": 2,
+  "websites-laten-maken-amersfoort.html": 2,
+  "websites-laten-maken-amstelveen.html": 3,
+  "websites-laten-maken-amsterdam.html": 3,
+  "websites-laten-maken-apeldoorn.html": 2,
+  "websites-laten-maken-arnhem.html": 3,
+  "websites-laten-maken-breda.html": 3,
+  "websites-laten-maken-den-bosch.html": 3,
+  "websites-laten-maken-den-haag.html": 3,
+  "websites-laten-maken-doetinchem.html": 2,
+  "websites-laten-maken-ede.html": 2,
+  "websites-laten-maken-eindhoven.html": 3,
+  "websites-laten-maken-groningen.html": 3,
+  "websites-laten-maken-hilversum.html": 2,
+  "websites-laten-maken-leiden.html": 2,
+  "websites-laten-maken-nijmegen.html": 3,
+  "websites-laten-maken-oss.html": 2,
+  "websites-laten-maken-tiel.html": 2,
+  "websites-laten-maken-utrecht.html": 2,
+  "websites-laten-maken-veenendaal.html": 2,
+  "websites-laten-maken-wageningen.html": 2,
+  "websites-laten-maken-zaltbommel.html": 2,
+  "websites-laten-maken-zwolle.html": 2
+ }
 }

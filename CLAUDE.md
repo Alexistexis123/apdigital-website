@@ -3,6 +3,17 @@
 Bureau website voor AP Digital (websites, apps en automatisering).  
 Live op **https://apdigital.nl/** — gehost op Vercel, repo: github.com/Alexistexis123/apdigital-website
 
+## Ontwerp v2 (branch clean-v2, 07-12-2026, preview, nog niet live)
+
+Go Alex 07-12-2026. Bron van het ontwerp: `apdigital/website-clean/ontwerp-v2/` (werkmap). Bouwen: `BOUWDATUM=JJJJ-MM-DD node _bron/build.mjs`.
+- Hoofdmenu = alleen Home (logo), Diensten, Prijzen, Werk, Contact. Templates staan in build.mjs (`home`, `diensten`, `prijzen`, `werk`, `contact`, 404).
+- Blijven, niet in het menu: 24 stadspagina's, app-laten-maken-arnhem, privacy, voorwaarden (inhoud zoals hij was, nieuwe kop/voet).
+- Twee stylesheets: `site.css` (fonts + `_bron/css/basis.css` + `_bron/css/v2.css`) voor de vijf pagina's, `inhoud.css` (fonts + basis + `_bron/oud-site.css` zonder oude kop/voet/home-onderdelen, filter `OUD_WEG`) voor de rest. Bron van gedrag: `_bron/site.js` (wordt naar /site.js gekopieerd). Niet met de hand in site.css, inhoud.css, site.js of de .html's werken.
+- Vervallen pagina's staan in `VERVALLEN` in build.mjs: de bouw zet per pagina drie 301's (/x, /x.html, /x/) in vercel.json, wist de oude .html en zet interne links om (`herlink`). De bouw stopt bij een dode interne link of een ontbrekend #anker.
+- Meten: site.js laadt events.js en Clarity pas na de eerste interactie of 3,5 s na load. Contactklikken van vóór dat moment worden na het laden alsnog geteld. Formulier-ids ongewijzigd (Web3Forms).
+- WhatsApp-bolletje rechtsonder op elke pagina; gaat weg als het over een knop of formulierveld valt.
+- home-motion.js/.css zijn weg. De secties hieronder over home-motion, /pakketten en de oude pagina's gelden niet meer voor deze branch.
+
 ## Herstart 11-2026 (branch herstart-bouw, nog niet live)
 
 Alle pagina's komen uit een generator: `node _bron/build.mjs` (vanuit de repo-root). Daarna committen; niet met de hand in de .html's werken.

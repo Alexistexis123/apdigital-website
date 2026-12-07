@@ -1,0 +1,48 @@
+/* Basis voor elke pagina (ontwerp v2, 07-12-2026): kop, voet, WhatsApp-bolletje. Komt in site.css en in inhoud.css. */
+:root{--zwart:#0A0A0A;--vlak:#121212;--wit:#fff;--tekst:rgba(255,255,255,.72);--grijs:#8A8A8A;--geel:#FFD60A;--licht:#F4F3EF;--licht-lijn:#E2E0D8;--inkt:#0A0A0A;--inkt-zacht:#55534D;--breed:1160px;--v2-lijn:#232323;--font:"Geist","Geist Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--font-serif:"Instrument Serif","Instrument Serif Fallback",Georgia,serif}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
+:focus-visible{outline:2px solid var(--geel);outline-offset:3px}
+.skip-link{position:absolute;top:-48px;left:12px;z-index:100;background:var(--geel);color:var(--zwart);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none}
+.skip-link:focus{top:12px}
+
+/* Kop */
+.kop{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--v2-lijn)}
+.kop>.wrap,.voet>.wrap{box-sizing:border-box;width:100%;max-width:var(--breed);margin:0 auto;padding:0 28px}
+.kop>.wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.kop .logo,.voet .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;flex-shrink:0;color:var(--wit);line-height:1.2}
+.kop .logo b,.voet .logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--geel);color:var(--zwart);font-size:14px;font-weight:700;letter-spacing:-.04em}
+.menu{display:flex;gap:28px}
+.menu a{text-decoration:none;color:var(--tekst);font-size:15px;line-height:1.4}
+.menu a:hover,.menu a[aria-current]{color:var(--wit)}
+.menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--geel);text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* Voet: bellen, mail, WhatsApp, KvK, privacy en voorwaarden */
+.voet{border-top:1px solid var(--v2-lijn);padding:56px 0 40px;font-size:15px;line-height:1.6;color:var(--grijs)}
+.voet-boven{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.voet-zin{margin:14px 0 0;color:var(--tekst);font-size:16px}
+.voet-zin .serif{font-family:var(--font-serif);font-style:italic;color:var(--geel)}
+.voet-contact{display:flex;gap:40px;flex-wrap:wrap}
+.voet-contact a{text-decoration:none;color:var(--wit);font-size:17px}
+.voet-contact a:hover{color:var(--geel)}
+.voet-contact small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grijs);margin-bottom:2px}
+.voet-onder{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--v2-lijn);font-size:14px}
+.voet-onder a{color:var(--grijs)}
+.voet-onder a:hover{color:var(--wit)}
+
+/* Zwevend WhatsApp-bolletje, elke pagina. Gaat even weg als het over een knop zou vallen (site.js). */
+.wa-bol{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#161616;border:1px solid #3a3a3a;color:var(--wit);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .2s,transform .2s,border-color .2s}
+.wa-bol svg{width:27px;height:27px;fill:currentColor}
+.wa-bol:hover{border-color:var(--geel)}
+.wa-bol.weg{opacity:0;transform:scale(.85);pointer-events:none}
+
+@media (max-width:760px){
+  .kop>.wrap,.voet>.wrap{padding:0 20px}
+  .kop>.wrap{height:64px}
+  .kop .logo span{display:none}
+  .menu{gap:18px}
+  .voet{padding:48px 0 96px}
+  .voet-contact{gap:24px;flex-direction:column}
+  .wa-bol{right:14px;bottom:14px;width:52px;height:52px}
+}
+@media (prefers-reduced-motion:reduce){.wa-bol{transition:none}}
