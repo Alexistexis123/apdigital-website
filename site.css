@@ -27,23 +27,39 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
 .menu a:hover,.menu a[aria-current]{color:var(--wit)}
 .menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--geel);text-underline-offset:6px;text-decoration-thickness:2px}
 
-/* Voet: bellen, mail, WhatsApp, KvK, privacy en voorwaarden */
-.voet{border-top:1px solid var(--v2-lijn);padding:56px 0 40px;font-size:15px;line-height:1.6;color:var(--grijs)}
-.voet-boven{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.voet-zin{margin:14px 0 0;color:var(--tekst);font-size:16px}
+/* Voet (feedback Alex 07-12, punt 7): vier kolommen plus de rij met stadspagina's. Telefoon: onder elkaar. */
+.voet{border-top:1px solid var(--v2-lijn);padding:64px 0 40px;font-size:15px;line-height:1.6;color:var(--grijs)}
+.voet-boven{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.voet-zin{margin:14px 0 0;color:var(--tekst);font-size:16px;max-width:280px}
 .voet-zin .serif{font-family:var(--font-serif);font-style:italic;color:var(--geel)}
-.voet-contact{display:flex;gap:40px;flex-wrap:wrap}
-.voet-contact a{text-decoration:none;color:var(--wit);font-size:17px}
-.voet-contact a:hover{color:var(--geel)}
-.voet-contact small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grijs);margin-bottom:2px}
-.voet-onder{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--v2-lijn);font-size:14px}
-.voet-onder a{color:var(--grijs)}
-.voet-onder a:hover{color:var(--wit)}
+.voet h2{font-family:var(--font);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--grijs);margin:0 0 14px;line-height:1.4}
+.voet ul{list-style:none;margin:0;padding:0}
+.voet-kol li{margin:0 0 8px}
+.voet a{color:var(--wit);text-decoration:none}
+.voet a:hover{color:var(--geel)}
+.voet-steden{margin-top:48px;padding-top:28px;border-top:1px solid var(--v2-lijn)}
+.voet-steden ul{display:flex;flex-wrap:wrap;gap:6px 18px}
+.voet-steden a{color:var(--tekst);font-size:14px}
+.voet-onder{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--v2-lijn);font-size:14px}
+
+/* Bovenbalk rechts: sterren op Google en WhatsApp (punt 3). Telefoon: alleen ster + cijfer en het icoon. */
+.kop-extra{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.kop-ster{display:inline-flex;align-items:center;gap:6px;color:var(--wit);text-decoration:none;font-size:14px;font-weight:500;border:1px solid #333;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.kop-ster span[aria-hidden]{color:var(--geel)}
+.kop-ster:hover{border-color:var(--geel)}
+.kop-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--geel);color:var(--zwart)}
+.kop-ico svg{width:18px;height:18px;fill:currentColor}
+.kop-ico:hover{background:#ffe04d}
+
+/* Sterrenregel onder de knop van elk slotblok (punt 8) */
+.ster-regel{display:inline-block;font-size:15px;color:var(--grijs);text-decoration:none}
+.ster-regel span{color:var(--geel);letter-spacing:2px;margin-right:4px}
+.ster-regel:hover{color:var(--wit)}
 
 /* Zwevend WhatsApp-bolletje, elke pagina. Gaat even weg als het over een knop zou vallen (site.js). */
-.wa-bol{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .2s,transform .2s,background-color .2s}
+.wa-bol{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--geel);color:var(--zwart);box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .2s,transform .2s,background-color .2s}
 .wa-bol svg{width:28px;height:28px;fill:currentColor}
-.wa-bol:hover{background:#1EBE5A}
+.wa-bol:hover{background:#ffe04d}
 .wa-bol.weg{opacity:0;transform:scale(.85);pointer-events:none}
 
 /* Raster van 64px in zwarte vlakken (bovenkant D, 07-12-2026). Raster en vakjes hangen aan dezelfde laag rond het midden
@@ -58,6 +74,7 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
 .vakjes i.klein{display:none}
 @keyframes op{0%,100%{opacity:.15}50%{opacity:1}}
 
+@media (max-width:1000px){.voet-boven{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
   .ruit>div,.vakjes>div{left:0}
   .vakjes i{display:none}
@@ -65,12 +82,19 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
   .kop>.wrap,.voet>.wrap{padding:0 20px}
   .kop>.wrap{height:64px}
   .kop .logo span{display:none}
-  .menu{gap:18px}
+  .menu{gap:14px}
+  .menu a{font-size:14px}
+  .kop>.wrap{gap:10px}
+  .kop-extra{gap:8px}
+  .kop-lang{display:none}
+  .kop-ster{padding:5px 9px;font-size:13px}
+  .kop-ico{width:32px;height:32px}
   .voet{padding:48px 0 96px}
-  .voet-contact{gap:24px;flex-direction:column}
+  .voet-boven{grid-template-columns:1fr;gap:32px}
   .wa-bol{right:14px;bottom:14px;width:52px;height:52px}
 }
 @media (prefers-reduced-motion:reduce){.wa-bol{transition:none}.vakjes i{animation:none;opacity:.6}}
+@media (max-width:420px){.kop>.wrap{padding:0 14px;gap:8px}.menu{gap:11px}.menu a{font-size:13.5px}.kop-extra{gap:6px}}
 
 /* AP Digital, ontwerp v2 "tussen poespas en kaal" (07-12-2026). Eén bestand. Eén rustige beweging (invliegen), uit bij reduced motion. */
 
@@ -183,8 +207,8 @@ p{color:var(--tekst)}
 
 /* Prijzen */
 .sprong{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
-.sprong a{font-size:15px;text-decoration:none;border:1px solid #333;border-radius:999px;padding:8px 16px;color:var(--wit)}
-.sprong a:hover{border-color:var(--geel)}
+.sprong a{font-size:15px;text-decoration:none;border:1px solid var(--geel);border-radius:999px;padding:8px 16px;color:var(--geel);transition:background-color .15s,color .15s}
+.sprong a:hover{background:var(--geel);color:var(--zwart)}
 .prijsblok{padding:96px 0;border-top:1px solid var(--lijn);scroll-margin-top:72px}
 .licht.prijsblok{border-top:0}
 .prijsblok .kop2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
@@ -332,4 +356,53 @@ p{color:var(--tekst)}
   .werkwijze,.grens dl{grid-template-columns:1fr}
   .grens{padding:22px}
   .faq-item summary{font-size:17px}
+}
+
+/* ---------- Feedbackronde 1 (07-12-2026) ---------- */
+/* Paginakop zonder label erboven */
+.paginakop h1{margin-top:0}
+/* Slotblok: sterrenregel onder de knop (punt 8) */
+.ster-onder{margin:18px auto 0}
+/* Tweede knop: gele rand, bij aanwijzen geel gevuld (punt 15 en 18). De volle gele knop blijft de enige volle. */
+.knop-rand{display:inline-block;border:1px solid var(--geel);color:var(--geel);text-decoration:none;font-weight:600;font-size:16px;padding:14px 26px;border-radius:999px;transition:background-color .15s,color .15s}
+.knop-rand:hover{background:var(--geel);color:var(--zwart)}
+/* Prijzen: kaart Automatiseringen (punt 18) */
+.auto-kaart{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;background:var(--vlak);border:1px solid var(--lijn);border-radius:18px;padding:36px}
+.auto-kaart h3{font-size:20px}
+.auto-kaart ul{list-style:none;margin-top:18px;display:grid;gap:12px}
+.auto-kaart li{font-size:16px;padding-left:18px;position:relative;color:var(--tekst)}
+.auto-kaart li::before{content:'';position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--geel)}
+.auto-prijs{border-left:1px solid var(--lijn);padding-left:36px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.auto-prijs .bedrag{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.auto-prijs p{font-size:15px}
+.auto-prijs .knop-rand{margin-top:auto}
+/* Vragen op een licht vlak */
+.licht .faq-item{border-color:var(--licht-lijn)}
+.licht .faq-item summary{color:var(--inkt)}
+.licht .faq-item summary::after{color:var(--inkt)}
+.licht .faq-item a{color:var(--inkt)}
+/* Werk: twee groepen (punt 19) */
+.groep-kop{padding-top:88px;margin-bottom:8px}
+.case.eerste{border-top:0;padding-top:40px}
+.licht .case{border-color:var(--licht-lijn)}
+.app-los{max-width:440px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--lijn);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.licht .app-los{border-color:var(--licht-lijn)}
+/* Contact: onderste deel licht, grote foto (punt 20) */
+.contact-blok{padding:96px 0 120px}
+.contact-blok .formkaart{border:1px solid var(--licht-lijn)}
+.contact-blok .persoon{border-color:var(--licht-lijn)}
+.contact-blok .persoon .foto{width:100%;height:auto;aspect-ratio:1100/792;border-radius:18px;border:0;object-fit:cover}
+.contact-blok .persoon h2{font-size:28px;color:var(--inkt);margin-top:24px}
+.contact-blok .persoon p{font-size:18px}
+.contact-blok .persoon .over{font-size:18px;line-height:1.6}
+.contact-blok .persoon .over b{color:var(--inkt)}
+.contact-blok .direct a{color:var(--inkt)}
+.contact-blok .direct a:hover{color:var(--inkt);text-decoration:underline;text-decoration-color:var(--geel)}
+.contact-blok .direct small{color:#66635C}
+@media (max-width:760px){
+  .auto-kaart{grid-template-columns:1fr;padding:24px;gap:24px}
+  .auto-prijs{border-left:0;border-top:1px solid var(--lijn);padding:24px 0 0}
+  .groep-kop{padding-top:64px}
+  .case.eerste{padding-top:28px}
+  .contact-blok{padding:64px 0 88px}
 }

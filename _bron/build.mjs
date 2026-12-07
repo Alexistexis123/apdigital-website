@@ -14,7 +14,7 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '9' // cache-buster site.css / inhoud.css / site.js
+const V = '10' // cache-buster site.css / inhoud.css / site.js
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -32,8 +32,8 @@ const MAAT = { d: [1200, 750], dl: [1440, 900], m: [390, 844], ml: [420, 909] }
 const maat = f => {
   if (/postleads-dashboard/.test(f)) return [1440, 961]
   if (/urenapp/.test(f)) return [534, 526]
-  if (/(casa5|florent|herbergen|jacobs|jmc|marketingfit|rhscooter)-d/.test(f)) return MAAT.d
-  if (/(casa5|florent|herbergen|jacobs|marketingfit)-m/.test(f)) return MAAT.m
+  if (/(casa5|florent|herbergen|jacobs|jmc|marketingfit|rhscooter|prijslift)-d/.test(f)) return MAAT.d
+  if (/(casa5|florent|herbergen|jacobs|jmc|marketingfit|rhscooter)-m/.test(f)) return MAAT.m
   if (/-m\.webp|baby|pt-/.test(f)) return MAAT.ml
   return MAAT.dl
 }
@@ -60,22 +60,33 @@ const dienstLd = (naam, beschrijving, pad, extra = {}) => ld({ '@type': 'Service
 // ---------- kop en voet (ontwerp v2, besluit Alex 07-12-2026 "Ja, verder hiermee") ----------
 // Hoofdmenu alleen de vijf pagina's (Home via het logo). Stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden staan niet in het menu.
 const MENU = [['/diensten', 'Diensten', 'diensten'], ['/prijzen', 'Prijzen', 'prijzen'], ['/werk', 'Werk', 'werk'], ['/contact', 'Contact', 'contact']]
+// Google-bedrijfsprofiel (opent de reviews in Google Maps). Reviews: zie REVIEWS hieronder.
+const GOOGLE = 'https://g.page/r/CW935XvUw1JkEBM'
+// Bovenbalk (feedback Alex 07-12, punt 3): sterren "5,0 op Google" plus WhatsApp-knop rechts. Telefoon: alleen ster + cijfer en het icoon.
+// Instagram staat er bewust niet in: @apdigital.nl gaf op 07-12-2026 "Deze pagina is niet beschikbaar" (account weg sinds de Meta-blokkade).
 function kop(actief) {
   return `<a class="skip-link" href="#main">Naar de inhoud</a>
 <header class="kop"><div class="wrap">
   <a class="logo" href="/" aria-label="AP Digital, naar de voorpagina"><b>AP</b><span>AP Digital</span></a>
   <nav class="menu" aria-label="Hoofdmenu">${MENU.map(([h, t, k]) => `<a href="${h}"${actief === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <div class="kop-extra"><a class="kop-ster" href="${GOOGLE}" target="_blank" rel="noopener" aria-label="5,0 sterren op Google, bekijk de reviews"><span aria-hidden="true">★</span> 5,0<span class="kop-lang"> op Google</span></a><a class="kop-ico" href="${WA()}" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht">${WA_ICO}</a></div>
 </div></header>`
 }
 const WA_ICO = '<svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.4-5-3.8-10.5-6.6z"/></svg>'
-// Voet op elke pagina: bellen, mail, WhatsApp, KvK, privacy en voorwaarden (besluit Alex 07-12). Plus het zwevende WhatsApp-bolletje.
+// Voet op elke pagina (feedback Alex 07-12, punt 7): vier kolommen (logo + zin, Diensten, AP Digital, Contact) plus de rij
+// "Website laten maken in" met alle stadspagina's en app-laten-maken-arnhem, zodat die weer een link vanaf de site hebben.
+// Telefoon: alles onder elkaar. Plus het zwevende WhatsApp-bolletje.
 function voet() {
+  const kol = (kop, links) => `<div class="voet-kol"><h2>${kop}</h2><ul>${links.map(([h, t, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a></li>`).join('')}</ul></div>`
   return `<footer class="voet"><div class="wrap">
   <div class="voet-boven">
-    <div><a class="logo" href="/"><b>AP</b><span>AP Digital</span></a><p class="voet-zin">Digitaal werk <span class="serif">dat gewoon werkt.</span></p></div>
-    <div class="voet-contact"><a href="${TEL_HREF}"><small>Bellen</small>${TEL}</a><a href="mailto:${MAIL}"><small>Mail</small>${MAIL}</a><a href="${WA()}" target="_blank" rel="noopener"><small>WhatsApp</small>Stuur een bericht</a></div>
+    <div class="voet-kol voet-merk"><a class="logo" href="/"><b>AP</b><span>AP Digital</span></a><p class="voet-zin">Websites, vindbaarheid en software voor ondernemers, <span class="serif">uit Arnhem.</span></p></div>
+    ${kol('Diensten', [['/diensten#vindbaar', 'Vindbaar in Google en AI'], ['/diensten#websites', 'Websites'], ['/diensten#apps', 'Apps'], ['/diensten#auto', 'Automatiseringen met AI']])}
+    ${kol('AP Digital', [['/prijzen', 'Prijzen'], ['/werk', 'Werk'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/voorwaarden', 'Voorwaarden']])}
+    ${kol('Contact', [[TEL_HREF, `Bel ${TEL}`], [`mailto:${MAIL}`, MAIL], [WA(), 'WhatsApp', true], [GOOGLE, '★ 5,0 op Google', true]])}
   </div>
-  <div class="voet-onder"><span>© 2026 AP Digital · Arnhem · KVK 42080619</span><span><a href="/privacy">Privacy</a> · <a href="/voorwaarden">Voorwaarden</a></span></div>
+  <div class="voet-steden"><h2>Website laten maken in</h2><ul>${steden.map(s => `<li><a href="/${s.slug}">${s.naam}</a></li>`).join('')}<li><a href="/app-laten-maken-arnhem">App laten maken in Arnhem</a></li></ul></div>
+  <div class="voet-onder"><span>© 2026 AP Digital · Arnhem · KVK 42080619</span><span>Digitaal werk dat gewoon werkt.</span></div>
 </div></footer>
 <a class="wa-bol" href="${WA()}" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht">${WA_ICO}</a>`
 }
@@ -95,6 +106,19 @@ function ruit(vakjes = [], klein = []) {
 const HERO_VAKJES = [[-5, 0, 0], [3, 0, 2.2], [9, 2, 1.5], [-11, 4, 4.5], [10, 6, 3]]
 const HERO_KLEIN = [[3, 0, 0], [4, 0, 3]]
 const KOP_VAKJES = [[6, 0, 0], [8, 3, 3]]
+// Grote zwarte vlakken (feedback Alex 07-12, punt 14): 2 vakjes, alleen op de computer, nooit achter tekst. Kolom 9 en -10
+// liggen altijd buiten de inhoud (die loopt tot 552px vanaf het midden), dus daar valt nooit tekst of beeld onder.
+const VAK_RAND = [[9, 1, 0], [-10, 4, 3]]
+// Elk zwart vlak krijgt het raster (punt 14). Lichte vlakken (.licht) blijven licht. Werkt op de gebouwde HTML: een <section>
+// zonder licht en zonder met-ruit krijgt met-ruit en een kaal raster. Vlakken met vakjes zetten dat zelf (ruit(VAK_RAND)).
+function ruitOveral(html) {
+  return html.replace(/<section(\s[^>]*)?>/g, (m, attr = '') => {
+    const cls = (attr.match(/class="([^"]*)"/) || [, ''])[1]
+    if (/\b(licht|met-ruit)\b/.test(cls)) return m
+    const nieuw = /class="/.test(attr) ? attr.replace(/class="([^"]*)"/, (x, c) => `class="${(c + ' met-ruit').trim()}"`) : `${attr} class="met-ruit"`
+    return `<section${nieuw}>${ruit()}`
+  })
+}
 
 // Meten: site.js laadt events.js (Google-tag, Consent Mode, cookiebanner, events) en Clarity pas na de pagina
 // (eerste interactie of 3,5 s na load), zodat mobiel snel blijft. Vercel Analytics blijft gewoon defer.
@@ -189,7 +213,7 @@ const rest = k => perPijler(k).filter(p => !p.top)
 const ctaBand = (titel = 'Benieuwd wat er bij jou <span class="serif">te winnen valt?</span>', tekst = 'In een kennismaking kijken we samen naar je site en je werkdag. Je hoort eerlijk wat zin heeft en wat niet.', href = '/contact') => `
 <section class="sectie smal"><div class="wrap"><div class="cta-band">
   <div><h2>${titel}</h2><p>${tekst}</p></div>
-  <div class="acties"><a class="knop" href="${href}">Plan een gratis kennismaking</a><a class="tel" href="${TEL_HREF}">of bel ${TEL}</a></div>
+  <div class="acties"><a class="knop" href="${href}">Plan een gratis kennismaking</a><a class="tel" href="${TEL_HREF}">of bel ${TEL}</a>${sterRegel}</div>
 </div></div></section>`
 
 const stappen = `
@@ -313,6 +337,8 @@ const REVIEWS = { score: '5,0', aantal: 3, items: [
   ['Top ervaring met APDigital. Duidelijke communicatie, snel geschakeld en het resultaat mag er zijn: professioneel, snel en werkt perfect op desktop en mobiel. Er werd ook goed meegedacht, ze doen meer dan alleen uitvoeren. Aanrader voor iedereen die een betrouwbare partij zoekt voor een nieuwe website.', 'Laisser-faire'],
   ['Fantastische service!', 'Gijs R.'],
 ] }
+// Eén regel sterren onder de knop van elk slotblok (feedback Alex 07-12, punt 8), link naar de reviews op Google.
+const sterRegel = `<a class="ster-regel" href="${GOOGLE}" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> ${REVIEWS.score} op Google, ${REVIEWS.aantal} reviews</a>`
 
 // Grenzen bij een maandpakket (van de vorige /vindbaar-in-google-en-ai). Staan nu onder Prijzen.
 const GRENS = [
@@ -352,6 +378,7 @@ const slot = (kop, tekst, href, knop, metRuit = true) => `
   <h2>${kop}</h2>
   ${tekst ? `<p>${tekst}</p>` : ''}
   <a class="knop" href="${href}">${knop}</a>
+  <p class="ster-onder">${sterRegel}</p>
 </div></section>`
 // Reviews: ingekort, zoals in het ontwerp. Staan echt op Google (REVIEWS hierboven, 5,0 uit 3).
 const reviewsV2 = `
@@ -371,20 +398,20 @@ const home = pagina({
   <div>
     <div class="label">AP Digital · Arnhem</div>
     <h1 style="margin-top:18px">Digitaal werk dat <span class="serif">gewoon werkt.</span></h1>
-    <p class="intro">Websites, apps en automatiseringen voor ondernemers, en we zorgen dat je gevonden wordt in Google en AI.</p>
+    <p class="intro">Jij onderneemt, wij regelen je website, je vindbaarheid en je software.</p>
     <div class="knoppen"><a class="knop" href="/contact">Neem contact op</a><p class="score"><span>★★★★★</span> ${REVIEWS.score} op Google, ${REVIEWS.aantal} reviews</p></div>
   </div>
   <div data-in>${duo('casa5-d.webp', 'casa5-m.webp', 'Website Casa Agosto Azul', { lui: false })}</div>
 </div></section>
 
 <section class="sectie licht"><div class="wrap">
-  <div class="sectie-kop" data-in><div><div class="label">Wat we doen</div><h2>Vier dingen, <span class="serif">uit één hand.</span></h2></div><a class="tekst-link" href="/diensten">Alle diensten →</a></div>
+  <div class="sectie-kop" data-in><div><div class="label">Wat we doen</div><h2>Waar we je <span class="serif">mee helpen</span></h2></div><a class="tekst-link" href="/diensten">Alle diensten →</a></div>
   <div class="tegels"><a class="tegel" href="/diensten#vindbaar" data-in><span class="ico">${ICO2.vindbaar}</span><h3>Vindbaar in Google en AI</h3><p>Elke maand gemeten en verbeterd, zodat klanten je vinden.</p><span class="prijs">vanaf €299 per maand →</span></a><a class="tegel" href="/diensten#websites" data-in><span class="ico">${ICO2.websites}</span><h3>Websites</h3><p>Nieuw of vernieuwd. Snel, goed op mobiel en gebouwd om gevonden te worden.</p><span class="prijs">vanaf €299 →</span></a><a class="tegel" href="/diensten#apps" data-in><span class="ico">${ICO2.apps}</span><h3>Apps</h3><p>Software die past op hoe jouw bedrijf werkt.</p><span class="prijs">vanaf €1.500 →</span></a><a class="tegel" href="/diensten#auto" data-in><span class="ico">${ICO2.auto}</span><h3>Automatiseringen met AI</h3><p>Werk dat elke week terugkomt, loopt vanzelf.</p><span class="prijs">prijs op aanvraag →</span></a></div>
 </div></section>
 
-<section class="sectie met-ruit">${ruit()}<div class="wrap">
-  <div class="sectie-kop" data-in><div><div class="label">Ons werk</div><h2>Echte sites, <span class="serif">echte klanten.</span></h2></div><a class="tekst-link" href="/werk">Bekijk al ons werk →</a></div>
-  <div class="drie"><figure data-in><a href="/werk" class="beeld">${w('rhscooter-d.webp', 'RH Scooter Service')}</a><figcaption><h3>RH Scooter Service</h3><p>Scooterwerkplaats in Arnhem.</p></figcaption></figure><figure data-in><a href="/werk" class="beeld">${w('herbergen-d.webp', 'Her-bergen')}</a><figcaption><h3>Her-bergen</h3><p>Praktijk voor systemische coaching.</p></figcaption></figure><figure data-in><a href="/werk" class="beeld">${w('casa5-d.webp', 'Casa Agosto Azul')}</a><figcaption><h3>Casa Agosto Azul</h3><p>Vakantieappartement in de Algarve.</p></figcaption></figure></div>
+<section class="sectie met-ruit">${ruit(VAK_RAND)}<div class="wrap">
+  <div class="sectie-kop" data-in><div><h2>Ons <span class="serif">werk</span></h2></div><a class="tekst-link" href="/werk">Bekijk al ons werk →</a></div>
+  <div class="drie"><figure data-in><a href="/werk" class="beeld">${w('jacobs-d.webp', 'Website Jacobs Heteren')}</a><figcaption><h3>Jacobs Heteren</h3><p>Verhuisbedrijf in Gelderland.</p></figcaption></figure><figure data-in><a href="/werk" class="beeld">${w('rhscooter-d.webp', 'Website RH Scooter Service')}</a><figcaption><h3>RH Scooter Service</h3><p>Scooterwerkplaats in Arnhem.</p></figcaption></figure><figure data-in><a href="/werk" class="beeld">${w('casa5-d.webp', 'Website Casa Agosto Azul')}</a><figcaption><h3>Casa Agosto Azul</h3><p>Vakantieappartement in de Algarve.</p></figcaption></figure></div>
 </div></section>
 ${reviewsV2}
 ${slot('Even <span class="serif">kennismaken?</span>', 'Vertel kort waar het over gaat. We reageren binnen 1 werkdag, meestal sneller.', '/contact', 'Neem contact op', true)}`,
@@ -399,26 +426,26 @@ const WERKWIJZE = [
   ['We bouwen, jij kijkt mee', 'Je ziet tussendoor wat er staat. Daarna live, en we blijven bereikbaar.'],
 ]
 const dienst = (id, licht, om, ico, kop, intro, punten, prijs, beeld, onder) => `
-<section class="${licht ? 'licht' : ''}"><div class="wrap"><div class="dienst${om ? ' om' : ''}" id="${id}">
+<section class="${licht ? 'licht' : 'met-ruit'}">${licht ? '' : ruit(VAK_RAND)}<div class="wrap"><div class="dienst${om ? ' om' : ''}" id="${id}">
     <div class="tekst" data-in><span class="ico">${ico}</span><h2>${kop}</h2><p class="intro">${intro}</p><ul>${punten.map(p => `<li>${p}</li>`).join('')}</ul><p class="prijs">${prijs}</p></div>
     <figure class="voorbeeld" data-in>${beeld}<figcaption>${onder}</figcaption></figure>
   </div></div></section>`
 const diensten = pagina({
   pad: '/diensten', actief: 'diensten',
   titel: 'Diensten: vindbaar in Google en AI, websites en apps | AP Digital',
-  beschrijving: 'Vindbaar in Google en AI, websites, apps en automatiseringen met AI. Eén aanspreekpunt, die het ook bouwt. AP Digital, Arnhem.',
+  beschrijving: 'Vindbaar in Google en AI, websites, apps en automatiseringen met AI. Eén vaste contactpersoon voor alles. AP Digital, Arnhem.',
   jsonld: [kruimelLd([['Diensten', '/diensten']]), ld({ '@type': 'ItemList', name: 'Diensten van AP Digital', itemListElement: [['Vindbaar in Google en AI', 'vindbaar'], ['Websites', 'websites'], ['Apps', 'apps'], ['Automatiseringen met AI', 'auto']].map(([n, a], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: n, url: `${SITE}/diensten#${a}`, provider: { '@id': `${SITE}/#business` } } })) })],
   body: `
 <section class="paginakop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
-  <div class="label">Diensten</div>
-  <h1 style="margin-top:16px">Vier dingen. <span class="serif">Eén aanspreekpunt</span>, die het ook bouwt.</h1>
+  <h1>Onze <span class="serif">diensten</span></h1>
+  <p class="intro">Je hebt één vaste contactpersoon voor alles.</p>
 </div></section>
 ${dienst('vindbaar', false, false, ICO2.vindbaar, 'Vindbaar in Google en AI', 'Elke maand meten we waar je staat in Google en in de AI\'s, en verbeteren we wat het meeste oplevert.', ['Elke maand gemeten in Google en AI', 'Nieuwe en betere pagina\'s, elke maand', 'Je Google-bedrijfsprofiel en reviews bijgehouden'], 'vanaf €299 per maand', laptop('rhscooter-d.webp', 'RH Scooter Service'), 'Voorbeeld uit ons werk: <b>RH Scooter Service</b>, pagina\'s per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.')}
-${dienst('websites', true, true, ICO2.websites, 'Websites', 'Nieuw of vernieuwd. Een herdesign kost hetzelfde als een nieuwe site.', ['Goed op mobiel, snel en beveiligd', 'Formulier, bel- en WhatsApp-knop', 'Je eigen huisstijl en echte foto\'s'], 'vanaf €299', duo('herbergen-d.webp', 'herbergen-m.webp', 'Her-bergen'), 'Voorbeeld uit ons werk: <b>Her-bergen</b>, rustige site in het Nederlands en Engels, met echte foto\'s.')}
-${dienst('apps', false, false, ICO2.apps, 'Apps', 'Software die past op hoe jouw bedrijf werkt, in plaats van andersom.', ['Binnen een week een werkende eerste versie om op te klikken', 'Werkt op telefoon en computer', 'Beheer per maand hoort erbij'], 'vanaf €1.500', duo('kassa-d.webp', 'kassa-m.webp', 'Kassa'), 'Voorbeeld uit ons werk: <b>Kassa</b>, afrekenen, voorraad tellen en een bestel-advies. Getoond met nepdata.')}
-${dienst('auto', true, true, ICO2.auto, 'Automatiseringen met AI', 'Werk dat elke week terugkomt, laten we automatisch lopen. Jij houdt de controle.', ['Gegevens ophalen en koppelen', 'Mails en rapporten op vaste momenten', 'Een moment waarop jij kijkt of goedkeurt'], 'prijs op aanvraag', laptop('geo-d.webp', 'GEO-monitor'), 'Voorbeeld uit ons werk: <b>GEO-monitor</b>, meet of een bedrijf genoemd wordt als iemand een AI om advies vraagt. Getoond met nepdata.')}
-<section class="sectie" id="werkwijze"><div class="wrap">
-  <div class="sectie-kop" data-in><div><div class="label">Zo werken we</div><h2>Van eerste gesprek <span class="serif">tot live.</span></h2></div></div>
+${dienst('websites', true, true, ICO2.websites, 'Websites', 'Nieuw of vernieuwd. Een herdesign kost hetzelfde als een nieuwe site.', ['Goed op mobiel, snel en beveiligd', 'Formulier, bel- en WhatsApp-knop', 'Je eigen huisstijl en echte foto\'s'], 'vanaf €299', duo('jacobs-d.webp', 'jacobs-m.webp', 'Website Jacobs Heteren'), 'Voorbeeld uit ons werk: <b>Jacobs Heteren</b>, verhuisbedrijf in Gelderland. De offerte-aanvraag staat direct op de voorpagina.')}
+${dienst('apps', false, false, ICO2.apps, 'Apps', 'Software die past op hoe jouw bedrijf werkt, in plaats van andersom.', ['Binnen een week een werkende eerste versie om op te klikken', 'Werkt op telefoon en computer', 'Beheer per maand hoort erbij'], 'vanaf €1.500', duo('moveflow-d.webp', 'moveflow-m.webp', 'MoveFlow met nepdata'), 'Voorbeeld uit ons werk: <b>MoveFlow</b>, planningssysteem voor een verhuisbedrijf. Aanvraag, offerte, planning en werkbon in één dossier per verhuizing. Getoond met nepdata.')}
+${dienst('auto', true, true, ICO2.auto, 'Automatiseringen met AI', 'Werk dat elke week terugkomt, laten we automatisch lopen. Jij houdt de controle.', ['Gegevens ophalen en koppelen', 'Mails en rapporten op vaste momenten', 'Een moment waarop jij kijkt of goedkeurt'], 'prijs op aanvraag', duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Voorbeeld uit ons werk: <b>Dozenrit</b> voor Jacobs Heteren. Haalt de klanten voor de dozenrit uit de planning, zet ze in de snelste route en geeft de chauffeur een werkbon op zijn telefoon. De mail met de tijd per klant staat klaar om te versturen. Getoond met nepdata.')}
+<section class="sectie met-ruit" id="werkwijze">${ruit(VAK_RAND)}<div class="wrap">
+  <div class="sectie-kop" data-in><div><h2>Zo <span class="serif">werken we</span></h2></div></div>
   <ol class="werkwijze">${WERKWIJZE.map(([k, t], i) => `<li data-in><span class="nr">${i + 1}</span><h3>${k}</h3><p>${t}</p></li>`).join('')}</ol>
 </div></section>
 ${slot('Wil je weten <span class="serif">wat het kost?</span>', 'Alle prijzen staan gewoon op de site, excl. btw.', '/prijzen', 'Bekijk de prijzen')}`,
@@ -447,8 +474,7 @@ const prijzen = pagina({
   jsonld: [kruimelLd([['Prijzen', '/prijzen']]), faqLd(PRIJS_FAQ)],
   body: `
 <section class="paginakop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
-  <div class="label">Prijzen</div>
-  <h1 style="margin-top:16px">Prijzen. <span class="serif">Gewoon op de site.</span></h1>
+  <h1>Wat het kost, <span class="serif">vooraf duidelijk.</span></h1>
   <p class="intro">Alle prijzen zijn excl. btw. Kies wat je zoekt:</p>
   <nav class="sprong" aria-label="Naar prijzen per dienst"><a href="#vindbaar">Vindbaar in Google en AI</a><a href="#websites">Websites</a><a href="#apps">Apps</a><a href="#auto">Automatiseringen</a><a href="#vragen">Vragen</a></nav>
 </div></section>
@@ -457,16 +483,22 @@ const prijzen = pagina({
   <div class="maten">${maatV2('Basis', '€299 <small>per maand</small>', 'Je weet waar je staat.', ['Tot 8 pagina\'s per maand, nieuw of verbeterd', '15 klantvragen gevolgd in Google en AI', 'Elke maand overleg als je dat wilt'])}${maatV2('Groei', '€499 <small>per maand</small>', 'Elke maand een stap vooruit.', ['Tot 15 pagina\'s per maand', '30 klantvragen gevolgd', 'We volgen je concurrenten', 'Elk kwartaal een gesprek'])}${maatV2('Compleet', '€799 <small>per maand</small>', 'Hard groeien.', ['Tot 30 pagina\'s per maand', '60 klantvragen gevolgd', 'We volgen je concurrenten', 'Elk kwartaal een gesprek'])}</div>
   <p class="noot">In elk pakket: meting in Google en AI, een technische controle van je site, je Google-bedrijfsprofiel en reviewbeheer, in je eigen dashboard. Staat je site bij ons, dan zit Online houden erbij in. Geen garantie op posities: Google en de AI's bepalen zelf wie ze laten zien.</p>
   <div class="grens" data-in><h3>Wat er wel en niet onder valt</h3><dl>${GRENS_V2.map(([k, t]) => `<div><dt>${k}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
-</div></section><section class="prijsblok" id="websites"><div class="wrap">
+</div></section><section class="prijsblok met-ruit" id="websites">${ruit(VAK_RAND)}<div class="wrap">
   <div class="kop2" data-in><div><div class="label">Eenmalig</div><h2 style="margin-top:10px">Websites</h2></div><p>Nieuw of herdesign, zelfde prijs.</p></div>
   <div class="maten">${maatV2('Startsite', '€299', 'Online in 2 dagen.', ['Tot 3 pagina\'s', 'Teksten, foto\'s en logo lever je zelf aan', 'Vast ontwerp in jouw kleuren', '1 aanpasronde'])}${maatV2('Website', '€595', 'Wij schrijven je teksten.', ['Tot 5 pagina\'s', 'Online in 7 dagen', 'Elke pagina ingesteld op een zoekterm', '2 aanpasrondes'])}${maatV2('Bedrijfssite', '€1.250', 'Een eigen ontwerp, speciaal voor jou.', ['Tot 10 pagina\'s', 'Online in 14 dagen', 'Reviews en projecten in beeld', '3 aanpasrondes'])}${maatV2('Maatwerk', '<small>vanaf</small> €2.500', 'Voor als de site meer moet doen.', ['Webshop, boekingen, betalen of koppelingen', 'Planning in overleg'])}</div><div class="twee">${maatV2('Online houden', '€49 <small>per maand</small>', 'Wij houden je site in de lucht.', ['Hosting', 'Updates', 'Back-ups'], ' aanrader')}${maatV2('Zelf hosten', '€0', 'Je regelt hosting en domein zelf.', ['Wij helpen met het koppelen van je site', 'Updates en back-ups regel je zelf'])}</div>
   <p class="noot">Na de bouw kies je zelf hoe je site online blijft. Wijzigingen na de oplevering doen we tegen uurtarief.</p>
 </div></section><section class="prijsblok licht" id="apps"><div class="wrap">
-  <div class="kop2" data-in><div><div class="label">Vanaf-prijs</div><h2 style="margin-top:10px">Apps</h2></div><p>Het vaste bedrag krijg je na een gratis gesprek op papier, vóór we beginnen.</p></div>
-  <div class="maten">${maatV2('Tool op maat', '<small>vanaf</small> €1.500', 'Eén klus gaat automatisch.', ['Klaar in 1 tot 2 weken', 'Beheer €99 per maand'])}${maatV2('App op maat', '<small>vanaf</small> €5.000', 'Je team logt in en werkt erin.', ['Klaar in 4 tot 6 weken', 'Beheer €249 per maand'])}${maatV2('Software op maat', '<small>vanaf</small> €15.000', 'Alles van je bedrijf op één plek.', ['Planning en beheer in overleg'])}</div>
+  <div class="kop2" data-in><div><div class="label">Software op maat</div><h2 style="margin-top:10px">Apps</h2></div><p>Na een gratis gesprek krijg je een vaste prijs op papier, voordat we beginnen.</p></div>
+  <div class="maten">${maatV2('Tool op maat', '<small>vanaf</small> €1.500', 'Een hulpmiddel voor één taak, zoals een offerte-rekenhulp of een boekingsformulier.', ['Klaar in 1 tot 2 weken', 'Beheer €99 per maand'])}${maatV2('App op maat', '<small>vanaf</small> €5.000', 'Een eigen app waar je team elke dag mee werkt, zoals uren of voorraad.', ['Klaar in 4 tot 6 weken', 'Beheer €249 per maand'])}${maatV2('Software op maat', '<small>vanaf</small> €15.000', 'Je hele bedrijf in één systeem, zoals een klantportaal met planning.', ['Planning en beheer in overleg'])}</div>
   <p class="noot">Wat buiten de afgesproken opdracht valt kost extra, en dat melden we vooraf. Na volledige betaling krijg je de broncode van je eigen app.</p>
-</div></section><section class="prijsblok" id="auto"><div class="wrap"><div class="kop2" data-in><div><div class="label">Op aanvraag</div><h2 style="margin-top:10px">Automatiseringen met AI</h2></div><p>Een automatisering kan heel klein of heel groot zijn, daarom werken we hier zonder pakketten. Na een gratis gesprek krijg je de prijs op papier.</p></div></div></section>
-<section class="prijsblok" id="vragen"><div class="wrap">
+</div></section><section class="prijsblok met-ruit" id="auto">${ruit(VAK_RAND)}<div class="wrap">
+  <div class="kop2" data-in><div><div class="label">Op aanvraag</div><h2 style="margin-top:10px">Automatiseringen met AI</h2></div><p>Een automatisering kan heel klein of heel groot zijn, daarom werken we hier zonder pakketten.</p></div>
+  <div class="auto-kaart" data-in>
+    <div><h3>Voorbeelden van wat we automatiseren</h3><ul><li>Klanten uit je planning in de snelste route zetten, met een werkbon voor de chauffeur. Zoals de Dozenrit die we voor een verhuisbedrijf bouwden.</li><li>Gegevens ophalen en koppelen tussen systemen die nu los staan.</li><li>Mails en rapporten die op vaste momenten klaarstaan, met een moment waarop jij kijkt of goedkeurt.</li></ul></div>
+    <div class="auto-prijs"><div class="bedrag">Prijs na een gratis gesprek</div><p>Je krijgt de prijs op papier, vóór we beginnen.</p><a class="knop-rand" href="/contact?over=automatisering">Vraag een prijs aan</a></div>
+  </div>
+</div></section>
+<section class="prijsblok licht" id="vragen"><div class="wrap">
   <div class="kop2" data-in><div><div class="label">Vragen</div><h2 style="margin-top:10px">Veelgestelde vragen</h2></div><p></p></div>
   <div class="faq">${PRIJS_FAQ.map(([v, a]) => `<details class="faq-item"><summary>${v}</summary><p>${a}</p></details>`).join('')}</div>
 </div></section>
@@ -474,27 +506,52 @@ ${slot('Twijfel je welke <span class="serif">maat past?</span>', 'Vertel wat je 
 })
 
 // ---------- WERK ----------
-const caseV2 = (om, media, soort, naam, tekst, url) => `
-  <div class="case${om ? ' om' : ''}"><div class="media" data-in>${media}</div><div data-in><div class="label">${soort}</div><h2>${naam}</h2><p>${tekst}</p><a class="tekst-link" href="${url}" target="_blank" rel="noopener">Bekijk de site →</a></div></div>`
+// Werk (feedback Alex 07-12, punt 19): twee groepen, websites en software, groot beeld per project, om en om.
+// Keuze Alex 07-12. Websites: Jacobs Heteren, Jacobs Motor Company, Flo-Rent, Prijs Liftservice, RH Scooter, Casa Agosto Azul,
+// Marketing Fit, Her-bergen (lager in de lijst). Software: MoveFlow, Uren-app, AI-cockpit, Kassa, OccasionIQ, Dozenrit.
+// PostLeads erbij (besluit Alex 07-12, eigen product, demo-portaal met nepdata). Bewust niet: Finance-app, demo-sites, Rubens en alles wat op NEE staat.
+// Apps altijd met nepdata.
+const caseV2 = (om, media, soort, naam, tekst, url, eerste = false, linktekst = 'Bekijk de site') => `
+  <div class="case${om ? ' om' : ''}${eerste ? ' eerste' : ''}"><div class="media" data-in>${media}</div><div data-in><div class="label">${soort}</div><h2>${naam}</h2><p>${tekst}</p>${url ? `<a class="tekst-link" href="${url}" target="_blank" rel="noopener">${linktekst} →</a>` : ''}</div></div>`
+const WERK_SITES = [
+  ['jacobs', 'Jacobs Heteren', 'Verhuisbedrijf in Gelderland. Website met de offerte-aanvraag direct op de voorpagina.', 'https://www.jacobsheteren.nl/'],
+  ['jmc', 'Jacobs Motor Company', 'Handel in gebruikte bedrijfswagens en export. Site met de voorraad, die elke nacht vanzelf bijgewerkt wordt, en een aanvraag voor export.', 'https://jacobsmc.eu/'],
+  ['florent', 'Flo-Rent Verhuizingen', 'Verhuisbedrijf uit Heteren. Nieuwe site met een offerte-aanvraag in stappen, zodat mensen hun verhuizing makkelijk doorgeven.', 'https://www.flo-rent.nl/'],
+  ['prijslift', 'Prijs Liftservice', 'Verhuisliften in de regio Arnhem en Nijmegen. Site met een pagina per plaats en het offerteformulier meteen bovenaan.', 'https://prijsliftservice.nl/', true],
+  ['rhscooter', 'RH Scooter Service', 'Scooterwerkplaats in Arnhem. Pagina\'s per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.', 'https://rhscooterservicearnhem.nl/'],
+  ['casa5', 'Casa Agosto Azul', 'Vakantieappartement in de Algarve. Site in vier talen met foto\'s, prijzen en beschikbaarheid, zodat gasten direct kunnen boeken.', 'https://casa5.nl/'],
+  ['marketingfit', 'Marketing Fit', 'Contentstrateeg. WordPress-site met diensten, cases en een duidelijke knop voor een kennismaking.', 'https://marketing-fit.nl/'],
+  ['herbergen', 'Her-bergen', 'Praktijk voor systemische coaching. Rustige, warme site in het Nederlands en Engels, met echte foto\'s in plaats van stockbeeld.', 'https://her-bergen.nl/'],
+]
+const appLos = (f, alt) => `<div class="app-los">${w(f, alt)}</div>`
+const WERK_SOFTWARE = [
+  [duo('moveflow-d.webp', 'moveflow-m.webp', 'MoveFlow met nepdata'), 'App op maat', 'MoveFlow', 'Planningssysteem voor een verhuisbedrijf, gebouwd voor Jacobs Heteren. Aanvraag, offerte, planning en werkbon in één dossier per verhuizing. Getoond met nepdata.'],
+  [laptop('postleads-dashboard.webp', 'PostLeads klantportaal met nepdata', { lui: true }), 'Eigen product', 'PostLeads, leadmachine voor verhuisbedrijven', 'Elke week vanzelf de nieuw verkochte huizen in het gebied van een verhuisbedrijf, met de adreslijst klaar voor de drukker. Het verhuisbedrijf ziet in een eigen portaal wat er in zijn gebied gebeurt.', 'https://www.postleads.nl', 'Bekijk PostLeads'],
+  [appLos('urenapp-registreren.webp', 'Uren-app: uren registreren'), 'App op maat', 'Uren-app', 'Urenregistratie voor Jacobs Heteren. Medewerkers schrijven hun uren op de telefoon, kantoor keurt ze goed.'],
+  [duo('cockpit-d.webp', 'cockpit-m.webp', 'AI-cockpit met nepdata'), 'Software op maat', 'AI-cockpit', 'Eén scherm voor wie meerdere bedrijven runt: taken, mail, agenda en cijfers, met elke ochtend een dagoverzicht. Getoond met nepdata.'],
+  [duo('kassa-d.webp', 'kassa-m.webp', 'Kassa-app met nepdata'), 'App op maat', 'Kassa', 'Kassa- en voorraadapp voor een winkel die ook online verkoopt. Afrekenen, voorraad tellen en een advies voor wat er bij moet. Getoond met nepdata.'],
+  [duo('occasioniq-d.webp', 'occasioniq-m.webp', 'OccasionIQ met een verzonnen voorbeeldauto'), 'App op maat', 'OccasionIQ', 'Inkooptool voor autohandelaren. Per veilingauto een advies: hoeveel je maximaal biedt, wat je eraan overhoudt en hoe snel hij verkoopt. Getoond met een verzonnen voorbeeldauto.'],
+  [duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Automatisering', 'Dozenrit', 'Voor Jacobs Heteren. Haalt de klanten voor de dozenrit uit de planning, zet ze in de snelste route en geeft de chauffeur een werkbon op zijn telefoon. De mail met de tijd per klant staat klaar om te versturen. Getoond met nepdata.'],
+]
 const werk = pagina({
   pad: '/werk', actief: 'werk',
   titel: 'Werk: websites en apps die we bouwden | AP Digital',
-  beschrijving: 'Sites en apps die AP Digital bouwde: RH Scooter Service, Her-bergen, Casa Agosto Azul, Marketing Fit en apps op maat.',
+  beschrijving: 'Websites en software die AP Digital bouwde: Jacobs Heteren, Flo-Rent, Prijs Liftservice, RH Scooter Service, Casa Agosto Azul, MoveFlow en meer.',
   jsonld: [kruimelLd([['Werk', '/werk']])],
   body: `
 <section class="paginakop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
-  <div class="label">Werk</div>
-  <h1 style="margin-top:16px">Wat we <span class="serif">bouwden.</span></h1>
-  <p class="intro">Sites voor klanten en apps die we zelf bouwden.</p>
+  <h1>Ons <span class="serif">werk</span></h1>
+  <p class="intro">Websites voor klanten en software die we bouwden.</p>
+  <nav class="sprong" aria-label="Naar soort werk"><a href="#websites">Websites</a><a href="#software">Software</a></nav>
 </div></section>
-<section><div class="wrap">${caseV2(false, laptop('rhscooter-d.webp', 'Website RH Scooter Service', { lui: false }), 'Website', 'RH Scooter Service', 'Scooterwerkplaats in Arnhem. Pagina\'s per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.', 'https://rhscooterservicearnhem.nl/')}${caseV2(true, duo('herbergen-d.webp', 'herbergen-m.webp', 'Website Her-bergen'), 'Website', 'Her-bergen', 'Praktijk voor systemische coaching. Rustige, warme site in het Nederlands en Engels, met echte foto\'s in plaats van stockbeeld.', 'https://her-bergen.nl/')}${caseV2(false, duo('casa5-d.webp', 'casa5-m.webp', 'Website Casa Agosto Azul'), 'Website', 'Casa Agosto Azul', 'Vakantieappartement in de Algarve. Site in vier talen met foto\'s, prijzen en beschikbaarheid, zodat gasten direct kunnen boeken.', 'https://casa5.nl/')}${caseV2(true, duo('marketingfit-d.webp', 'marketingfit-m.webp', 'Website Marketing Fit'), 'Website', 'Marketing Fit', 'Contentstrateeg. WordPress-site met diensten, cases en een duidelijke knop voor een kennismaking.', 'https://marketing-fit.nl/')}
-  <div class="paar">
-    <figure data-in>${laptop('kassa-d.webp', 'Kassa-app met nepdata')}<figcaption><div class="label">App op maat</div><h2 style="margin-top:10px">Kassa</h2><p>Kassa- en voorraadapp voor een winkel die ook online verkoopt. Getoond met nepdata.</p></figcaption></figure>
-    <figure data-in>${laptop('occasioniq-d.webp', 'OccasionIQ met nepdata')}<figcaption><div class="label">App op maat</div><h2 style="margin-top:10px">OccasionIQ</h2><p>Inkooptool voor autohandelaren: per veilingauto wat je maximaal biedt. Achter inlog, getoond met nepdata.</p></figcaption></figure>
-  </div>
+<section class="licht" id="websites"><div class="wrap">
+  <h2 class="groep-kop">Websites</h2>${WERK_SITES.map(([id, naam, tekst, url, alleenLaptop], i) => caseV2(i % 2 === 1, alleenLaptop ? laptop(`${id}-d.webp`, `Website ${naam}`, { lui: i > 0 }) : duo(`${id}-d.webp`, `${id}-m.webp`, `Website ${naam}`, { lui: i > 0 }), 'Website', naam, tekst, url, i === 0)).join('')}
+</div></section>
+<section class="met-ruit" id="software">${ruit(VAK_RAND)}<div class="wrap">
+  <h2 class="groep-kop">Software</h2>${WERK_SOFTWARE.map(([media, soort, naam, tekst, url, linktekst], i) => caseV2(i % 2 === 1, media, soort, naam, tekst, url || '', i === 0, linktekst)).join('')}
 </div></section>
 ${reviewsV2}
-${slot('Zo iets voor <span class="serif">jouw bedrijf?</span>', '', '/contact', 'Neem contact op')}`,
+${slot('Ook zoiets voor <span class="serif">jouw bedrijf?</span>', '', '/contact', 'Neem contact op')}`,
 })
 
 // ---------- CONTACT ----------
@@ -508,12 +565,11 @@ const contact = pagina({
   jsonld: [ld({ '@type': 'ContactPage', name: 'Contact AP Digital', url: `${SITE}/contact`, about: { '@id': `${SITE}/#business` } }), kruimelLd([['Contact', '/contact']])],
   body: `
 <section class="paginakop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
-  <div class="label">Contact</div>
-  <h1 style="margin-top:16px">Even <span class="serif">kennismaken?</span></h1>
+  <h1>Even <span class="serif">kennismaken?</span></h1>
   <p class="intro">Vertel kort waar het over gaat. We reageren binnen 1 werkdag, meestal sneller.</p>
   <p class="check-zin">Wil je eerst weten hoe je nu in Google en AI staat, vraag dan in je bericht om de gratis check.</p>
 </div></section>
-<section style="padding-bottom:120px"><div class="wrap"><div class="contact">
+<section class="licht contact-blok"><div class="wrap"><div class="contact">
   <div class="formkaart" data-in>
     <form class="form" id="contactForm" novalidate>
       <input type="hidden" id="pakket" name="pakket" value="">
@@ -536,7 +592,7 @@ const contact = pagina({
     </form>
   </div>
   <div data-in>
-    <div class="persoon"><img class="foto" src="/img/alex-1.webp" alt="Alexander Prijs" width="88" height="88" decoding="async" loading="lazy"><h2>Je spreekt met Alexander Prijs</h2><p>Webdesigner en developer, oprichter van AP Digital.</p><p class="over"><b>Van de verhuisvloer naar software op maat.</b> Alex werkt bij Jacobs Heteren, een verhuisbedrijf in de Betuwe. Daar zag hij elke dag waar het werk bleef hangen, dus bouwde hij het zelf: een uren-app, een planningssysteem en een website die aanvragen binnenhaalt. Met AP Digital bouwt hij hetzelfde voor jouw bedrijf.</p></div>
+    <div class="persoon"><img class="foto" src="/img/alex-1.webp" alt="Alexander Prijs" width="1100" height="792" decoding="async" loading="lazy"><h2>Je spreekt met Alexander Prijs</h2><p>Webdesigner en developer, oprichter van AP Digital.</p><p class="over"><b>Van de verhuisvloer naar software op maat.</b> Alex werkt bij Jacobs Heteren, een verhuisbedrijf in de Betuwe. Daar zag hij elke dag waar het werk bleef hangen, dus bouwde hij het zelf: een uren-app, een planningssysteem en een website die aanvragen binnenhaalt. Met AP Digital bouwt hij hetzelfde voor jouw bedrijf.</p></div>
     <div class="direct">
       <a href="${TEL_HREF}"><small>Bellen</small>${TEL}</a>
       <a href="${WA()}" target="_blank" rel="noopener"><small>WhatsApp</small>Stuur een bericht</a>
@@ -559,7 +615,7 @@ const nietGevonden = pagina({
 })
 
 // ---------- STADSPAGINA'S ----------
-const stadVoorbeelden = ['casa5', 'herbergen', 'rhscooter'].map(id => kaart(proj(id), { rustig: true })).join('')
+const stadVoorbeelden = ['casa5', 'jacobs', 'rhscooter'].map(id => kaart(proj(id), { rustig: true })).join('')
 function stadPagina(s) {
   const waTekst = `Hoi AP Digital, ik wil een website laten maken in ${s.naam}.`
   const anderen = steden.filter(x => x.slug !== s.slug)
@@ -608,7 +664,7 @@ function stadPagina(s) {
 ${vindbaarBlok}
 
 <section class="sectie smal"><div class="wrap">
-  <div class="sectie-kop"><div><div class="label">Zo werken we</div><h2 style="margin-top:12px">Van eerste gesprek <span class="serif">tot live.</span></h2></div></div>
+  <div class="sectie-kop"><div><h2>Zo <span class="serif">werken we</span></h2></div></div>
   ${stappen}
 </div></section>
 
@@ -680,7 +736,7 @@ const appArnhem = pagina({
 </div></section>
 
 <section class="sectie smal"><div class="wrap twee">
-  <div><div class="label">Wat we voor je bouwen</div><h2 style="margin:12px 0 16px">De meeste vraag zit in <span class="serif">tools voor binnen.</span></h2><p>Tools die intern tijd besparen of klanten beter bedienen. Ook benieuwd naar een nieuwe site? Kijk dan bij <a class="tekst-link" href="/websites-laten-maken-arnhem">websites laten maken in Arnhem</a> of het <a class="tekst-link" href="/diensten">dienstenoverzicht</a>.</p></div>
+  <div><h2 style="margin:0 0 16px">Apps die we <span class="serif">vaak bouwen</span></h2><p>Tools die intern tijd besparen of klanten beter bedienen. Ook benieuwd naar een nieuwe site? Kijk dan bij <a class="tekst-link" href="/websites-laten-maken-arnhem">websites laten maken in Arnhem</a> of het <a class="tekst-link" href="/diensten">dienstenoverzicht</a>.</p></div>
   <ul class="vinklijst">
     <li>Klantenportaal met eigen login en dossier</li><li>Intern dashboard voor planning of voorraad</li><li>Urenregistratie en werkbonnen</li><li>Offerte- of aanvraagtool met automatische mail</li><li>Boekings- of reserveringssysteem</li><li>Koppeling tussen systemen die nu los staan</li><li>Veilige login en gebruikersrollen</li><li>Hosting, onderhoud en updates</li>
   </ul>
@@ -895,12 +951,13 @@ const pages = {
 }
 for (const s of steden) pages[s.slug + '.html'] = fix(stadPagina(s), s.slug + '.html')
 for (const [f, o] of Object.entries(OUDE_PAGINAS)) pages[f] = oudePagina(f, o)
-for (const f of Object.keys(pages)) pages[f] = herlink(pages[f], f)
+for (const f of Object.keys(pages)) pages[f] = ruitOveral(herlink(pages[f], f))
 
 if (!startsite.meer.includes(KEUZE)) throw new Error('startsite.meer (data.mjs) en KEUZE (build.mjs) lopen uit elkaar')
 const VERBODEN = [/hal(f|ve) uur/i, /een maandpakket vanaf (€299|299 euro) per maand, of je regelt/, /je neemt een maandpakket voor vindbaarheid, of je regelt/, /Hosting en domein regelen we apart, zie/, /Of: vindbaar in Google en AI/]
-// Geen werk voor Jacobs of Floris in beeld (besluit Alex 07-12). De tekst over Jacobs Heteren op stadspagina's mag blijven.
-const GEEN_BEELD = /img\/werk\/(jacobs|florent|jmc|moveflow|urenapp|postleads|cockpit|social|baby|pt-)/
+// Werk voor Jacobs en Floris mag weer in beeld (feedback Alex 07-12, punt 5, 11, 12, 19). Niet in beeld: PostLeads (volgt na
+// brainstorm met Alex), Social Manager, GEO-monitor, SEO-rapportages, Babyapp en PT-app (keuze Alex 07-12: nee).
+const GEEN_BEELD = /img\/werk\/(postleads-stroom|social|geo-|seo-rapport|baby|pt-)/
 let fouten = 0
 for (const [f, html] of Object.entries(pages)) {
   const zichtbaar = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style>[\s\S]*?<\/style>/g, '')
