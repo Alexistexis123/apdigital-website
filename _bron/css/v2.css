@@ -52,6 +52,8 @@ p{color:var(--tekst)}
 .score{margin-top:30px;font-size:15px;color:var(--grijs)}
 .score span{color:var(--geel);letter-spacing:2px}
 .hero-meer{margin-top:28px}
+.knoppen{margin-top:34px;display:flex;gap:18px 24px;align-items:center;flex-wrap:wrap}
+.knoppen .score{margin-top:0}
 
 /* Tegels diensten */
 .tegels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -188,6 +190,7 @@ p{color:var(--tekst)}
   .hero{padding:56px 0 80px}
   .hero .wrap,.dienst,.case,.case.om,.contact,.prijsblok .kop2{grid-template-columns:1fr}
   .hero .wrap{gap:48px}
+  .knoppen .knop{width:100%;text-align:center}
   .dienst{gap:36px;padding:72px 0}
   .dienst.om .tekst,.case.om .media{order:0}
   .case{gap:28px;padding:64px 0}

@@ -41,12 +41,27 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
 .voet-onder a:hover{color:var(--wit)}
 
 /* Zwevend WhatsApp-bolletje, elke pagina. Gaat even weg als het over een knop zou vallen (site.js). */
-.wa-bol{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#161616;border:1px solid #3a3a3a;color:var(--wit);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .2s,transform .2s,border-color .2s}
-.wa-bol svg{width:27px;height:27px;fill:currentColor}
-.wa-bol:hover{border-color:var(--geel)}
+.wa-bol{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .2s,transform .2s,background-color .2s}
+.wa-bol svg{width:28px;height:28px;fill:currentColor}
+.wa-bol:hover{background:#1EBE5A}
 .wa-bol.weg{opacity:0;transform:scale(.85);pointer-events:none}
 
+/* Raster van 64px in zwarte vlakken (bovenkant D, 07-12-2026). Raster en vakjes hangen aan dezelfde laag rond het midden
+   (telefoon: vanaf de linkerrand), zodat een vakje precies in een hokje valt. Vakjes lichten zacht op; stil bij reduced motion. */
+.met-ruit{position:relative;isolation:isolate}
+.met-ruit>:not(.ruit):not(.vakjes){position:relative;z-index:1}
+.ruit,.vakjes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ruit{-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 35%,#000 30%,transparent 80%)}
+.ruit>div,.vakjes>div{position:absolute;top:0;bottom:0;left:50%;width:2560px;margin-left:-1280px}
+.ruit>div{background-image:linear-gradient(#262626 1px,transparent 1px),linear-gradient(90deg,#262626 1px,transparent 1px);background-size:64px 64px}
+.vakjes i{position:absolute;box-sizing:border-box;width:63px;height:63px;left:calc(1280px + 64px*var(--k) + 1px);top:calc(64px*var(--r) + 1px);background:rgba(255,214,10,.07);border:1px solid rgba(255,214,10,.22);animation:op 6s ease-in-out infinite;animation-delay:var(--d)}
+.vakjes i.klein{display:none}
+@keyframes op{0%,100%{opacity:.15}50%{opacity:1}}
+
 @media (max-width:760px){
+  .ruit>div,.vakjes>div{left:0}
+  .vakjes i{display:none}
+  .vakjes i.klein{display:block}
   .kop>.wrap,.voet>.wrap{padding:0 20px}
   .kop>.wrap{height:64px}
   .kop .logo span{display:none}
@@ -55,7 +70,7 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
   .voet-contact{gap:24px;flex-direction:column}
   .wa-bol{right:14px;bottom:14px;width:52px;height:52px}
 }
-@media (prefers-reduced-motion:reduce){.wa-bol{transition:none}}
+@media (prefers-reduced-motion:reduce){.wa-bol{transition:none}.vakjes i{animation:none;opacity:.6}}
 
 /* AP Digital, ontwerp v2 "tussen poespas en kaal" (07-12-2026). Eén bestand. Eén rustige beweging (invliegen), uit bij reduced motion. */
 
@@ -111,6 +126,8 @@ p{color:var(--tekst)}
 .score{margin-top:30px;font-size:15px;color:var(--grijs)}
 .score span{color:var(--geel);letter-spacing:2px}
 .hero-meer{margin-top:28px}
+.knoppen{margin-top:34px;display:flex;gap:18px 24px;align-items:center;flex-wrap:wrap}
+.knoppen .score{margin-top:0}
 
 /* Tegels diensten */
 .tegels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -247,6 +264,7 @@ p{color:var(--tekst)}
   .hero{padding:56px 0 80px}
   .hero .wrap,.dienst,.case,.case.om,.contact,.prijsblok .kop2{grid-template-columns:1fr}
   .hero .wrap{gap:48px}
+  .knoppen .knop{width:100%;text-align:center}
   .dienst{gap:36px;padding:72px 0}
   .dienst.om .tekst,.case.om .media{order:0}
   .case{gap:28px;padding:64px 0}
