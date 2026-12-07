@@ -531,7 +531,7 @@ const WERK_SOFTWARE = [
   [duo('cockpit-d.webp', 'cockpit-m.webp', 'AI-cockpit met nepdata'), 'Software op maat', 'AI-cockpit', 'Eén scherm voor wie meerdere bedrijven runt: taken, mail, agenda en cijfers, met elke ochtend een dagoverzicht. Getoond met nepdata.'],
   [duo('kassa-d.webp', 'kassa-m.webp', 'Kassa-app met nepdata'), 'App op maat', 'Kassa', 'Kassa- en voorraadapp voor een winkel die ook online verkoopt. Afrekenen, voorraad tellen en een advies voor wat er bij moet. Getoond met nepdata.'],
   [duo('occasioniq-d.webp', 'occasioniq-m.webp', 'OccasionIQ met een verzonnen voorbeeldauto'), 'App op maat', 'OccasionIQ', 'Inkooptool voor autohandelaren. Per veilingauto een advies: hoeveel je maximaal biedt, wat je eraan overhoudt en hoe snel hij verkoopt. Getoond met een verzonnen voorbeeldauto.'],
-  [duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Automatisering', 'Dozenrit', 'Voor Jacobs Heteren. Haalt de klanten voor de dozenrit uit de planning, zet ze in de snelste route en geeft de chauffeur een werkbon op zijn telefoon. De mail met de tijd per klant staat klaar om te versturen. Getoond met nepdata.'],
+  [duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Automatisering', 'Dozenrit', 'Gebouwd voor Jacobs Heteren. Haalde de klanten voor de dozenrit uit de planning, zette ze in de snelste route en gaf de chauffeur een werkbon op zijn telefoon, met een mail per klant klaar om te versturen. Zit nu in MoveFlow. Getoond met nepdata.'],
 ]
 const werk = pagina({
   pad: '/werk', actief: 'werk',
