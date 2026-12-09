@@ -50,6 +50,8 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
 .kop-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--geel);color:var(--zwart)}
 .kop-ico svg{width:18px;height:18px;fill:currentColor}
 .kop-ico:hover{background:#ffe04d}
+.kop-ig svg{fill:none;stroke:currentColor;stroke-width:2.2}
+.kop-ig .ig-punt{fill:currentColor;stroke:none}
 
 /* Sterrenregel onder de knop van elk slotblok (punt 8) */
 .ster-regel{display:inline-block;font-size:15px;color:var(--grijs);text-decoration:none}
@@ -95,6 +97,8 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
 }
 @media (prefers-reduced-motion:reduce){.wa-bol{transition:none}.vakjes i{animation:none;opacity:.6}}
 @media (max-width:420px){.kop>.wrap{padding:0 14px;gap:8px}.menu{gap:11px}.menu a{font-size:13.5px}.kop-extra{gap:6px}}
+/* Instagram erbij (09-12-2026): op smalle telefoons alles in de balk iets kleiner, zodat het menu niet volloopt. */
+@media (max-width:460px){.kop>.wrap{gap:6px}.menu{gap:7px}.menu a{font-size:13px}.kop-extra{gap:5px}.kop-ster{padding:4px 7px;font-size:12.5px;gap:4px}.kop-ico{width:28px;height:28px}.kop-ico svg{width:15px;height:15px}}
 
 :root{--zwart: #0A0A0A;
   --paneel: #111111;

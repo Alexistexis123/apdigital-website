@@ -14,7 +14,7 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '12' // cache-buster site.css / inhoud.css / site.js
+const V = '13' // cache-buster site.css / inhoud.css / site.js
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -63,13 +63,15 @@ const MENU = [['/diensten', 'Diensten', 'diensten'], ['/prijzen', 'Prijzen', 'pr
 // Google-bedrijfsprofiel (opent de reviews in Google Maps). Reviews: zie REVIEWS hieronder.
 const GOOGLE = 'https://g.page/r/CW935XvUw1JkEBM'
 // Bovenbalk (feedback Alex 07-12, punt 3): sterren "5,0 op Google" plus WhatsApp-knop rechts. Telefoon: alleen ster + cijfer en het icoon.
-// Instagram staat er bewust niet in: @apdigital.nl gaf op 07-12-2026 "Deze pagina is niet beschikbaar" (account weg sinds de Meta-blokkade).
+// Instagram (09-12-2026, go Alex "Ja, toevoegen"): nieuw account @apdigital_nl (het oude @apdigital.nl is weg sinds de Meta-blokkade). Zelfde gele rondje als WhatsApp.
+const IG = 'https://www.instagram.com/apdigital_nl/'
+const IG_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" class="ig-punt"/></svg>'
 function kop(actief) {
   return `<a class="skip-link" href="#main">Naar de inhoud</a>
 <header class="kop"><div class="wrap">
   <a class="logo" href="/" aria-label="AP Digital, naar de voorpagina"><b>AP</b><span>AP Digital</span></a>
   <nav class="menu" aria-label="Hoofdmenu">${MENU.map(([h, t, k]) => `<a href="${h}"${actief === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-  <div class="kop-extra"><a class="kop-ster" href="${GOOGLE}" target="_blank" rel="noopener" aria-label="5,0 sterren op Google, bekijk de reviews"><span aria-hidden="true">★</span> 5,0<span class="kop-lang"> op Google</span></a><a class="kop-ico" href="${WA()}" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht">${WA_ICO}</a></div>
+  <div class="kop-extra"><a class="kop-ster" href="${GOOGLE}" target="_blank" rel="noopener" aria-label="5,0 sterren op Google, bekijk de reviews"><span aria-hidden="true">★</span> 5,0<span class="kop-lang"> op Google</span></a><a class="kop-ico" href="${WA()}" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht">${WA_ICO}</a><a class="kop-ico kop-ig" href="${IG}" target="_blank" rel="noopener" aria-label="AP Digital op Instagram">${IG_ICO}</a></div>
 </div></header>`
 }
 const WA_ICO = '<svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.4-5-3.8-10.5-6.6z"/></svg>'
