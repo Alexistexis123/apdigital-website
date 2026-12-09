@@ -122,13 +122,9 @@
     { "source": "/kapsalon-miroir/:path*", "destination": "https://kapsalon-miroir.vercel.app/:path*" },
     { "source": "/kamil-klussenbedrijf", "destination": "https://kamil-klussenbedrijf.vercel.app/" },
     { "source": "/kamil-klussenbedrijf/:path*", "destination": "https://kamil-klussenbedrijf.vercel.app/:path*" },
-    { "source": "/cs-schildersbedrijf", "destination": "https://cs-schildersbedrijf.vercel.app/cs-schildersbedrijf" },
-    { "source": "/cs-schildersbedrijf/:path*", "destination": "https://cs-schildersbedrijf.vercel.app/cs-schildersbedrijf/:path*" },
     { "source": "/clevair", "destination": "https://clevair-backup.vercel.app/clevair" },
     { "source": "/clevair/:path*", "destination": "https://clevair-backup.vercel.app/clevair/:path*" },
     { "source": "/loca", "destination": "https://restaurant-loca-demo.vercel.app/" },
-    { "source": "/loca/:path*", "destination": "https://restaurant-loca-demo.vercel.app/:path*" },
-    { "source": "/t-eijnde", "destination": "https://t-eijnde-demo.vercel.app/" },
-    { "source": "/t-eijnde/:path*", "destination": "https://t-eijnde-demo.vercel.app/:path*" }
+    { "source": "/loca/:path*", "destination": "https://restaurant-loca-demo.vercel.app/:path*" }
   ]
 }

@@ -32,9 +32,7 @@ Disallow: /kapper-backstage
 Disallow: /kapsalon-miroir
 Disallow: /kamil-klussenbedrijf
 Disallow: /bijdaanbarbershop
-Disallow: /cs-schildersbedrijf
 Disallow: /loca
-Disallow: /t-eijnde
 
 # Klant-back-up achter pincode (Clevair), nooit indexeren
 Disallow: /clevair
