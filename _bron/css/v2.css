@@ -333,3 +333,5 @@ p{color:var(--tekst)}
 .dienst.om{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .dienst h2{font-size:clamp(30px,3.4vw,41px)}
 @media (max-width:760px){.dienst,.dienst.om{grid-template-columns:1fr;gap:36px}}
+/* Fix overflow /werk 461-760 breed (09-12-2026): de laptopvoet stak 5% buiten de rand en daarmee buiten beeld; hier hoogstens 16px. */
+@media (min-width:461px) and (max-width:760px){.laptop .voet-l{margin:0 max(-5%,-16px)}}
