@@ -116,6 +116,11 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
   .voet-kol li a::after,.voet-steden a::after{content:"";position:absolute;top:calc(50% - 20px);height:40px;left:-4px;right:-4px}
   .voet-steden a::after{left:-9px;right:-9px}
 }
+/* Tikvlakken (09-12-2026, vervolg): "Bekijk de site" in de projectkaarten en de kruimellink op de stadspagina's.
+   Onzichtbaar vlak, niets verschuift; binnen de kaartmarge en zonder buren te raken. */
+.case .link,.case .tekst-link,.kruimel a{position:relative}
+.case .link::after,.case .tekst-link::after{content:"";position:absolute;top:calc(50% - 22px);height:44px;left:-4px;right:-4px}
+.kruimel a::after{content:"";position:absolute;top:calc(50% - 22px);height:44px;left:-8px;right:-7px}
 
 /* AP Digital, ontwerp v2 "tussen poespas en kaal" (07-12-2026). Eén bestand. Eén rustige beweging (invliegen), uit bij reduced motion. */
 
