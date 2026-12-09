@@ -33,7 +33,7 @@ const maat = f => {
   if (/postleads-dashboard/.test(f)) return [1440, 961]
   if (/urenapp/.test(f)) return [534, 526]
   if (/(casa5|florent|herbergen|jacobs|jmc|marketingfit|rhscooter|prijslift)-d/.test(f)) return MAAT.d
-  if (/(casa5|florent|herbergen|jacobs|jmc|marketingfit|rhscooter)-m/.test(f)) return MAAT.m
+  if (/(casa5|florent|herbergen|jacobs|jmc|marketingfit|rhscooter|prijslift)-m/.test(f)) return MAAT.m
   if (/-m\.webp|baby|pt-/.test(f)) return MAAT.ml
   return MAAT.dl
 }
@@ -540,7 +540,7 @@ const WERK_SITES = [
   ['casa5', 'Casa Agosto Azul', 'Vakantieappartement in de Algarve. Site in vier talen met foto\'s, prijzen en beschikbaarheid, zodat gasten direct kunnen boeken.', 'https://casa5.nl/'],
   ['florent', 'Flo-Rent Verhuizingen', 'Verhuisbedrijf uit Heteren. Nieuwe site met een offerte-aanvraag in stappen, zodat mensen hun verhuizing makkelijk doorgeven.', 'https://www.flo-rent.nl/'],
   ['marketingfit', 'Marketing Fit', 'Contentstrateeg. WordPress-site met diensten, cases en een duidelijke knop voor een kennismaking.', 'https://marketing-fit.nl/'],
-  ['prijslift', 'Prijs Liftservice', 'Verhuisliften in de regio Arnhem en Nijmegen. Site met een pagina per plaats en het offerteformulier meteen bovenaan.', 'https://prijsliftservice.nl/', true],
+  ['prijslift', 'Prijs Liftservice', 'Verhuisliften in de regio Arnhem en Nijmegen. Site met een pagina per plaats en het offerteformulier meteen bovenaan.', 'https://prijsliftservice.nl/'],
   ['herbergen', 'Her-bergen', 'Praktijk voor systemische coaching. Rustige, warme site in het Nederlands en Engels, met echte foto\'s in plaats van stockbeeld.', 'https://her-bergen.nl/'],
 ]
 const appLos = (f, alt) => `<div class="app-los">${w(f, alt)}</div>`
