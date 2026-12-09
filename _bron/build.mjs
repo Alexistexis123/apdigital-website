@@ -14,7 +14,7 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '14' // cache-buster site.css / inhoud.css / site.js
+const V = '15' // cache-buster site.css / inhoud.css / site.js
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -985,7 +985,8 @@ for (const [f, html] of Object.entries(pages)) {
   if (/[—–]/.test(zichtbaar)) { console.warn('LET OP: streepje in', f); fouten++ }
   for (const re of VERBODEN) if (re.test(html)) throw new Error(`${f}: oude tekst over hosting en maandpakket staat er nog: ${re}`)
   if (GEEN_BEELD.test(html)) throw new Error(`${f}: beeld van Jacobs- of Floris-werk: ${html.match(GEEN_BEELD)[0]}`)
-  writeFileSync(join(ROOT, f), html)
+  // "excl. btw" nooit over twee regels (09-12-2026, mobiele check): vaste spatie.
+  writeFileSync(join(ROOT, f), html.replace(/excl\. btw/g, 'excl. btw'))
 }
 // Vervallen pagina's weg uit de repo-root (de bron blijft in _bron/oud/).
 for (const slug of Object.keys(VERVALLEN)) { const f = join(ROOT, slug + '.html'); if (existsSync(f)) unlinkSync(f) }

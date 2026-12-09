@@ -102,6 +102,20 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
 /* Smalle telefoons (09-12-2026, fix overflow): onder 380 en 340 breed nog iets kleiner, zodat de balk binnen beeld blijft. */
 @media (max-width:380px){.kop>.wrap{gap:5px}.menu{gap:6px}.menu a{font-size:12px}.kop-ster{padding:4px 6px}}
 @media (max-width:340px){.kop>.wrap{padding:0 10px;gap:4px}.kop .logo b{width:30px;height:30px;font-size:12.5px}.menu{gap:5px}.menu a{font-size:11px}.kop-extra{gap:4px}.kop-ster{padding:3px 5px;font-size:11.5px;gap:3px}.kop-ico{width:26px;height:26px}.kop-ico svg{width:14px;height:14px}}
+/* Tikvlakken (09-12-2026, mobiele check): een onzichtbaar vlak van 44px hoog rond menu, logo, sterren en iconen in de kop,
+   en 40px rond de footerlinks (telefoon en tablet). Het zichtbare ontwerp blijft gelijk; zijwaarts alleen tot de helft van de tussenruimte. */
+.menu a,.kop .logo,.kop-ster,.kop-ico{position:relative}
+.menu a::after,.kop .logo::after,.kop-ster::after,.kop-ico::after{content:"";position:absolute;top:calc(50% - 22px);height:44px;left:-3px;right:-3px}
+.kop .logo::after{left:-6px}
+@media (max-width:340px){.menu a::after,.kop-ster::after,.kop-ico::after{left:-2px;right:-2px}}
+@media (max-width:1024px){
+  .voet-kol li{margin:0 0 4px}
+  .voet-kol li a,.voet-steden a{display:inline-block;position:relative;padding:4px 0}
+  .voet-steden ul{gap:0 18px}
+  .voet-steden a{padding:7px 0}
+  .voet-kol li a::after,.voet-steden a::after{content:"";position:absolute;top:calc(50% - 20px);height:40px;left:-4px;right:-4px}
+  .voet-steden a::after{left:-9px;right:-9px}
+}
 
 /* AP Digital, ontwerp v2 "tussen poespas en kaal" (07-12-2026). Eén bestand. Eén rustige beweging (invliegen), uit bij reduced motion. */
 

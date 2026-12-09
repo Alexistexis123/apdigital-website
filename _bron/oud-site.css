@@ -108,7 +108,7 @@ p { color: var(--tekst); margin: 0 0 1em; }
 .case h3 { margin-bottom: 8px; }
 .case p { font-size: 15.5px; margin-bottom: 14px; }
 .case .gebouwd { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 18px; }
-.case .gebouwd span { font-size: 13px; color: var(--tekst); background: rgba(255,255,255,.05); border-radius: 6px; padding: 3px 9px; }
+.case .gebouwd span { font-size: 14px; color: var(--tekst); background: rgba(255,255,255,.05); border-radius: 6px; padding: 3px 9px; }
 .case .link { margin-top: auto; color: var(--geel); text-decoration: none; font-size: 15px; font-weight: 500; }
 .case .link.stil { color: var(--grijs); font-weight: 400; }
 @media (max-width: 860px) { .cases { grid-template-columns: 1fr; } }
@@ -547,7 +547,7 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 .form .fout input, .form .fout textarea { border-color: #ff8f7d; }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--geel); }
 .form .knop[disabled] { opacity: .7; cursor: wait; }
-.form .klein-tekst { font-size: 13px; color: var(--grijs); margin: 0; }
+.form .klein-tekst { font-size: 14px; color: var(--grijs); margin: 0; }
 .form-success { display: none; text-align: center; padding: 26px 10px; }
 .form-success.visible { display: block; }
 .form-success .vink { width: 52px; height: 52px; border-radius: 50%; background: var(--geel); margin: 0 auto 16px; position: relative; }

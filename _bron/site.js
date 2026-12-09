@@ -28,7 +28,8 @@
   // ---------- 2. WhatsApp-bolletje nooit over een knop ----------
   var bol = document.querySelector('.wa-bol')
   if (bol) {
-    var knoppen = [].slice.call(document.querySelectorAll('.knop, .knop-2, button[type=submit], input:not([type=hidden]):not(.hp), textarea, .wissel-stip'))
+    // Ook de bel-, WhatsApp- en mailregels; op smalle telefoons (onder 360) ook de introzin naast een kop (09-12-2026).
+    var knoppen = [].slice.call(document.querySelectorAll('.knop, .knop-2, button[type=submit], input:not([type=hidden]):not(.hp), textarea, .wissel-stip, .contact-regels a, .direct a' + (innerWidth < 360 ? ', .kop2>p' : '')))
     var bezig = false
     function check() {
       bezig = false
