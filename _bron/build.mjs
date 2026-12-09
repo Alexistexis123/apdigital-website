@@ -14,7 +14,7 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '11' // cache-buster site.css / inhoud.css / site.js
+const V = '12' // cache-buster site.css / inhoud.css / site.js
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -103,12 +103,17 @@ function ruit(vakjes = [], klein = []) {
   return `<div class="ruit" aria-hidden="true"><div></div></div>${v}`
 }
 // Home: 5 vakjes op de computer, op plekken zonder tekst; telefoon 2 vakjes in de lege rand. Paginakoppen: 2, rechts, alleen computer.
-const HERO_VAKJES = [[-5, 0, 0], [3, 0, 2.2], [9, 2, 1.5], [-11, 4, 4.5], [10, 6, 3]]
-const HERO_KLEIN = [[3, 0, 0], [4, 0, 3]]
-const KOP_VAKJES = [[6, 0, 0], [8, 3, 3]]
-// Grote zwarte vlakken (feedback Alex 07-12, punt 14): 2 vakjes, alleen op de computer, nooit achter tekst. Kolom 9 en -10
-// liggen altijd buiten de inhoud (die loopt tot 552px vanaf het midden), dus daar valt nooit tekst of beeld onder.
-const VAK_RAND = [[9, 1, 0], [-10, 4, 3]]
+// Feedback Alex 09-12 (punt 2 en 3): geen vakje meer tegen een beeld, kaart of tekst. Naast de inhoud alleen kolom 10 en -11
+// (minstens 88px van de rand van de inhoud), of rij 0 (boven de inhoud, in de bovenruimte van het vlak).
+const HERO_VAKJES = [[-5, 0, 0], [3, 0, 2.2], [10, 2, 1.5], [-11, 4, 4.5], [10, 6, 3]]
+// Telefoon: kolom 4 en 5 in rij 0, rechts van het label "AP Digital · Arnhem" (kolom 3 kwam er op 7px naast, feedback 09-12).
+const HERO_KLEIN = [[4, 0, 0], [5, 0, 3]]
+// Paginakop: kolom 6 in rij 0 kwam 41px boven de lange kop van /app-laten-maken-arnhem; nu kolom 10 (feedback 09-12).
+const KOP_VAKJES = [[10, 0, 0], [8, 3, 3]]
+// Grote zwarte vlakken (feedback Alex 07-12, punt 14): 2 vakjes, alleen op de computer, nooit achter tekst. Feedback Alex 09-12
+// (punt 2 en 3): kolom 9 en -10 zaten maar 24px van de inhoud en kwamen tegen beelden en kaarten aan. Nu rij 0 (de bovenruimte
+// van het vlak, daar staat nooit inhoud) in kolom 10 en -11 (minstens 88px buiten de inhoud, die loopt tot 552px vanaf het midden).
+const VAK_RAND = [[10, 0, 0], [-11, 0, 3]]
 // Elk zwart vlak krijgt het raster (punt 14). Lichte vlakken (.licht) blijven licht. Werkt op de gebouwde HTML: een <section>
 // zonder licht en zonder met-ruit krijgt met-ruit en een kaal raster. Vlakken met vakjes zetten dat zelf (ruit(VAK_RAND)).
 function ruitOveral(html) {
@@ -210,8 +215,8 @@ const perPijler = k => projecten.filter(p => p.pijler === k)
 const uitgelicht = k => perPijler(k).filter(p => p.top)
 const rest = k => perPijler(k).filter(p => !p.top)
 
-const ctaBand = (titel = 'Benieuwd wat er bij jou <span class="serif">te winnen valt?</span>', tekst = 'In een kennismaking kijken we samen naar je site en je werkdag. Je hoort eerlijk wat zin heeft en wat niet.', href = '/contact') => `
-<section class="sectie smal"><div class="wrap"><div class="cta-band">
+const ctaBand = (titel = 'Benieuwd wat er bij jou <span class="serif">te winnen valt?</span>', tekst = 'In een kennismaking kijken we samen naar je site en je werkdag. Je hoort eerlijk wat zin heeft en wat niet.', href = '/contact', licht = false) => `
+<section class="sectie smal${licht ? ' licht' : ''}"><div class="wrap"><div class="cta-band">
   <div><h2>${titel}</h2><p>${tekst}</p></div>
   <div class="acties"><a class="knop" href="${href}">Plan een gratis kennismaking</a><a class="tel" href="${TEL_HREF}">of bel ${TEL}</a>${sterRegel}</div>
 </div></div></section>`
@@ -364,9 +369,21 @@ const vindbaarBlok = `
 // Opmaak, teksten en beelden 1-op-1 uit apdigital/website-clean/ontwerp-v2/. Toegevoegd op besluit Alex 07-12: FAQ en grenzen
 // onder Prijzen, werkwijze in 4 stappen op Diensten, 3 regels over Alex met foto op Contact, werkend formulier, schema per pagina.
 // Kleine keuzes al gemaakt (Alex 07-12): Groei geen "aanrader"-label, geen werk voor Jacobs/Floris, gratis check één zin.
-const w = (f, alt, { lui = true } = {}) => { const [b, h] = maat(f); return `<img src="/img/werk/${f}" alt="${esc(alt)}" width="${b}" height="${h}" decoding="async"${lui ? ' loading="lazy"' : ''}>` }
+// voorrang = fetchpriority high (het eerste beeld van de banner op home). uitgesteld = het beeld laadt pas na de load van de
+// pagina (site.js zet data-src om), zodat dia 2 en 3 van de banner de snelheid van de pagina niet raken.
+const LEEG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+const w = (f, alt, { lui = true, voorrang = false, uitgesteld = false } = {}) => { const [b, h] = maat(f); const bron = uitgesteld ? `src="${LEEG}" data-src="/img/werk/${f}"` : `src="/img/werk/${f}"`; return `<img ${bron} alt="${esc(alt)}" width="${b}" height="${h}" decoding="async"${lui && !uitgesteld ? ' loading="lazy"' : ''}${voorrang ? ' fetchpriority="high"' : ''}>` }
 const laptop = (f, alt, o) => `<div class="laptop"><div class="scherm">${w(f, alt, o)}</div><div class="voet-l"></div></div>`
-const duo = (d, m, alt, o) => `<div class="duo">${laptop(d, alt, o)}<div class="telefoon">${w(m, alt + ' op de telefoon', o)}</div></div>`
+const duo = (d, m, alt, o = {}) => `<div class="duo">${laptop(d, alt, o)}<div class="telefoon">${w(m, alt + ' op de telefoon', { ...o, voorrang: false })}</div></div>`
+// Home-banner (feedback Alex 09-12, punt 1): drie dia's die elke 5 s wisselen (site.js, deel 5), dezelfde beelden als op Diensten.
+// Label onder het beeld, drie stipjes als knoppen, vegen op de telefoon, stil bij aanwijzen of toetsenbordfocus, en bij reduced
+// motion geen automatische wissel. Alleen dia 1 laadt meteen (fetchpriority high); dia 2 en 3 pas na de load. De dia's liggen
+// op elkaar in één rastercel, dus de hoogte staat vast vanaf het begin (geen verspringen).
+const DIAS = [['jacobs', 'Website', 'Website Jacobs Heteren'], ['moveflow', 'App', 'MoveFlow met nepdata'], ['dozenrit', 'Automatisering', 'Werkbon van de Dozenrit met nepdata']]
+const wissel = `<div class="wissel" data-wissel role="region" aria-roledescription="carrousel" aria-label="Voorbeelden van ons werk">
+    <div class="wissel-dias" aria-live="off">${DIAS.map(([id, soort, alt], i) => `<div class="dia${i ? '' : ' aan'}" role="group" aria-roledescription="dia" aria-label="${i + 1} van ${DIAS.length}: ${soort}"${i ? ' aria-hidden="true"' : ''}>${duo(`${id}-d.webp`, `${id}-m.webp`, alt, i ? { uitgesteld: true } : { lui: false, voorrang: true })}<p class="dia-label">${soort}</p></div>`).join('')}</div>
+    <div class="wissel-stip">${DIAS.map(([, soort], i) => `<button type="button" aria-label="Toon dia ${i + 1}: ${soort}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>
+  </div>`
 const ICO2 = {
   vindbaar: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg>',
   websites: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>',
@@ -401,7 +418,7 @@ const home = pagina({
     <p class="intro">Jij onderneemt, wij regelen je website, je vindbaarheid en je software.</p>
     <div class="knoppen"><a class="knop" href="/contact">Neem contact op</a><p class="score"><span>★★★★★</span> ${REVIEWS.score} op Google, ${REVIEWS.aantal} reviews</p></div>
   </div>
-  <div data-in>${duo('casa5-d.webp', 'casa5-m.webp', 'Website Casa Agosto Azul', { lui: false })}</div>
+  <div data-in>${wissel}</div>
 </div></section>
 
 <section class="sectie licht"><div class="wrap">
@@ -440,11 +457,11 @@ const diensten = pagina({
   <h1>Onze <span class="serif">diensten</span></h1>
   <p class="intro">Je hebt één vaste contactpersoon voor alles.</p>
 </div></section>
-${dienst('vindbaar', false, false, ICO2.vindbaar, 'Vindbaar in Google en AI', 'Elke maand meten we waar je staat in Google en in de AI\'s, en verbeteren we wat het meeste oplevert.', ['Elke maand gemeten in Google en AI', 'Nieuwe en betere pagina\'s, elke maand', 'Je Google-bedrijfsprofiel en reviews bijgehouden'], 'vanaf €299 per maand', laptop('rhscooter-d.webp', 'RH Scooter Service'), 'Voorbeeld uit ons werk: <b>RH Scooter Service</b>, pagina\'s per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.')}
-${dienst('websites', true, true, ICO2.websites, 'Websites', 'Nieuw of vernieuwd. Een herdesign kost hetzelfde als een nieuwe site.', ['Goed op mobiel, snel en beveiligd', 'Formulier, bel- en WhatsApp-knop', 'Je eigen huisstijl en echte foto\'s'], 'vanaf €299', duo('jacobs-d.webp', 'jacobs-m.webp', 'Website Jacobs Heteren'), 'Voorbeeld uit ons werk: <b>Jacobs Heteren</b>, verhuisbedrijf in Gelderland. De offerte-aanvraag staat direct op de voorpagina.')}
-${dienst('apps', false, false, ICO2.apps, 'Apps', 'Software die past op hoe jouw bedrijf werkt, in plaats van andersom.', ['Binnen een week een werkende eerste versie om op te klikken', 'Werkt op telefoon en computer', 'Beheer per maand hoort erbij'], 'vanaf €1.500', duo('moveflow-d.webp', 'moveflow-m.webp', 'MoveFlow met nepdata'), 'Voorbeeld uit ons werk: <b>MoveFlow</b>, planningssysteem voor een verhuisbedrijf. Aanvraag, offerte, planning en werkbon in één dossier per verhuizing. Getoond met nepdata.')}
-${dienst('auto', true, true, ICO2.auto, 'Automatiseringen met AI', 'Werk dat elke week terugkomt, laten we automatisch lopen. Jij houdt de controle.', ['Gegevens ophalen en koppelen', 'Mails en rapporten op vaste momenten', 'Een moment waarop jij kijkt of goedkeurt'], 'prijs op aanvraag', duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Voorbeeld uit ons werk: <b>Dozenrit</b> voor Jacobs Heteren. Haalt de klanten voor de dozenrit uit de planning, zet ze in de snelste route en geeft de chauffeur een werkbon op zijn telefoon. De mail met de tijd per klant staat klaar om te versturen. Getoond met nepdata.')}
-<section class="sectie met-ruit" id="werkwijze">${ruit(VAK_RAND)}<div class="wrap">
+${dienst('vindbaar', true, false, ICO2.vindbaar, 'Vindbaar in <span class="heel">Google en AI</span>', 'Elke maand meten we waar je staat in Google en in de AI\'s, en verbeteren we wat het meeste oplevert.', ['Elke maand gemeten in Google en AI', 'Nieuwe en betere pagina\'s, elke maand', 'Je Google-bedrijfsprofiel en reviews bijgehouden'], 'vanaf €299 per maand', duo('rhscooter-d.webp', 'rhscooter-m.webp', 'Website RH Scooter Service'), 'Voorbeeld uit ons werk: <b>RH Scooter Service</b>, pagina\'s per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.')}
+${dienst('websites', false, true, ICO2.websites, 'Websites', 'Nieuw of vernieuwd. Een herdesign kost hetzelfde als een nieuwe site.', ['Goed op mobiel, snel en beveiligd', 'Formulier, bel- en WhatsApp-knop', 'Je eigen huisstijl en echte foto\'s'], 'vanaf €299', duo('jacobs-d.webp', 'jacobs-m.webp', 'Website Jacobs Heteren'), 'Voorbeeld uit ons werk: <b>Jacobs Heteren</b>, verhuisbedrijf in Gelderland. De offerte-aanvraag staat direct op de voorpagina.')}
+${dienst('apps', true, false, ICO2.apps, 'Apps', 'Software die past op hoe jouw bedrijf werkt, in plaats van andersom.', ['Binnen een week een werkende eerste versie om op te klikken', 'Werkt op telefoon en computer', 'Beheer per maand hoort erbij'], 'vanaf €1.500', duo('moveflow-d.webp', 'moveflow-m.webp', 'MoveFlow met nepdata'), 'Voorbeeld uit ons werk: <b>MoveFlow</b>, planningssysteem voor een verhuisbedrijf. Aanvraag, offerte, planning en werkbon in één dossier per verhuizing. Getoond met nepdata.')}
+${dienst('auto', false, true, ICO2.auto, 'Automatiseringen met AI', 'Werk dat elke week terugkomt, laten we automatisch lopen. Jij houdt de controle.', ['Gegevens ophalen en koppelen', 'Mails en rapporten op vaste momenten', 'Een moment waarop jij kijkt of goedkeurt'], 'prijs op aanvraag', duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Voorbeeld uit ons werk: <b>Dozenrit</b> voor Jacobs Heteren. Haalt de klanten voor de dozenrit uit de planning, zet ze in de snelste route en geeft de chauffeur een werkbon op zijn telefoon. De mail met de tijd per klant staat klaar om te versturen. Getoond met nepdata.')}
+<section class="sectie licht" id="werkwijze"><div class="wrap">
   <div class="sectie-kop" data-in><div><h2>Zo <span class="serif">werken we</span></h2></div></div>
   <ol class="werkwijze">${WERKWIJZE.map(([k, t], i) => `<li data-in><span class="nr">${i + 1}</span><h3>${k}</h3><p>${t}</p></li>`).join('')}</ol>
 </div></section>
@@ -513,14 +530,15 @@ ${slot('Twijfel je welke <span class="serif">maat past?</span>', 'Vertel wat je 
 // Apps altijd met nepdata.
 const caseV2 = (om, media, soort, naam, tekst, url, eerste = false, linktekst = 'Bekijk de site') => `
   <div class="case${om ? ' om' : ''}${eerste ? ' eerste' : ''}"><div class="media" data-in>${media}</div><div data-in><div class="label">${soort}</div><h2>${naam}</h2><p>${tekst}</p>${url ? `<a class="tekst-link" href="${url}" target="_blank" rel="noopener">${linktekst} →</a>` : ''}</div></div>`
+// Volgorde (feedback Alex 09-12, punt 4): meer afwisseling, niet vier verhuis- en Jacobs-sites achter elkaar.
 const WERK_SITES = [
   ['jacobs', 'Jacobs Heteren', 'Verhuisbedrijf in Gelderland. Website met de offerte-aanvraag direct op de voorpagina.', 'https://www.jacobsheteren.nl/'],
-  ['jmc', 'Jacobs Motor Company', 'Handel in gebruikte bedrijfswagens en export. Site met de voorraad, die elke nacht vanzelf bijgewerkt wordt, en een aanvraag voor export.', 'https://jacobsmc.eu/'],
-  ['florent', 'Flo-Rent Verhuizingen', 'Verhuisbedrijf uit Heteren. Nieuwe site met een offerte-aanvraag in stappen, zodat mensen hun verhuizing makkelijk doorgeven.', 'https://www.flo-rent.nl/'],
-  ['prijslift', 'Prijs Liftservice', 'Verhuisliften in de regio Arnhem en Nijmegen. Site met een pagina per plaats en het offerteformulier meteen bovenaan.', 'https://prijsliftservice.nl/', true],
   ['rhscooter', 'RH Scooter Service', 'Scooterwerkplaats in Arnhem. Pagina\'s per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.', 'https://rhscooterservicearnhem.nl/'],
+  ['jmc', 'Jacobs Motor Company', 'Handel in gebruikte bedrijfswagens en export. Site met de voorraad, die elke nacht vanzelf bijgewerkt wordt, en een aanvraag voor export.', 'https://jacobsmc.eu/'],
   ['casa5', 'Casa Agosto Azul', 'Vakantieappartement in de Algarve. Site in vier talen met foto\'s, prijzen en beschikbaarheid, zodat gasten direct kunnen boeken.', 'https://casa5.nl/'],
+  ['florent', 'Flo-Rent Verhuizingen', 'Verhuisbedrijf uit Heteren. Nieuwe site met een offerte-aanvraag in stappen, zodat mensen hun verhuizing makkelijk doorgeven.', 'https://www.flo-rent.nl/'],
   ['marketingfit', 'Marketing Fit', 'Contentstrateeg. WordPress-site met diensten, cases en een duidelijke knop voor een kennismaking.', 'https://marketing-fit.nl/'],
+  ['prijslift', 'Prijs Liftservice', 'Verhuisliften in de regio Arnhem en Nijmegen. Site met een pagina per plaats en het offerteformulier meteen bovenaan.', 'https://prijsliftservice.nl/', true],
   ['herbergen', 'Her-bergen', 'Praktijk voor systemische coaching. Rustige, warme site in het Nederlands en Engels, met echte foto\'s in plaats van stockbeeld.', 'https://her-bergen.nl/'],
 ]
 const appLos = (f, alt) => `<div class="app-los">${w(f, alt)}</div>`
@@ -637,7 +655,7 @@ function stadPagina(s) {
   <ul class="feiten"><li>Startsite <strong>online in 2 dagen</strong></li><li>Vaste prijs <strong>vanaf €299</strong></li><li>Reactie binnen 1 werkdag</li><li>Gebouwd in Arnhem</li></ul>
 </div></section>
 
-<section class="sectie smal"><div class="wrap twee">
+<section class="sectie smal licht"><div class="wrap twee">
   <div><div class="label">Ondernemen in ${s.naam}</div><h2 style="margin-top:12px">${s.waarom.kop}</h2></div>
   <div class="prose">${s.waarom.p.map(x => `<p>${x}</p>`).join('')}</div>
 </div></section>
@@ -648,7 +666,7 @@ function stadPagina(s) {
   <div class="prose" style="margin-top:34px"><h3 style="margin-bottom:10px">${s.prijs.kop}</h3>${s.prijs.p.map(x => `<p>${x}</p>`).join('')}</div>
 </div></section>
 
-<section class="sectie smal"><div class="wrap">
+<section class="sectie smal licht"><div class="wrap">
   <div class="sectie-kop"><div><div class="label">Voorbeelden</div><h2 style="margin-top:12px">Websites die we <span class="serif">bouwden.</span></h2></div><a class="knop-2" href="/werk">Al ons werk →</a></div>
   <div class="klein">${stadVoorbeelden}</div>
 </div></section>
@@ -658,13 +676,13 @@ function stadPagina(s) {
   <div class="tip"><div class="label geel">Tip</div><h2>${s.tip.kop}</h2>${s.tip.p.map(x => `<p>${x}</p>`).join('')}</div>
 </div></section>
 
-<section class="sectie smal"><div class="wrap">
+<section class="sectie smal licht"><div class="wrap">
   <div class="sectie-kop"><div><div class="label">Meer dan een website</div><h2 style="margin-top:12px">Loopt je bedrijf vast op <span class="serif">Excel en losse lijstjes?</span></h2><p class="lead">Dan bouwen we dat er gewoon achteraan. Een app die past op je werk, of automatisering voor het handwerk dat elke week terugkomt. Zo draait het al elke dag bij Jacobs Heteren.</p></div></div>
   <div class="knoppen-rij"><a class="knop-2" href="${T2}">Software en automatisering →</a><a class="knop-2" href="${P.apps}">Apps op maat →</a><a class="knop-2" href="${P.automatisering}">Processen automatiseren →</a></div>
 </div></section>
 ${vindbaarBlok}
 
-<section class="sectie smal"><div class="wrap">
+<section class="sectie smal licht"><div class="wrap">
   <div class="sectie-kop"><div><h2>Zo <span class="serif">werken we</span></h2></div></div>
   ${stappen}
 </div></section>
@@ -679,7 +697,7 @@ ${vindbaarBlok}
   ${formulier({ knop: 'Vraag offerte aan', keuzes: false, stad: s.naam, vraag: 'Wat heb je nodig?', standaard: 'Website laten maken' })}
 </div></section>
 
-<section class="sectie smal" style="padding-top:0"><div class="wrap">
+<section class="sectie smal licht"><div class="wrap">
   <div class="label" style="margin-bottom:14px">Ook in de buurt en daarbuiten</div>
   <ul class="stad-lijst">${anderen.map(x => `<li><a href="/${x.slug}">${x.naam}</a></li>`).join('')}</ul>
 </div></section>
@@ -709,7 +727,7 @@ const appArnhem = pagina({
   <div class="knoppen-rij" style="margin-top:26px"><a class="knop" href="/contact?over=apps">Plan een gratis kennismaking</a><a class="knop-2" href="#werk">Bekijk voorbeelden</a></div>
 </div></section>
 
-<section class="sectie smal"><div class="wrap twee">
+<section class="sectie smal licht"><div class="wrap twee">
   <div><div class="label">Herken je dit?</div><h2 style="margin-top:12px">Waar de meeste app-plannen <span class="serif">op vastlopen.</span></h2><p style="margin-top:16px">Veel ondernemers lopen al een tijd rond met een idee, maar de drempel is hoog. Vaak terecht, want de meeste app-trajecten gaan op een van deze punten mis.</p></div>
   <ul class="vinklijst" style="grid-template-columns:1fr">
     <li><strong style="color:var(--wit)">Te zwaar opgezet.</strong> Een bureau begint meteen over een native app, terwijl een eenvoudige web-app hetzelfde probleem oplost voor een fractie van de prijs.</li>
@@ -731,7 +749,7 @@ const appArnhem = pagina({
   </div>
 </div></section>
 
-<section class="sectie smal" id="werk"><div class="wrap">
+<section class="sectie smal licht" id="werk"><div class="wrap">
   <div class="sectie-kop"><div><div class="label">Voorbeelden</div><h2 style="margin-top:12px">Apps die we <span class="serif">bouwden.</span></h2></div><a class="knop-2" href="${P.apps}">Meer over apps →</a></div>
   <div class="cases">${['kassa', 'occasioniq'].map(id => kaart(proj(id))).join('')}</div>
 </div></section>
@@ -743,7 +761,7 @@ const appArnhem = pagina({
   </ul>
 </div></section>
 
-<section class="sectie smal"><div class="wrap">
+<section class="sectie smal licht"><div class="wrap">
   <div class="sectie-kop"><div><div class="label">Hoe het werkt</div><h2 style="margin-top:12px">In vier stappen</h2></div></div>
   <ol class="stappen">
     <li class="stap"><div class="nr">01</div><h3>Kennismaking</h3><p>We bespreken het proces dat beter moet en kijken of een app de juiste oplossing is. Soms is het antwoord eerlijk gezegd nee.</p></li>
@@ -753,7 +771,7 @@ const appArnhem = pagina({
   </ol>
 </div></section>
 ${faqBlok(appArnhemFaq, 'Veel gestelde vragen')}
-${ctaBand('Een idee dat je al een tijd <span class="serif">uitstelt?</span>', 'Leg het in een kort gesprek voor. We zeggen eerlijk of een app de moeite waard is. Daarna krijg je een vaste prijs op papier.', '/contact?over=apps')}
+${ctaBand('Een idee dat je al een tijd <span class="serif">uitstelt?</span>', 'Leg het in een kort gesprek voor. We zeggen eerlijk of een app de moeite waard is. Daarna krijg je een vaste prijs op papier.', '/contact?over=apps', true)}
 `,
 })
 
@@ -937,7 +955,7 @@ function cssFilter(css) {
 }
 const cssLees = f => readFileSync(join(D, f), 'utf8')
 writeFileSync(join(ROOT, 'site.css'), `/* AP Digital, ontwerp v2 (07-12-2026). Gegenereerd door _bron/build.mjs, niet met de hand bewerken. */\n${cssLees('css/fonts.css')}\n${cssLees('css/basis.css')}\n${cssLees('css/v2.css')}`)
-writeFileSync(join(ROOT, 'inhoud.css'), `/* AP Digital, stadspagina's en juridisch (07-12-2026). Gegenereerd door _bron/build.mjs, niet met de hand bewerken. */\n${cssLees('css/fonts.css')}\n${cssLees('css/basis.css')}\n${cssFilter(cssLees('oud-site.css'))}`)
+writeFileSync(join(ROOT, 'inhoud.css'), `/* AP Digital, stadspagina's en juridisch (07-12-2026). Gegenereerd door _bron/build.mjs, niet met de hand bewerken. */\n${cssLees('css/fonts.css')}\n${cssLees('css/basis.css')}\n${cssFilter(cssLees('oud-site.css'))}\n${cssLees('css/inhoud-licht.css')}`)
 writeFileSync(join(ROOT, 'site.js'), cssLees('site.js'))
 
 // ---------- schrijven ----------

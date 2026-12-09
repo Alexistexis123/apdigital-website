@@ -308,3 +308,28 @@ p{color:var(--tekst)}
   .case.eerste{padding-top:28px}
   .contact-blok{padding:64px 0 88px}
 }
+
+/* ---------- Feedbackronde 2 (09-12-2026) ---------- */
+/* Home: wisselende banner (punt 1). De dia's liggen op elkaar in één rastercel: vaste hoogte, geen verspringen. */
+.wissel{position:relative}
+.wissel-dias{display:grid}
+.dia{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.dia.aan{opacity:1;visibility:visible;transition:opacity .6s ease}
+.dia-label{margin-top:18px;line-height:24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--grijs);font-weight:500}
+.wissel-stip{position:absolute;right:0;bottom:0;display:flex;gap:2px;visibility:hidden}
+.wissel.klaar .wissel-stip{visibility:visible}
+.wissel-stip button{width:28px;height:24px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.wissel-stip button::before{content:'';width:8px;height:8px;border-radius:999px;background:#4a4a4a;transition:width .3s ease,background-color .3s ease}
+.wissel-stip button:hover::before{background:var(--grijs)}
+.wissel-stip button[aria-current="true"]::before{width:22px;background:var(--geel)}
+/* Diensten (punt 2): kop "Vindbaar in Google en AI" breekt nooit vlak voor "AI" */
+.heel{white-space:nowrap}
+/* Diensten (punt 3): werkwijze op een licht vlak */
+.licht .werkwijze li{background:#fff;border-color:var(--licht-lijn)}
+.licht .werkwijze h3{color:var(--inkt)}
+@media (prefers-reduced-motion:reduce){.dia,.dia.aan,.wissel-stip button::before{transition:none}}
+/* Diensten (punt 2): het beeld is altijd de bredere kolom (ook bij "om"), en de kop past op één regel */
+.dienst{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px}
+.dienst.om{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.dienst h2{font-size:clamp(30px,3.4vw,41px)}
+@media (max-width:760px){.dienst,.dienst.om{grid-template-columns:1fr;gap:36px}}

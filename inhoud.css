@@ -617,3 +617,23 @@ html.js [data-reveal]{opacity: 1; transform: none; transition: none;}
 .over-foto img{object-position: 50% 18%;}
 .over-foto figcaption{display: none;}
 }
+
+/* Lichte vlakken op de stadspagina's en app-laten-maken-arnhem (feedback Alex 09-12-2026, punt 3): zwart en licht om en om,
+   nooit twee zwarte vlakken onder elkaar. De oude opmaak kleurt via variabelen; in een licht vlak draaien we die om.
+   Kaarten die donker blijven (projectkaarten, tip, formulier, genummerde blokken) krijgen de donkere waarden terug. */
+.licht{background:var(--licht);color:var(--inkt);--wit:var(--inkt);--tekst:var(--inkt-zacht);--grijs:#66635C;--lijn:var(--licht-lijn);--lijn-2:#C9C6BC}
+.licht .case,.licht .tip,.licht .aanbod-grens,.licht .form,.licht .drie,.licht .contact-regels{--wit:#fff;--tekst:rgba(255,255,255,.72);--grijs:#8A8A8A;--lijn:rgba(255,255,255,.09);--lijn-2:rgba(255,255,255,.16);color:#fff}
+.licht .serif{color:var(--inkt);text-decoration:underline;text-decoration-color:var(--geel);text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-skip-ink:none}
+.licht .cta-band .serif{text-decoration:none}
+.licht .label.geel{color:var(--inkt)}
+.licht .prose a,.licht .tekst-link{color:var(--inkt);text-decoration-color:var(--geel);text-decoration-thickness:2px}
+.licht .vinklijst li::before{border-color:var(--inkt)}
+.licht .case .tekst-link,.licht .tip .tekst-link{color:var(--geel)}
+.licht .stap:first-child{border-top-color:var(--inkt)}
+.licht .stad-lijst a:hover{border-color:var(--inkt);color:var(--inkt)}
+.licht .knop-2:hover{border-color:var(--inkt)}
+.licht .case{box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+/* Sterrenregel in de gele slotband: sterren en tekst waren geel en grijs op geel (onleesbaar) */
+.cta-band .ster-regel{color:rgba(0,0,0,.65)}
+.cta-band .ster-regel span{color:var(--zwart)}
+.cta-band .ster-regel:hover{color:var(--zwart)}

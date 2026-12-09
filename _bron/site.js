@@ -28,7 +28,7 @@
   // ---------- 2. WhatsApp-bolletje nooit over een knop ----------
   var bol = document.querySelector('.wa-bol')
   if (bol) {
-    var knoppen = [].slice.call(document.querySelectorAll('.knop, .knop-2, button[type=submit], input:not([type=hidden]):not(.hp), textarea'))
+    var knoppen = [].slice.call(document.querySelectorAll('.knop, .knop-2, button[type=submit], input:not([type=hidden]):not(.hp), textarea, .wissel-stip'))
     var bezig = false
     function check() {
       bezig = false
@@ -146,4 +146,47 @@
   signalen.forEach(function (s) { addEventListener(s, laadMeten, { passive: true, once: true }) })
   if (document.readyState === 'complete') setTimeout(laadMeten, 3500)
   else addEventListener('load', function () { setTimeout(laadMeten, 3500) })
+
+  // ---------- 5. wisselende banner op home (feedback Alex 09-12-2026, punt 1) ----------
+  // Elke 5 s de volgende dia. Stil bij aanwijzen met de muis, bij toetsenbordfocus, als de banner uit beeld is of het tabblad
+  // verborgen, en bij reduced motion (stipjes en vegen werken dan wel). Dia 2 en 3 laden pas 1 s na de load van de pagina.
+  ;[].forEach.call(document.querySelectorAll('[data-wissel]'), function (w) {
+    var dias = [].slice.call(w.querySelectorAll('.dia')), stip = [].slice.call(w.querySelectorAll('.wissel-stip button')), houder = w.querySelector('.wissel-dias')
+    if (dias.length < 2 || !houder) return
+    var nu = 0, klok = null, muis = false, focus = false, inBeeld = true, TIJD = 5000
+    function laad() { [].forEach.call(w.querySelectorAll('img[data-src]'), function (i) { i.src = i.getAttribute('data-src'); i.removeAttribute('data-src') }) }
+    function plan() {
+      clearTimeout(klok)
+      if (!rustig && !muis && !focus && inBeeld && !document.hidden) klok = setTimeout(function () { toon(nu + 1) }, TIJD)
+    }
+    function toon(n, zelf) {
+      laad()
+      nu = (n + dias.length) % dias.length
+      dias.forEach(function (d, i) { d.classList.toggle('aan', i === nu); if (i === nu) d.removeAttribute('aria-hidden'); else d.setAttribute('aria-hidden', 'true') })
+      stip.forEach(function (k, i) { k.setAttribute('aria-current', i === nu ? 'true' : 'false') })
+      if (zelf) houder.setAttribute('aria-live', 'polite')
+      plan()
+    }
+    stip.forEach(function (k, i) { k.addEventListener('click', function () { toon(i, true) }) })
+    w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { muis = true; plan() } })
+    w.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { muis = false; plan() } })
+    // Alleen toetsenbordfocus houdt de banner stil; een tik op een stipje op de telefoon niet.
+    w.addEventListener('focusin', function (e) { var kb = true; try { kb = e.target.matches(':focus-visible') } catch (x) {} if (kb) { focus = true; plan() } })
+    w.addEventListener('keydown', function () { focus = true; plan() })
+    w.addEventListener('focusout', function (e) { if (!w.contains(e.relatedTarget)) { focus = false; plan() } })
+    var x0 = null, y0 = 0
+    houder.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true })
+    houder.addEventListener('touchend', function (e) {
+      if (x0 === null) return
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0
+      x0 = null
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) toon(nu + (dx < 0 ? 1 : -1), true)
+    }, { passive: true })
+    document.addEventListener('visibilitychange', plan)
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inBeeld = es[0].isIntersecting; plan() }).observe(w)
+    w.classList.add('klaar')
+    if (document.readyState === 'complete') setTimeout(laad, 1000)
+    else addEventListener('load', function () { setTimeout(laad, 1000) })
+    plan()
+  })
 })()
