@@ -14,7 +14,7 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '10' // cache-buster site.css / inhoud.css / site.js
+const V = '11' // cache-buster site.css / inhoud.css / site.js
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -509,7 +509,7 @@ ${slot('Twijfel je welke <span class="serif">maat past?</span>', 'Vertel wat je 
 // Werk (feedback Alex 07-12, punt 19): twee groepen, websites en software, groot beeld per project, om en om.
 // Keuze Alex 07-12. Websites: Jacobs Heteren, Jacobs Motor Company, Flo-Rent, Prijs Liftservice, RH Scooter, Casa Agosto Azul,
 // Marketing Fit, Her-bergen (lager in de lijst). Software: MoveFlow, Uren-app, AI-cockpit, Kassa, OccasionIQ, Dozenrit.
-// PostLeads erbij (besluit Alex 07-12, eigen product, demo-portaal met nepdata). Bewust niet: Finance-app, demo-sites, Rubens en alles wat op NEE staat.
+// PostLeads erbij (besluit Alex 07-12, eigen product, demo-portaal met nepdata). Financieel overzicht erbij (go Alex 09-12, nepdata, geen link). Bewust niet: demo-sites, Rubens en alles wat op NEE staat.
 // Apps altijd met nepdata.
 const caseV2 = (om, media, soort, naam, tekst, url, eerste = false, linktekst = 'Bekijk de site') => `
   <div class="case${om ? ' om' : ''}${eerste ? ' eerste' : ''}"><div class="media" data-in>${media}</div><div data-in><div class="label">${soort}</div><h2>${naam}</h2><p>${tekst}</p>${url ? `<a class="tekst-link" href="${url}" target="_blank" rel="noopener">${linktekst} →</a>` : ''}</div></div>`
@@ -532,6 +532,7 @@ const WERK_SOFTWARE = [
   [duo('kassa-d.webp', 'kassa-m.webp', 'Kassa-app met nepdata'), 'App op maat', 'Kassa', 'Kassa- en voorraadapp voor een winkel die ook online verkoopt. Afrekenen, voorraad tellen en een advies voor wat er bij moet. Getoond met nepdata.'],
   [duo('occasioniq-d.webp', 'occasioniq-m.webp', 'OccasionIQ met een verzonnen voorbeeldauto'), 'App op maat', 'OccasionIQ', 'Inkooptool voor autohandelaren. Per veilingauto een advies: hoeveel je maximaal biedt, wat je eraan overhoudt en hoe snel hij verkoopt. Getoond met een verzonnen voorbeeldauto.'],
   [duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Automatisering', 'Dozenrit', 'Gebouwd voor Jacobs Heteren. Haalde de klanten voor de dozenrit uit de planning, zette ze in de snelste route en gaf de chauffeur een werkbon op zijn telefoon, met een mail per klant klaar om te versturen. Zit nu in MoveFlow. Getoond met nepdata.'],
+  [duo('finance-d.webp', 'finance-m.webp', 'Financieel overzicht met nepdata'), 'App op maat', 'Financieel overzicht', 'Alle rekeningen, vaste lasten en betalingen in één scherm. Elke maand vanzelf een overzicht, en doelen om naartoe te sparen. Getoond met nepdata.'],
 ]
 const werk = pagina({
   pad: '/werk', actief: 'werk',
