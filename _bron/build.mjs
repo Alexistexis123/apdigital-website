@@ -50,6 +50,9 @@ const ICO = {
 const GOOGLE = 'https://g.page/r/CW935XvUw1JkEBM'
 // Instagram (09-12-2026, go Alex "Ja, toevoegen"): nieuw account @apdigital_nl (het oude @apdigital.nl is weg sinds de Meta-blokkade). Ook sameAs in BEDRIJF.
 const IG = 'https://www.instagram.com/apdigital_nl/'
+// Vaste Google Maps-link van hetzelfde profiel (cid, 11-12-2026, go Alex): alleen voor sameAs. De ster-links houden GOOGLE (opent de reviews).
+// Bron: g.page/r/CW935XvUw1JkEBM stuurt door naar Maps-id 0x6452c3d47be5776f = cid 7229055669262186351, naam APDigital, website apdigital.nl.
+const GOOGLE_PROFIEL = 'https://www.google.com/maps?cid=7229055669262186351'
 
 // ---------- JSON-LD ----------
 // Adres (go Alex 11-12-2026): postcode, plaats en provincie, BEWUST geen straat of huisnummer (huisadres Alex, blijft offline). Nooit streetAddress toevoegen.
@@ -58,7 +61,7 @@ const BEDRIJF = {
   identifier: { '@type': 'PropertyValue', propertyID: 'KVK', value: '42080619' },
   url: `${SITE}/`, email: MAIL, telephone: '+31614160265', priceRange: '€€',
   address: { '@type': 'PostalAddress', postalCode: '6831 AT', addressLocality: 'Arnhem', addressRegion: 'Gelderland', addressCountry: 'NL' },
-  sameAs: [IG, GOOGLE],
+  sameAs: [IG, GOOGLE_PROFIEL],
 }
 const ld = o => `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', ...o }, null, 2)}\n</script>`
 const kruimelLd = items => ld({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...items].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) })
@@ -94,7 +97,7 @@ function voet() {
     ${kol('Contact', [[TEL_HREF, `Bel ${TEL}`], [`mailto:${MAIL}`, MAIL], [WA(), 'WhatsApp', true], [GOOGLE, '★ 5,0 op Google', true]])}
   </div>
   <div class="voet-steden"><h2>Website laten maken in</h2><ul>${steden.map(s => `<li><a href="/${s.slug}">${s.naam}</a></li>`).join('')}<li><a href="/app-laten-maken-arnhem">App laten maken in Arnhem</a></li></ul></div>
-  <div class="voet-onder"><span>© 2026 AP Digital · Arnhem · KVK 42080619</span><span>Digitaal werk dat gewoon werkt.</span></div>
+  <div class="voet-onder"><span>© 2026 AP Digital · 6831&nbsp;AT Arnhem · KVK&nbsp;42080619</span><span>Digitaal werk dat gewoon werkt.</span></div>
 </div></footer>
 <a class="wa-bol" href="${WA()}" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht">${WA_ICO}</a>`
 }
