@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "www.apdigital.nl" }], "destination": "https://apdigital.nl/", "permanent": true },
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.apdigital.nl" }], "destination": "https://apdigital.nl/:path*", "permanent": true },
     { "source": "/Rubens", "destination": "/", "permanent": true },
     { "source": "/Rubens/:path*", "destination": "/", "permanent": true },
