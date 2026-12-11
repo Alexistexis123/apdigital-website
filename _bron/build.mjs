@@ -46,12 +46,19 @@ const ICO = {
   automatisering: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 17h6M14 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0zM10 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0zM16 17h4"/></svg>',
 }
 
+// Google-bedrijfsprofiel (opent de reviews in Google Maps). Reviews: zie REVIEWS hieronder. Ook sameAs in BEDRIJF.
+const GOOGLE = 'https://g.page/r/CW935XvUw1JkEBM'
+// Instagram (09-12-2026, go Alex "Ja, toevoegen"): nieuw account @apdigital_nl (het oude @apdigital.nl is weg sinds de Meta-blokkade). Ook sameAs in BEDRIJF.
+const IG = 'https://www.instagram.com/apdigital_nl/'
+
 // ---------- JSON-LD ----------
+// Adres (go Alex 11-12-2026): postcode, plaats en provincie, BEWUST geen straat of huisnummer (huisadres Alex, blijft offline). Nooit streetAddress toevoegen.
 const BEDRIJF = {
   '@type': 'LocalBusiness', '@id': `${SITE}/#business`, name: 'AP Digital', legalName: 'AP Digital',
   identifier: { '@type': 'PropertyValue', propertyID: 'KVK', value: '42080619' },
   url: `${SITE}/`, email: MAIL, telephone: '+31614160265', priceRange: '€€',
-  address: { '@type': 'PostalAddress', addressLocality: 'Arnhem', addressCountry: 'NL' },
+  address: { '@type': 'PostalAddress', postalCode: '6831 AT', addressLocality: 'Arnhem', addressRegion: 'Gelderland', addressCountry: 'NL' },
+  sameAs: [IG, GOOGLE],
 }
 const ld = o => `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', ...o }, null, 2)}\n</script>`
 const kruimelLd = items => ld({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...items].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) })
@@ -61,11 +68,9 @@ const dienstLd = (naam, beschrijving, pad, extra = {}) => ld({ '@type': 'Service
 // ---------- kop en voet (ontwerp v2, besluit Alex 07-12-2026 "Ja, verder hiermee") ----------
 // Hoofdmenu alleen de vijf pagina's (Home via het logo). Stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden staan niet in het menu.
 const MENU = [['/diensten', 'Diensten', 'diensten'], ['/prijzen', 'Prijzen', 'prijzen'], ['/werk', 'Werk', 'werk'], ['/contact', 'Contact', 'contact']]
-// Google-bedrijfsprofiel (opent de reviews in Google Maps). Reviews: zie REVIEWS hieronder.
-const GOOGLE = 'https://g.page/r/CW935XvUw1JkEBM'
+// GOOGLE en IG staan bovenaan bij JSON-LD (nodig voor sameAs in BEDRIJF).
 // Bovenbalk (feedback Alex 07-12, punt 3): sterren "5,0 op Google" plus WhatsApp-knop rechts. Telefoon: alleen ster + cijfer en het icoon.
-// Instagram (09-12-2026, go Alex "Ja, toevoegen"): nieuw account @apdigital_nl (het oude @apdigital.nl is weg sinds de Meta-blokkade). Zelfde gele rondje als WhatsApp.
-const IG = 'https://www.instagram.com/apdigital_nl/'
+// Instagram-knop: zelfde gele rondje als WhatsApp.
 const IG_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" class="ig-punt"/></svg>'
 function kop(actief) {
   return `<a class="skip-link" href="#main">Naar de inhoud</a>
