@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { execFileSync } from 'node:child_process'
 import { projecten, pijlers, team, maten, startsite, onlineHouden, zelfHosten, hoofd, naDeBouw, appMaten, appBelofte, appGrens } from './data.mjs'
 
 const D = dirname(fileURLToPath(import.meta.url))
@@ -1015,7 +1016,9 @@ const vc = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'))
 const nieuwBron = new Set(Object.keys(VERVALLEN).flatMap(s => [`/${s}`, `/${s}.html`, `/${s}/`]))
 const behouden = vc.redirects.filter(r => !nieuwBron.has(r.source))
 vc.redirects = [...behouden, ...Object.entries(VERVALLEN).map(([s, d]) => ({ source: `/${s}`, destination: d, statusCode: 301 }))]
-writeFileSync(join(ROOT, 'vercel.json'), JSON.stringify(vc, null, 2).replace(/\{\n\s+("source"[^}]*?)\n\s+\}/g, (m, b) => '{ ' + b.replace(/\n\s+/g, ' ') + ' }') + '\n')
+// Elke regel op één regel, ook met een geneste "has" (www-doorsturing, 11-12-2026); de oude regex brak die open.
+const kort = v => Array.isArray(v) ? `[${v.map(kort).join(', ')}]` : v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${kort(x)}`).join(', ')} }` : JSON.stringify(v)
+writeFileSync(join(ROOT, 'vercel.json'), `{\n${Object.entries(vc).map(([k, v]) => `  ${JSON.stringify(k)}: ${Array.isArray(v) ? `[\n${v.map(r => '    ' + kort(r)).join(',\n')}\n  ]` : JSON.stringify(v)}`).join(',\n')}\n}\n`)
 
 // Sitemap: de vijf pagina's, de stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden.
 const indexeerbaar = Object.keys(pages).filter(f => f !== '404.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''))
@@ -1023,9 +1026,19 @@ const HOOFD = ['/', '/diensten', '/prijzen', '/werk', '/contact']
 const prio = u => u === '/' ? '1.0' : HOOFD.includes(u) ? '0.9' : /^\/(websites|app)-laten-maken-/.test(u) ? '0.7' : '0.3'
 const volgorde = u => HOOFD.includes(u) ? HOOFD.indexOf(u) : /^\/(websites|app)-laten-maken-/.test(u) ? 10 : 20
 indexeerbaar.sort((a, b) => volgorde(a) - volgorde(b) || a.localeCompare(b))
+// lastmod = de laatste commitdatum van het uitvoerbestand (11-12-2026). Anders dan HEAD, nieuw of geen git: VANDAAG.
+// Draait alleen lokaal: Vercel bouwt niet (geen buildCommand, _bron/ staat in .vercelignore) en heeft geen git-historie.
+const lastmod = u => {
+  const f = u === '/' ? 'index.html' : u.slice(1) + '.html'
+  const opt = { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'], encoding: 'utf8' }
+  try {
+    execFileSync('git', ['diff', '--quiet', 'HEAD', '--', f], opt)
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], opt).trim() || VANDAAG
+  } catch { return VANDAAG }
+}
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexeerbaar.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${VANDAAG}</lastmod><priority>${prio(u)}</priority></url>`).join('\n')}
+${indexeerbaar.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(u)}</lastmod><priority>${prio(u)}</priority></url>`).join('\n')}
 </urlset>
 `)
 writeFileSync(join(D, 'fix-log.json'), JSON.stringify({ fixes: FIX_LOG, herlink: HERLINK_LOG }, null, 1))
