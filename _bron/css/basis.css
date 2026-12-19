@@ -62,8 +62,10 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
 .ruit{-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 35%,#000 30%,transparent 80%)}
 .ruit>div,.vakjes>div{position:absolute;top:0;bottom:0;left:50%;width:2560px;margin-left:-1280px}
 .ruit>div{background-image:linear-gradient(#262626 1px,transparent 1px),linear-gradient(90deg,#262626 1px,transparent 1px);background-size:64px 64px}
-.vakjes i{position:absolute;box-sizing:border-box;width:63px;height:63px;left:calc(1280px + 64px*var(--k) + 1px);top:calc(64px*var(--r) + 1px);background:rgba(255,214,10,.07);border:1px solid rgba(255,214,10,.22);animation:op 6s ease-in-out infinite;animation-delay:var(--d)}
+.vakjes i{position:absolute;box-sizing:border-box;width:63px;height:63px;left:calc(1280px + 64px*var(--k) + 1px);top:calc(64px*var(--r) + 1px);background:rgba(255,214,10,.07);border:1px solid rgba(255,214,10,.22);opacity:.15}
 .vakjes i.klein{display:none}
+/* Oplichten pas na de eerste beweging van de bezoeker (site.js zet .beweeg): een animatie vanaf het laden kost op een telefoon blokkeertijd (19-12-2026). */
+.beweeg .vakjes i{animation:op 6s ease-in-out infinite backwards;animation-delay:var(--d)}
 @keyframes op{0%,100%{opacity:.15}50%{opacity:1}}
 
 @media (max-width:1000px){.voet-boven{grid-template-columns:1fr 1fr}}
@@ -85,7 +87,7 @@ body{margin:0;background:var(--zwart);color:var(--wit);font-family:var(--font)}
   .voet-boven{grid-template-columns:1fr;gap:32px}
   .wa-bol{right:14px;bottom:14px;width:52px;height:52px}
 }
-@media (prefers-reduced-motion:reduce){.wa-bol{transition:none}.vakjes i{animation:none;opacity:.6}}
+@media (prefers-reduced-motion:reduce){.wa-bol{transition:none}.vakjes i,.beweeg .vakjes i{animation:none;opacity:.6}}
 @media (max-width:420px){.kop>.wrap{padding:0 14px;gap:8px}.menu{gap:11px}.menu a{font-size:13.5px}.kop-extra{gap:6px}}
 /* Instagram erbij (09-12-2026): op smalle telefoons alles in de balk iets kleiner, zodat het menu niet volloopt. */
 @media (max-width:460px){.kop>.wrap{gap:6px}.menu{gap:7px}.menu a{font-size:13px}.kop-extra{gap:5px}.kop-ster{padding:4px 7px;font-size:12.5px;gap:4px}.kop-ico{width:28px;height:28px}.kop-ico svg{width:15px;height:15px}}

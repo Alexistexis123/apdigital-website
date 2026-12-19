@@ -4,6 +4,9 @@
 // 3. Formulier (Web3Forms, zelfde route en ids als de vorige site, zodat events.js de aanvraag telt).
 // 4. Meten (events.js met Google-tag en cookiebanner, en Clarity) pas na de pagina: bij de eerste interactie of 3,5 s na load.
 ;(function () {
+  // Snelheid (19-12-2026): bij het inladen niets uitlezen (maten, innerWidth) en geen load-luisteraar, anders moet de browser
+  // de hele pagina binnen dit script opmeten en telt dat als blokkeertijd. Na de load iets doen = naLoad.
+  function naLoad(fn, ms) { (function kijk() { if (document.readyState === 'complete') setTimeout(fn, ms); else setTimeout(kijk, 100) })() }
   var rustig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   // ---------- 1. invliegen ----------
@@ -25,14 +28,25 @@
     })
   }
 
+  // Oplichtende vakjes in het raster pas laten bewegen bij de eerste beweging van de bezoeker (muis, scroll, tik, toets).
+  // Tot dan staan ze stil (css: .beweeg), want een animatie die vanaf het laden loopt kost op een telefoon blokkeertijd.
+  // Bij reduced motion nooit.
+  var beweegSignalen = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown']
+  var beweeg = function () {
+    document.documentElement.classList.add('beweeg')
+    beweegSignalen.forEach(function (s) { removeEventListener(s, beweeg, { passive: true }) })
+  }
+  if (!rustig) beweegSignalen.forEach(function (s) { addEventListener(s, beweeg, { passive: true }) })
+
   // ---------- 2. WhatsApp-bolletje nooit over een knop ----------
   var bol = document.querySelector('.wa-bol')
   if (bol) {
     // Ook de bel-, WhatsApp- en mailregels; op smalle telefoons (onder 360) ook de introzin naast een kop (09-12-2026).
-    var knoppen = [].slice.call(document.querySelectorAll('.knop, .knop-2, button[type=submit], input:not([type=hidden]):not(.hp), textarea, .wissel-stip, .contact-regels a, .direct a' + (innerWidth < 360 ? ', .kop2>p' : '')))
+    var knoppen = null, lijst = function () { return [].slice.call(document.querySelectorAll('.knop, .knop-2, button[type=submit], input:not([type=hidden]):not(.hp), textarea, .wissel-stip, .contact-regels a, .direct a' + (innerWidth < 360 ? ', .kop2>p' : ''))) }
     var bezig = false
     function check() {
       bezig = false
+      if (!knoppen) knoppen = lijst()
       var b = bol.getBoundingClientRect(), raak = false
       // Rekenen met de vaste plek van het bolletje, ook als het net weg is.
       var rechts = innerWidth - parseFloat(getComputedStyle(bol).right), onder = innerHeight - parseFloat(getComputedStyle(bol).bottom)
@@ -47,7 +61,7 @@
     function plan() { if (!bezig) { bezig = true; requestAnimationFrame(check) } }
     addEventListener('scroll', plan, { passive: true })
     addEventListener('resize', plan)
-    check()
+    requestAnimationFrame(check)
   }
 
   // ---------- 3. formulier ----------
@@ -145,8 +159,7 @@
   }
   window.apLaadMeten = laadMeten
   signalen.forEach(function (s) { addEventListener(s, laadMeten, { passive: true, once: true }) })
-  if (document.readyState === 'complete') setTimeout(laadMeten, 3500)
-  else addEventListener('load', function () { setTimeout(laadMeten, 3500) })
+  naLoad(laadMeten, 3500)
 
   // ---------- 5. wisselende banner op home (feedback Alex 09-12-2026, punt 1) ----------
   // Elke 5 s de volgende dia. Stil bij aanwijzen met de muis, bij toetsenbordfocus, als de banner uit beeld is of het tabblad
@@ -186,8 +199,7 @@
     document.addEventListener('visibilitychange', plan)
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inBeeld = es[0].isIntersecting; plan() }).observe(w)
     w.classList.add('klaar')
-    if (document.readyState === 'complete') setTimeout(laad, 1000)
-    else addEventListener('load', function () { setTimeout(laad, 1000) })
+    naLoad(laad, 1000)
     plan()
   })
 })()

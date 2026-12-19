@@ -15,7 +15,7 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '16' // cache-buster site.css / inhoud.css / site.js
+const V = '17' // cache-buster site.css / inhoud.css / site.js
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -196,7 +196,7 @@ function beeld(p, rustig = false) {
   if (p.beeld === 'telefoon') {
     return `<div class="beeld" style="display:grid;place-items:center;background:radial-gradient(closest-side,rgba(255,214,10,.12),#141414)"><div class="telefoon" style="width:44%;margin-top:26px;box-shadow:none">${img(p.img, p.alt, ' style="aspect-ratio:534/520"')}</div></div>`
   }
-  const mini = p.mobiel && !rustig ? `<div class="mini">${img(p.mobiel, '')}</div>` : ''
+  const mini = p.mobiel && !rustig ? `<div class="mini">${img(p.mobiel, p.mobielAlt || `${p.alt}, op de telefoon`)}</div>` : ''
   if (p.galerij && !rustig) {
     const beelden = p.galerij.map((g, i) => img(g[0], g[2], ` class="g-beeld${i ? '' : ' aan'}"`)).join('')
     const knoppen = p.galerij.map((g, i) => `<button type="button"${i ? '' : ' class="aan"'} data-i="${i}" aria-label="Toon scherm ${g[1]}">${g[1]}</button>`).join('')
