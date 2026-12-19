@@ -726,15 +726,15 @@ const appArnhemFaq = [
 ]
 const appArnhem = pagina({
   pad: '/app-laten-maken-arnhem',
-  titel: 'App laten maken in Arnhem | vaste prijs, snel live | AP Digital',
-  beschrijving: 'App of web app laten maken in Arnhem? AP Digital bouwt web-apps, klantenportalen en interne tools die een proces echt simpeler maken. Tool op maat vanaf €1.500, eerlijk advies.',
+  titel: 'App laten maken of ontwikkelen in Arnhem | vanaf €1.500 | AP Digital',
+  beschrijving: 'App laten maken of ontwikkelen in Arnhem? AP Digital uit Arnhem bouwt web-apps, klantportalen en interne tools. Tool op maat vanaf €1.500, app op maat vanaf €5.000.',
   soort: 'inhoud',
   jsonld: [dienstLd('App laten maken in Arnhem', 'Web-apps, klantenportalen en interne tools voor ondernemers in Arnhem en omgeving, gebouwd rond het proces dat beter moet. Tool op maat vanaf 1.500 euro, app op maat vanaf 5.000 euro.', '/app-laten-maken-arnhem', { areaServed: { '@type': 'City', name: 'Arnhem' } }), faqLd(appArnhemFaq), kruimelLd([['Diensten', '/diensten'], ['App laten maken in Arnhem', '/app-laten-maken-arnhem']])],
   body: `
 <section class="pkop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
   <div class="kruimel"><a href="${P.apps}">Apps</a><span>/</span>Arnhem</div>
   <h1>App laten maken in Arnhem die een proces <span class="serif">echt simpeler maakt.</span></h1>
-  <p class="lead">Voor ondernemers in Arnhem en omgeving die een handmatig proces willen automatiseren of klanten een eigen portaal willen geven. Geen dure app die niemand opent, maar een tool die je elke dag gebruikt. We adviseren eerlijk welke kant het op moet voordat je iets bouwt.</p>
+  <p class="lead">AP Digital ontwikkelt apps vanuit Arnhem. Voor ondernemers in Arnhem en omgeving die een handmatig proces willen automatiseren of klanten een eigen portaal willen geven. Geen dure app die niemand opent, maar een tool die je elke dag gebruikt. We adviseren eerlijk welke kant het op moet voordat je iets bouwt.</p>
   <div class="knoppen-rij" style="margin-top:26px"><a class="knop" href="/contact?over=apps">Plan een gratis kennismaking</a><a class="knop-2" href="#werk">Bekijk voorbeelden</a></div>
 </div></section>
 
