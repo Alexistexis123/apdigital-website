@@ -469,7 +469,7 @@ const diensten = pagina({
   <p class="intro">Je hebt één vaste contactpersoon voor alles.</p>
 </div></section>
 ${dienst('vindbaar', true, false, ICO2.vindbaar, 'Vindbaar in <span class="heel">Google en AI</span>', 'Elke maand meten we waar je staat in Google en in de AI\'s, en verbeteren we wat het meeste oplevert.', ['Elke maand gemeten in Google en AI', 'Nieuwe en betere pagina\'s, elke maand', 'Je Google-bedrijfsprofiel en reviews bijgehouden'], 'vanaf €299 per maand', duo('rhscooter-d.webp', 'rhscooter-m.webp', 'Website RH Scooter Service'), 'Voorbeeld uit ons werk: <b>RH Scooter Service</b>, pagina\'s per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.')}
-${dienst('websites', false, true, ICO2.websites, 'Websites', 'Nieuw of vernieuwd. Een herdesign kost hetzelfde als een nieuwe site.', ['Goed op mobiel, snel en beveiligd', 'Formulier, bel- en WhatsApp-knop', 'Je eigen huisstijl en echte foto\'s'], 'vanaf €299', duo('jacobs-d.webp', 'jacobs-m.webp', 'Website Jacobs Heteren'), 'Voorbeeld uit ons werk: <b>Jacobs Heteren</b>, verhuisbedrijf in Gelderland. De offerte-aanvraag staat direct op de voorpagina.')}
+${dienst('websites', false, true, ICO2.websites, 'Websites', 'Nieuw of vernieuwd. Een herdesign kost hetzelfde als een nieuwe site.', ['Goed op mobiel, snel en beveiligd', 'Formulier, bel- en WhatsApp-knop', 'Je eigen huisstijl en echte foto\'s'], 'vanaf €299', duo('jacobs-d.webp', 'jacobs-m.webp', 'Website Jacobs Heteren'), 'Voorbeeld uit ons werk: <b>Jacobs Heteren</b>, verhuisbedrijf in Gelderland. De offerte-aanvraag staat direct op de voorpagina. Meer werk uit de regio staat bij <a class="tekst-link" href="/websites-laten-maken-arnhem">website laten maken in Arnhem</a>.')}
 ${dienst('apps', true, false, ICO2.apps, 'Apps', 'Software die past op hoe jouw bedrijf werkt, in plaats van andersom.', ['Binnen een week een werkende eerste versie om op te klikken', 'Werkt op telefoon en computer', 'Beheer per maand hoort erbij'], 'vanaf €1.500', duo('moveflow-d.webp', 'moveflow-m.webp', 'MoveFlow met nepdata'), 'Voorbeeld uit ons werk: <b>MoveFlow</b>, planningssysteem voor een verhuisbedrijf. Aanvraag, offerte, planning en werkbon in één dossier per verhuizing. Getoond met nepdata.')}
 ${dienst('auto', false, true, ICO2.auto, 'Automatiseringen met AI', 'Werk dat elke week terugkomt, laten we automatisch lopen. Jij houdt de controle.', ['Gegevens ophalen en koppelen', 'Mails en rapporten op vaste momenten', 'Een moment waarop jij kijkt of goedkeurt'], 'prijs op aanvraag', duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Voorbeeld uit ons werk: <b>Dozenrit</b> voor Jacobs Heteren. Haalt de klanten voor de dozenrit uit de planning, zet ze in de snelste route en geeft de chauffeur een werkbon op zijn telefoon. De mail met de tijd per klant staat klaar om te versturen. Getoond met nepdata.')}
 <section class="sectie licht" id="werkwijze"><div class="wrap">
@@ -679,7 +679,7 @@ function stadPagina(s) {
 
 <section class="sectie smal licht"><div class="wrap">
   <div class="sectie-kop"><div><div class="label">Voorbeelden</div><h2 style="margin-top:12px">Websites die we <span class="serif">bouwden.</span></h2></div><a class="knop-2" href="/werk">Al ons werk →</a></div>
-  <div class="klein">${stadVoorbeelden}</div>
+${GELDERLAND.has(s.slug) ? `  <p class="lead" style="margin:0 0 22px">AP Digital zit in Arnhem. Wat we in de regio bouwden, wat het kost en waar we langskomen staat op <a class="tekst-link" href="${ARNHEM}">website laten maken in Arnhem</a>.</p>\n` : ''}  <div class="klein">${stadVoorbeelden}</div>
 </div></section>
 
 <section class="sectie smal"><div class="wrap twee">
@@ -711,6 +711,151 @@ ${vindbaarBlok}
 <section class="sectie smal licht"><div class="wrap">
   <div class="label" style="margin-bottom:14px">Ook in de buurt en daarbuiten</div>
   <ul class="stad-lijst">${anderen.map(x => `<li><a href="/${x.slug}">${x.naam}</a></li>`).join('')}</ul>
+</div></section>
+`,
+  })
+}
+
+// ---------- ARNHEM: DE HOOFDPAGINA VOOR WEBSITES IN DE REGIO (go Alex 19-12-2026, besluit SEO apdigital.nl in beheer Daan) ----------
+// Pillar voor "website laten maken arnhem". De andere stadspagina's in Gelderland en /diensten linken hierheen (GELDERLAND, ARNHEM_LINK).
+// Alleen feiten met bron, nagekeken op 19-12-2026:
+// - RH Scooter Service: Delta 61, Presikhaaf, Arnhem (footer rhscooterservicearnhem.nl; PDOK: wijk Presikhaaf-Oost); live sinds juni 2026 (vault rh-scooter).
+// - Jacobs Heteren, Flo-Rent (adres Heteren in hun JSON-LD) en Prijs Liftservice (Heteren, werkt in Arnhem, Nijmegen en omgeving, hun JSON-LD); alle vier met AP-credit in de voet.
+// - Her-bergen staat in Eelderwolde, dus niet als project uit de regio. Rotisserie Rubens bouwt zelf en staat nergens publiek bij ons: niet tonen.
+// - Langskomen in Arnhem, Ede, Nijmegen en Wageningen: zelfde zin als op /app-laten-maken-arnhem. NAP zonder straat (besluit Alex 11-12-2026).
+// - Kaartpunten: PDOK-locatieserver (woonplaats-centroide); AP Digital als punt op Arnhem zelf, nooit op het eigen adres.
+// Top 3 Google (gl=nl, niet ingelogd, 19-12-2026): website-laten-maken-arnhem.nl, digiswift.nl, eazyonline.nl. Geen van drie toont een project
+// uit Arnhem met naam, geen kaart, FAQ zonder bedragen. Deze pagina doet dat wel, en blijft even lang als de vorige versie.
+const GELDERLAND = new Set(['apeldoorn', 'doetinchem', 'ede', 'nijmegen', 'tiel', 'wageningen', 'zaltbommel'].map(s => 'websites-laten-maken-' + s))
+const ARNHEM = '/websites-laten-maken-arnhem'
+const REGIO_WERK = [
+  { pijler: 'websites', soort: 'Presikhaaf, Arnhem', titel: 'RH Scooter Service', kort: 'Scooter- en fatbikewerkplaats. Site live sinds juni 2026, met een eigen pagina per merk en per plaats in de regio.', gebouwd: ['Website', 'Pagina per merk', 'Pagina per plaats'], img: 'rhscooter-d.webp', alt: 'Website RH Scooter Service in Arnhem', url: 'https://rhscooterservicearnhem.nl/' },
+  { pijler: 'websites', soort: 'Heteren', titel: 'Jacobs Heteren', kort: 'Verhuisbedrijf. Website met de offerte-aanvraag op de voorpagina. Voor hetzelfde bedrijf bouwden we ook een uren-app en een planningssysteem.', gebouwd: ['Website', 'Uren-app', 'Planning'], img: 'jacobs-d.webp', alt: 'Website Jacobs Heteren', url: 'https://www.jacobsheteren.nl/' },
+  { pijler: 'websites', soort: 'Heteren', titel: 'Flo-Rent Verhuizingen', kort: 'Verhuisbedrijf. Nieuwe site met een offerte-aanvraag in stappen, zodat mensen hun verhuizing makkelijk doorgeven.', gebouwd: ['Redesign', 'Offerte in stappen'], img: 'florent-d.webp', alt: 'Website Flo-Rent Verhuizingen', url: 'https://www.flo-rent.nl/' },
+  { pijler: 'websites', soort: 'Arnhem en Nijmegen', titel: 'Prijs Liftservice', kort: 'Verhuisliften vanuit Heteren. Site met een pagina per plaats en het offerteformulier meteen bovenaan.', gebouwd: ['Website', 'Pagina per plaats'], img: 'prijslift-d.webp', alt: 'Website Prijs Liftservice', url: 'https://prijsliftservice.nl/' },
+]
+const KAART_PUNTEN = [
+  [52.0011, 5.8926, 'AP Digital', 'Arnhem, 6831 AT', '', true],
+  [51.9762, 5.9776, 'RH Scooter Service', 'Presikhaaf, Arnhem', 'https://rhscooterservicearnhem.nl/'],
+  [51.9518, 5.7546, 'Heteren', 'Jacobs Heteren, Flo-Rent, Prijs Liftservice', '/werk'],
+  [51.8348, 5.8332, 'Nijmegen', 'Website laten maken in Nijmegen', '/websites-laten-maken-nijmegen'],
+  [52.0460, 5.6849, 'Ede', 'Website laten maken in Ede', '/websites-laten-maken-ede'],
+  [51.9735, 5.6635, 'Wageningen', 'Website laten maken in Wageningen', '/websites-laten-maken-wageningen'],
+  [52.2108, 5.9737, 'Apeldoorn', 'Website laten maken in Apeldoorn', '/websites-laten-maken-apeldoorn'],
+  [51.9648, 6.3151, 'Doetinchem', 'Website laten maken in Doetinchem', '/websites-laten-maken-doetinchem'],
+  [51.8942, 5.4280, 'Tiel', 'Website laten maken in Tiel', '/websites-laten-maken-tiel'],
+]
+const LANGS = 'In Arnhem, Ede, Nijmegen en Wageningen komen we voor de kennismaking ook gewoon langs.'
+const ARNHEM_FAQ = [
+  ['Wat kost een website laten maken in Arnhem?', `Er zijn vier maten, alle prijzen excl. btw: Startsite €299 (tot 3 pagina's), Website €595 (tot 5 pagina's, wij schrijven de teksten), Bedrijfssite €1.250 (tot 10 pagina's, eigen ontwerp) en Maatwerk vanaf €2.500 voor een webshop, boekingen of koppelingen. Een herdesign kost hetzelfde als een nieuwe site.`],
+  ['Hoe snel staat mijn website online?', 'Een Startsite staat in 2 dagen online, een Website in 7 dagen en een Bedrijfssite in 14 dagen. Maatwerk plannen we in overleg.'],
+  ['Kunnen we in Arnhem afspreken?', `Ja. AP Digital zit in Arnhem. ${LANGS} Verder loopt alles via telefoon, WhatsApp en mail.`],
+  ['Hebben jullie voorbeelden uit Arnhem en omgeving?', 'Ja: RH Scooter Service in Presikhaaf, en in Heteren Jacobs Heteren, Flo-Rent Verhuizingen en Prijs Liftservice. Hierboven staan ze met een link naar de site, en <a href="/werk">al ons werk</a> staat op een aparte pagina.'],
+  ['Houd ik mijn plek in Google als jullie mijn site vernieuwen?', 'Pagina\'s die nu al gevonden worden houden we, of we sturen ze netjes door naar de nieuwe pagina. Zo raak je geen bezoekers kwijt.'],
+  ['Wat gebeurt er na de oplevering?', `De eerste 30 dagen na oplevering lossen we fouten in wat we bouwden gratis op. Nieuwe wensen vallen daar niet onder. ${naDeBouw.keuze} ${WIJZIGINGEN}`],
+  ['Is de website daarna van mij?', 'Ja. Na volledige betaling is de site van jou. Stop je met ons, dan leveren we op verzoek binnen 14 dagen de bestanden aan.'],
+]
+const KAART_STIJL = `<style>
+.regio-werk{grid-template-columns:repeat(2,1fr)}
+.prijstabel{width:100%;border-collapse:collapse;font-size:15px}
+.prijstabel th,.prijstabel td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--lijn-2);vertical-align:top}
+.prijstabel th{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grijs);font-weight:500}
+.prijstabel td:first-child{font-weight:600;color:var(--wit)}
+.prijstabel .bedrag{white-space:nowrap;font-weight:600;color:var(--wit)}
+.prijs-onder{margin:16px 0 0;font-size:14.5px;color:var(--tekst)}
+.werkgebied{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}
+#kaart{position:relative;z-index:0;isolation:isolate;height:400px;border-radius:18px;overflow:hidden;background:#E8E6DF;border:1px solid var(--lijn-2)}
+#kaart .leaflet-tile-pane{filter:grayscale(.85) brightness(1.06) contrast(.92)}
+.speld{width:14px;height:14px;border-radius:50%;background:#0A0A0A;border:3px solid #FFD60A;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.speld.thuis{width:22px;height:22px;background:#FFD60A;border-color:#0A0A0A}
+.nap{margin:18px 0 0;font-size:15px;line-height:1.7}
+.vraag-lijst{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+.vraag-lijst h3{font-size:17px;margin:0 0 6px}
+.vraag-lijst p{margin:0;font-size:15.5px;line-height:1.65}
+.vraag-lijst a{color:inherit;text-decoration:underline;text-decoration-color:var(--geel);text-decoration-thickness:2px}
+.review-arnhem{margin:0;max-width:760px}
+.review-arnhem blockquote{margin:12px 0;font-size:19px;line-height:1.55;color:var(--wit)}
+.review-arnhem figcaption{font-size:14px;color:var(--grijs)}
+@media (max-width:900px){.werkgebied,.vraag-lijst{grid-template-columns:1fr}#kaart{height:320px}}
+@media (max-width:640px){.regio-werk{grid-template-columns:1fr}.prijstabel .verberg{display:none}.prijstabel{font-size:14px}.prijstabel th,.prijstabel td{padding:10px 5px;white-space:nowrap}}
+</style>`
+// Kaart laadt pas als hij in beeld komt (Leaflet zelf gehost in /kaart/, OSM-tegels met grijsfilter, zie naslag lesson_kaart_tiles_carto_sleutel).
+// Op een touchscherm niet slepen met één vinger (anders blijft de pagina hangen), wel de zoomknoppen.
+const KAART_JS = `<script>(function(){var el=document.getElementById('kaart');if(!el)return;var P=${JSON.stringify(KAART_PUNTEN)};function start(){var c=document.createElement('link');c.rel='stylesheet';c.href='/kaart/leaflet.css?v=1';document.head.appendChild(c);var s=document.createElement('script');s.src='/kaart/leaflet.js?v=1';s.onload=function(){var aanraak=window.matchMedia&&matchMedia('(pointer: coarse)').matches;var m=L.map(el,{scrollWheelZoom:false,dragging:!aanraak,tap:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bijdragers</a>'}).addTo(m);var g=[];P.forEach(function(p){var mk=L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="speld'+(p[5]?' thuis':'')+'"></div>',iconSize:p[5]?[22,22]:[14,14],iconAnchor:p[5]?[11,11]:[7,7]}),title:p[2],zIndexOffset:p[5]?1000:0}).addTo(m);var t='<strong>'+p[2]+'</strong><br>'+p[3];if(p[4])t+='<br><a href="'+p[4]+'"'+(/^http/.test(p[4])?' target="_blank" rel="noopener"':'')+'>Bekijk</a>';mk.bindPopup(t);g.push([p[0],p[1]])});m.fitBounds(g,{padding:[24,24]})};document.body.appendChild(s)}if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();start()}},{rootMargin:'300px'});o.observe(el)}else start()})()</script>`
+function arnhemPagina(s) {
+  const waTekst = `Hoi AP Digital, ik wil een website laten maken in ${s.naam}.`
+  const gld = steden.filter(x => GELDERLAND.has(x.slug))
+  const rest = steden.filter(x => x.slug !== s.slug && !GELDERLAND.has(x.slug))
+  const plaatsen = ['Arnhem', ...gld.map(x => x.naam)]
+  return pagina({
+    pad: '/' + s.slug, titel: s.title, beschrijving: s.description, soort: 'inhoud', kopExtra: KAART_STIJL, voetExtra: KAART_JS,
+    og: { titel: s.ogTitle, beschrijving: s.ogDescription },
+    jsonld: [
+      kruimelLd([['Diensten', '/diensten'], [`Website laten maken in ${s.naam}`, '/' + s.slug]]),
+      ld({ '@type': 'Service', serviceType: `Website laten maken in ${s.naam}`, name: `Website laten maken ${s.naam}`, description: s.serviceDescription, provider: BEDRIJF, areaServed: plaatsen.map(n => ({ '@type': 'City', name: n })), url: `${SITE}/${s.slug}`,
+        offers: maten.map(m => ({ '@type': 'Offer', name: m.naam, priceCurrency: 'EUR', price: m.getal, priceSpecification: { '@type': 'PriceSpecification', ...(m.vanaf ? { minPrice: m.getal } : { price: m.getal }), priceCurrency: 'EUR', valueAddedTaxIncluded: false } })) }),
+      faqLd(ARNHEM_FAQ),
+    ],
+    body: `
+<section class="pkop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
+  <div class="kruimel"><a href="${P.websites}">Websites</a><span>/</span>${s.naam}</div>
+  <h1>Website laten maken in <span class="serif">${s.naam}</span></h1>
+  <p class="kicker">${s.kicker}</p>
+  <p class="lead">${s.lead}</p>
+  <div class="knoppen-rij" style="margin-top:26px"><a class="knop" href="#offerte">Vraag een gratis offerte aan</a><a class="knop-2" href="${WA(waTekst)}" target="_blank" rel="noopener">WhatsApp ons</a><a class="knop-2" href="${TEL_HREF}">Bel ${TEL}</a></div>
+  <ul class="feiten"><li>Startsite <strong>online in 2 dagen</strong></li><li>Vaste prijs <strong>vanaf €299</strong></li><li>Reactie binnen 1 werkdag</li><li>Gevestigd in <strong>Arnhem</strong></li></ul>
+</div></section>
+
+<section class="sectie smal licht" id="werk"><div class="wrap">
+  <div class="sectie-kop"><div><div class="label">In de regio</div><h2 style="margin-top:12px">Wat we in en rond Arnhem <span class="serif">bouwden.</span></h2></div><a class="knop-2" href="/werk">Al ons werk →</a></div>
+  <div class="klein regio-werk">${REGIO_WERK.map(p => kaart(p, { rustig: true })).join('')}</div>
+</div></section>
+
+<section class="sectie smal"><div class="wrap">
+  <figure class="review-arnhem"><div class="label geel">Review van een klant uit Arnhem</div><blockquote>“${REVIEWS.items[0][0].split('. ').slice(0, 2).join('. ')}.”</blockquote><figcaption>${REVIEWS.items[0][1]}, Google-review · ${sterRegel}</figcaption></figure>
+</div></section>
+
+<section class="sectie smal licht" id="prijzen"><div class="wrap">
+  <div class="sectie-kop"><div><div class="label">Prijzen</div><h2 style="margin-top:12px">${s.prijs.kop}</h2></div><a class="knop-2" href="/prijzen#websites">Alle prijzen →</a></div>
+  <table class="prijstabel"><thead><tr><th>Maat</th><th>Prijs</th><th>Pagina's</th><th>Online in</th><th class="verberg">Teksten</th></tr></thead><tbody>${maten.map(m => `<tr><td>${m.naam}</td><td class="bedrag">${m.vanaf ? 'vanaf ' : ''}${m.prijs}</td><td>${m.rijen[0][1]}</td><td>${m.rijen[1][1]}</td><td class="verberg">${m.rijen[2][1]}</td></tr>`).join('')}</tbody></table>
+  <p class="prijs-onder">Prijzen excl. btw, vast vooraf. Een herdesign kost hetzelfde als een nieuwe site. ${naDeBouw.keuze} ${naDeBouw.inPakket}</p>
+</div></section>
+
+<section class="sectie smal"><div class="wrap">
+  <div class="sectie-kop"><div><h2>Zo <span class="serif">werken we</span></h2></div></div>
+  ${stappen}
+</div></section>
+
+<section class="sectie smal licht" id="werkgebied"><div class="wrap werkgebied">
+  <div>
+    <div class="label">Werkgebied</div>
+    <h2 style="margin:12px 0 16px">Arnhem en <span class="serif">omgeving.</span></h2>
+    <div class="prose"><p>AP Digital zit in Arnhem. ${LANGS} Verder loopt alles via telefoon, WhatsApp en mail, dus we bouwen ook voor bedrijven elders in Nederland.</p></div>
+    <p class="nap"><strong>AP Digital</strong><br>6831 AT Arnhem, Gelderland<br><a class="tekst-link" href="${TEL_HREF}">${TEL}</a> · <a class="tekst-link" href="mailto:${MAIL}">${MAIL}</a><br>KVK 42080619</p>
+    <ul class="stad-lijst" style="margin-top:20px">${gld.map(x => `<li><a href="/${x.slug}">${x.naam}</a></li>`).join('')}</ul>
+  </div>
+  <div id="kaart" role="region" aria-label="Kaart van Arnhem en omgeving met ons werk en de plaatsen waar we werken"></div>
+</div></section>
+
+<section class="sectie smal" id="vragen"><div class="wrap">
+  <div class="sectie-kop"><div><div class="label">Vragen</div><h2 style="margin-top:12px">Veelgestelde vragen over een <span class="serif">website in Arnhem</span></h2></div></div>
+  <div class="vraag-lijst">${ARNHEM_FAQ.map(([v, a]) => `<div><h3>${v}</h3><p>${a}</p></div>`).join('')}</div>
+</div></section>
+<section class="sectie smal licht" id="offerte"><div class="wrap twee">
+  <div>
+    <div class="label geel">Offerte</div>
+    <h2 style="margin:12px 0 16px">${s.slot.kop}</h2>
+    <p>Vertel kort wat je nodig hebt. Je hoort binnen 1 werkdag van ons, met een vaste prijs vooraf en zonder verkooppraatje. Heb je al een site? Zet de link erbij, dan kijken we er eerst naar.</p>
+    ${contactRegels(waTekst)}
+  </div>
+  ${formulier({ knop: 'Vraag offerte aan', keuzes: false, stad: s.naam, vraag: 'Wat heb je nodig?', standaard: 'Website laten maken' })}
+</div></section>
+
+${vindbaarBlok}
+
+<section class="sectie smal licht"><div class="wrap">
+  <div class="label" style="margin-bottom:14px">Ook buiten Gelderland</div>
+  <ul class="stad-lijst">${rest.map(x => `<li><a href="/${x.slug}">${x.naam}</a></li>`).join('')}<li><a href="/app-laten-maken-arnhem">App laten maken in Arnhem</a></li></ul>
 </div></section>
 `,
   })
@@ -979,7 +1124,7 @@ const pages = {
   'app-laten-maken-arnhem.html': appArnhem,
   '404.html': nietGevonden,
 }
-for (const s of steden) pages[s.slug + '.html'] = fix(stadPagina(s), s.slug + '.html')
+for (const s of steden) pages[s.slug + '.html'] = fix(s.slug === ARNHEM.slice(1) ? arnhemPagina(s) : stadPagina(s), s.slug + '.html')
 for (const [f, o] of Object.entries(OUDE_PAGINAS)) pages[f] = oudePagina(f, o)
 for (const f of Object.keys(pages)) pages[f] = ruitOveral(herlink(pages[f], f))
 
