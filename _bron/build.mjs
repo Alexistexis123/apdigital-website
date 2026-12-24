@@ -15,7 +15,8 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '17' // cache-buster site.css / inhoud.css / site.js
+const V = '17' // cache-buster inhoud.css / site.js
+const V_SITE = '18' // cache-buster site.css, los van V: zo blijven de stadspagina's en hun lastmod ongemoeid als alleen site.css wijzigt
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -75,11 +76,12 @@ const MENU = [['/diensten', 'Diensten', 'diensten'], ['/prijzen', 'Prijzen', 'pr
 // Bovenbalk (feedback Alex 07-12, punt 3): sterren "5,0 op Google" plus WhatsApp-knop rechts. Telefoon: alleen ster + cijfer en het icoon.
 // Instagram-knop: zelfde gele rondje als WhatsApp.
 const IG_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" class="ig-punt"/></svg>'
-function kop(actief) {
+// sub = een pagina onder een menupunt (dienstpagina's): wel gemarkeerd, maar niet als de pagina zelf.
+function kop(actief, sub = false) {
   return `<a class="skip-link" href="#main">Naar de inhoud</a>
 <header class="kop"><div class="wrap">
   <a class="logo" href="/" aria-label="AP Digital, naar de voorpagina"><b>AP</b><span>AP Digital</span></a>
-  <nav class="menu" aria-label="Hoofdmenu">${MENU.map(([h, t, k]) => `<a href="${h}"${actief === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <nav class="menu" aria-label="Hoofdmenu">${MENU.map(([h, t, k]) => `<a href="${h}"${actief === k ? ` aria-current="${sub ? 'true' : 'page'}"` : ''}>${t}</a>`).join('')}</nav>
   <div class="kop-extra"><a class="kop-ster" href="${GOOGLE}" target="_blank" rel="noopener" aria-label="5,0 sterren op Google, bekijk de reviews"><span aria-hidden="true">★</span> 5,0<span class="kop-lang"> op Google</span></a><a class="kop-ico" href="${WA()}" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht">${WA_ICO}</a><a class="kop-ico kop-ig" href="${IG}" target="_blank" rel="noopener" aria-label="AP Digital op Instagram">${IG_ICO}</a></div>
 </div></header>`
 }
@@ -144,7 +146,7 @@ const METEN = `<script defer src="/site.js?v=${V}"></script>
 
 // soort 'v2' = de vijf nieuwe pagina's (site.css). soort 'inhoud' = stadspagina's, app-laten-maken-arnhem, privacy en
 // voorwaarden: zelfde kop, voet en bolletje, hun eigen inhoud in de vorige opmaak (inhoud.css).
-function pagina({ pad, titel, beschrijving, actief = '', body, jsonld = [], og = {}, kopExtra = '', voetExtra = '', noindex = false, soort = 'v2' }) {
+function pagina({ pad, titel, beschrijving, actief = '', sub = false, body, jsonld = [], og = {}, kopExtra = '', voetExtra = '', noindex = false, soort = 'v2' }) {
   const url = SITE + (pad === '/' ? '/' : pad)
   const css = soort === 'inhoud' ? 'inhoud.css' : 'site.css'
   return `<!doctype html>
@@ -171,13 +173,13 @@ ${noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/${css}?v=${V}" />
+<link rel="stylesheet" href="/${css}?v=${soort === 'inhoud' ? V : V_SITE}" />
 ${jsonld.join('\n')}
 ${kopExtra}
 <script>if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js')</script>
 </head>
 <body>
-${kop(actief)}
+${kop(actief, sub)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
@@ -453,10 +455,12 @@ const WERKWIJZE = [
   ['Je krijgt het op papier', 'Wat we bouwen, wanneer het af is en wat het kost. Pas na jouw ja beginnen we.'],
   ['We bouwen, jij kijkt mee', 'Je ziet tussendoor wat er staat. Daarna live, en we blijven bereikbaar.'],
 ]
+// Titel, beeld en "Lees meer" gaan naar de eigen dienstpagina (24-12-2026). Het beeld is een dubbele link: niet in de tabvolgorde.
+const DIENST_PAD = { vindbaar: ['/vindbaar-in-google-en-ai', 'vindbaar in Google en AI'], websites: ['/websites-laten-maken', 'websites'], apps: ['/apps-laten-maken', 'apps'], auto: ['/processen-automatiseren', 'automatiseringen met AI'] }
 const dienst = (id, licht, om, ico, kop, intro, punten, prijs, beeld, onder) => `
 <section class="${licht ? 'licht' : 'met-ruit'}">${licht ? '' : ruit(VAK_RAND)}<div class="wrap"><div class="dienst${om ? ' om' : ''}" id="${id}">
-    <div class="tekst" data-in><span class="ico">${ico}</span><h2>${kop}</h2><p class="intro">${intro}</p><ul>${punten.map(p => `<li>${p}</li>`).join('')}</ul><p class="prijs">${prijs}</p></div>
-    <figure class="voorbeeld" data-in>${beeld}<figcaption>${onder}</figcaption></figure>
+    <div class="tekst" data-in><span class="ico">${ico}</span><h2><a href="${DIENST_PAD[id][0]}">${kop}</a></h2><p class="intro">${intro}</p><ul>${punten.map(p => `<li>${p}</li>`).join('')}</ul><p class="prijs">${prijs}</p><p class="lees"><a class="tekst-link" href="${DIENST_PAD[id][0]}">Lees meer<span class="vo"> over ${DIENST_PAD[id][1]}</span></a></p></div>
+    <figure class="voorbeeld" data-in><a class="beeld-link" href="${DIENST_PAD[id][0]}" tabindex="-1" aria-hidden="true">${beeld}</a><figcaption>${onder}</figcaption></figure>
   </div></div></section>`
 const diensten = pagina({
   pad: '/diensten', actief: 'diensten',
@@ -477,6 +481,182 @@ ${dienst('auto', false, true, ICO2.auto, 'Automatiseringen met AI', 'Werk dat el
   <ol class="werkwijze">${WERKWIJZE.map(([k, t], i) => `<li data-in><span class="nr">${i + 1}</span><h3>${k}</h3><p>${t}</p></li>`).join('')}</ol>
 </div></section>
 ${slot('Wil je weten <span class="serif">wat het kost?</span>', 'Alle prijzen staan gewoon op de site, excl. btw.', '/prijzen', 'Bekijk de prijzen')}`,
+})
+
+// ---------- VIER DIENSTPAGINA'S (ontwerp 24-12-2026, vraag Alex: op een dienst kunnen klikken en er meer over lezen) ----------
+// Op de oude adressen. Niet in het hoofdmenu; ingang is /diensten (kop, beeld en "Lees meer"). Per pagina één volle gele knop, in het slotblok.
+// Bedragen komen uit data.mjs of staan gelijk op /prijzen. Bron van de feiten: vault Areas/AP Digital/aanbod.md en voorwaarden 1.4.
+// Hoofdzoekwoord per pagina (KWFinder NL, 24-12-2026): vindbaar in google 150, website laten maken 4.400, app laten maken 260,
+// processen automatiseren 90. /websites-laten-maken noemt Arnhem bewust niet in titel of h1: die term is van ARNHEM.
+const terug = a => `<p class="terug"><a href="/diensten#${a}"><span aria-hidden="true">←</span> Alle diensten</a></p>`
+const vragenOpen = (faq, a, verder, licht = true) => `
+<section class="sectie${licht ? ' licht' : ''}" id="vragen"><div class="wrap">
+  <h2 data-in>Veelgestelde <span class="serif">vragen</span></h2>
+  <div class="vragen-open">${faq.map(([v, x]) => `<div data-in><h3>${v}</h3><p>${x}</p></div>`).join('')}</div>
+  <p class="verder">${verder} <a class="tekst-link" href="/diensten#${a}">Terug naar alle diensten</a></p>
+</div></section>`
+const aanbodLd = (naam, prijs, { vanaf = false, maand = false, tekst = '' } = {}) => ({ '@type': 'Offer', name: naam, ...(tekst ? { description: tekst } : {}), priceCurrency: 'EUR', price: prijs, priceSpecification: { '@type': maand ? 'UnitPriceSpecification' : 'PriceSpecification', ...(vanaf ? { minPrice: prijs } : { price: prijs }), priceCurrency: 'EUR', ...(maand ? { unitCode: 'MON' } : {}), valueAddedTaxIncluded: false }, seller: { '@id': `${SITE}/#business` } })
+
+// 1. Vindbaar in Google en AI: de meting als kern, daarna het maandritme.
+const VINDBAAR_FAQ = [
+  ['Garanderen jullie een plek in Google of ChatGPT?', 'Nee. Google en de AI\'s bepalen zelf wie ze laten zien. Wat we wel beloven: elke maand meten, verbeteren en laten zien wat het deed.'],
+  ['Wanneer zie ik verschil?', 'Dat hangt af van Google en de AI\'s, dus daar noemen we geen datum voor. In je dashboard zie je elke maand wat er veranderd is.'],
+  ['Heb ik een nieuwe website nodig?', 'Niet altijd. Is je site goed genoeg om op te bouwen, dan werken we daarop verder. Een nieuwe site valt buiten het maandpakket. Wat die kost staat bij <a href="/websites-laten-maken">website laten maken</a>.'],
+  ['Zit ik ergens aan vast?', 'Nee, je kunt elke maand opzeggen, met een maand opzegtermijn. Stop je binnen 3 maanden, dan rekenen we de nulmeting van €295.'],
+]
+const vindbaar = pagina({
+  pad: '/vindbaar-in-google-en-ai', actief: 'diensten', sub: true,
+  titel: 'Vindbaar in Google en AI, vanaf €299 per maand | AP Digital',
+  beschrijving: 'Beter vindbaar in Google en in AI\'s als ChatGPT. We meten elke maand waar je staat en verbeteren je site. Vanaf €299 per maand, elke maand opzegbaar.',
+  jsonld: [kruimelLd([['Diensten', '/diensten'], ['Vindbaar in Google en AI', '/vindbaar-in-google-en-ai']]), dienstLd('Vindbaar in Google en AI', 'Maandpakket: elke maand meten waar je staat in Google en AI, pagina\'s maken en verbeteren, en laten zien wat het deed.', '/vindbaar-in-google-en-ai', { offers: [['Basis', '299'], ['Groei', '499'], ['Compleet', '799']].map(([n, p]) => aanbodLd(n, p, { maand: true })) }), faqLd(VINDBAAR_FAQ)],
+  body: `
+<section class="paginakop met-ruit">${ruit()}<div class="wrap kop-twee">
+  <div>${terug('vindbaar')}
+    <h1>Vindbaar in <span class="serif heel">Google en AI</span></h1>
+    <p class="intro">Vindbaar in Google en AI worden is elke maand werk. Wij meten waar je staat, verbeteren je site en laten zien wat het deed. Vanaf €299 per maand excl. btw, elke maand opzegbaar.</p>
+  </div>
+  <div class="meting" data-in>
+    <p class="meting-kop">Zo volgen we een klantvraag</p>
+    <p class="meting-vraag">“Welke loodgieter in Velp kan ik bellen?”</p>
+    <dl><div><dt>Google</dt><dd>Op welke plek sta je?</dd></div><div><dt>AI-antwoord van Google</dt><dd>Word je genoemd?</dd></div><div><dt>ChatGPT</dt><dd>Word je genoemd?</dd></div><div><dt>Gemini</dt><dd>Word je genoemd?</dd></div></dl>
+    <p class="meting-noot">Een verzonnen voorbeeldvraag. Bij jou zijn het de vragen van jouw klanten.</p>
+  </div>
+</div></section>
+<section class="sectie licht"><div class="wrap ritme">
+  <div class="ritme-start" data-in><h2>Eerst zetten we <span class="serif">de basis goed</span></h2>
+    <ul><li><b>Nulmeting.</b> We leggen vast waar je nu staat. Kost €295, gratis als je minstens 3 maanden blijft.</li><li><b>Je gegevens.</b> We zetten je bedrijf goed in Google, Bing, Apple Kaarten en enkele Nederlandse gidsen.</li></ul></div>
+  <div class="ritme-maand" data-in><h2>Daarna <span class="serif">elke maand</span></h2>
+    <ol><li><h3>Meten</h3><p>Je klantvragen in Google en AI, en een technische controle van je site.</p></li><li><h3>Verbeteren</h3><p>Nieuwe pagina's of betere versies van wat er al staat. Er gaat niets online zonder jouw akkoord.</p></li><li><h3>Laten zien</h3><p>In je eigen dashboard zie je hoe je ervoor staat en wat we deden.</p></li></ol></div>
+</div></section>
+<section class="met-ruit">${ruit(VAK_RAND)}<div class="wrap"><div class="dienst">
+  <div class="tekst" data-in><h2>Gevonden op wat <span class="serif">mensen zoeken</span></h2><p class="intro">RH Scooter Service is een scooterwerkplaats in Arnhem. We bouwden een site met een eigen pagina per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.</p><p class="los"><a class="tekst-link" href="https://rhscooterservicearnhem.nl/" target="_blank" rel="noopener">Bekijk de site van RH Scooter Service</a></p></div>
+  <figure class="voorbeeld" data-in>${duo('rhscooter-d.webp', 'rhscooter-m.webp', 'Website RH Scooter Service')}</figure>
+</div></div></section>
+<section class="sectie licht"><div class="wrap">
+  <h2 data-in>Wie doet <span class="serif">wat?</span></h2>
+  <div class="wie"><div data-in><h3>Dit doen wij</h3><ul><li>Uitzoeken wat jouw klanten vragen</li><li>Teksten schrijven en pagina's bouwen</li><li>Je Google-bedrijfsprofiel bijhouden</li><li>Antwoorden op je reviews schrijven</li></ul></div><div data-in><h3>Dit doe jij</h3><ul><li>Foto's en feiten aanleveren</li><li>Akkoord geven op wat online gaat</li><li>Klanten om een review vragen, met een link en berichtje van ons</li></ul></div></div>
+  <p class="noot">Linkbuilding, socialposts en advertenties zitten niet in het pakket.</p>
+</div></section>
+<section class="sectie" id="prijs"><div class="wrap">
+  <h2 data-in>Wat het kost <span class="serif">per maand</span></h2>
+  <div class="drie-prijzen" data-in>${[['Basis', '€299', 'Tot 8 pagina\'s, 15 klantvragen gevolgd'], ['Groei', '€499', 'Tot 15 pagina\'s, 30 klantvragen, en we volgen je concurrenten'], ['Compleet', '€799', 'Tot 30 pagina\'s, 60 klantvragen, en we volgen je concurrenten']].map(([n, p, t]) => `<div><h3>${n}</h3><p class="bedrag">${p}</p><p>${t}</p></div>`).join('')}</div>
+  <p class="noot">Per maand, excl. btw. Pagina's zijn nieuw of verbeterd. <a class="tekst-link" href="/prijzen#vindbaar">Bekijk precies wat erin zit</a></p>
+</div></section>
+${vragenOpen(VINDBAAR_FAQ, 'vindbaar', '')}
+${slot('Hoe sta jij er <span class="serif">nu voor?</span>', 'Vraag in je bericht om de gratis check. Je krijgt één pagina met waar je staat in Google en AI, en de 3 grootste gaten.', '/contact?over=vindbaar', 'Vraag de gratis check aan')}`,
+})
+
+// 2. Website laten maken: beeld eerst, dan de vier maten als kern.
+const WEBSITE_FAQ = [
+  ['Wat kost een website laten maken?', 'Bij ons €299, €595 of €1.250, excl. btw. Moet je site meer doen, zoals een webshop of boekingen, dan begint het bij €2.500.'],
+  ['Kost een herdesign meer dan een nieuwe site?', 'Nee, het kost hetzelfde.'],
+  ['Houd ik mijn plek in Google?', 'Pagina\'s die nu al gevonden worden houden we, of we sturen ze netjes door naar de nieuwe pagina. Een vaste plek kan niemand beloven.'],
+  ['Kan ik daarna zelf teksten aanpassen?', 'Dat hangt af van hoe we de site bouwen. We bespreken vooraf wat je zelf wilt kunnen en kiezen de bouw daarop.'],
+  ['Is de website van mij?', 'Ja, na volledige betaling. Stop je met ons, dan leveren we op verzoek binnen 14 dagen de bestanden aan.'],
+]
+const MAAT_ZIN = { Startsite: 'Tot 3 pagina\'s. Teksten, foto\'s en logo lever je zelf aan.', Website: 'Tot 5 pagina\'s. Wij schrijven de teksten en stellen elke pagina in op een zoekterm.', Bedrijfssite: 'Tot 10 pagina\'s. Eigen ontwerp, met je reviews en projecten in beeld.', Maatwerk: 'Voor een webshop, boekingen, betalen of koppelingen.' }
+const websitesPagina = pagina({
+  pad: '/websites-laten-maken', actief: 'diensten', sub: true,
+  titel: 'Website laten maken, vaste prijs vanaf €299 | AP Digital',
+  beschrijving: 'Website laten maken voor je bedrijf? Nieuw of vernieuwd, vanaf €299 excl. btw en online vanaf 2 dagen. Bekijk de vier maten en wat erin zit.',
+  jsonld: [kruimelLd([['Diensten', '/diensten'], ['Website laten maken', '/websites-laten-maken']]), dienstLd('Website laten maken', 'Een nieuwe website of een herdesign, in vier maten met een prijs vooraf.', '/websites-laten-maken', { offers: maten.map(m => aanbodLd(m.naam, m.getal, { vanaf: !!m.vanaf, tekst: MAAT_ZIN[m.naam] })) }), faqLd(WEBSITE_FAQ)],
+  body: `
+<section class="paginakop kop-beeld met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
+  ${terug('websites')}
+  <h1>Website laten <span class="serif">maken</span></h1>
+  <p class="intro">Een website laten maken kan bij ons vanaf €299 excl. btw, online vanaf 2 dagen. Een herdesign kost hetzelfde als een nieuwe site.</p>
+  <figure class="groot-beeld">${duo('casa5-d.webp', 'casa5-m.webp', 'Website Casa Agosto Azul', { lui: false, voorrang: true })}<figcaption><b>Casa Agosto Azul</b>, vakantieappartement in de Algarve. In vier talen, met prijzen en beschikbaarheid, zodat gasten direct kunnen boeken. <a class="tekst-link" href="https://casa5.nl/" target="_blank" rel="noopener">Bekijk de site</a></figcaption></figure>
+</div></section>
+<section class="sectie licht" id="maten"><div class="wrap">
+  <h2 data-in>Kies de maat <span class="serif">die past</span></h2>
+  <ul class="maat-rijen">${maten.map(m => `<li data-in><div><h3>${m.naam}</h3><p>${MAAT_ZIN[m.naam]}</p></div><p class="tijd">${m.vanaf ? 'Planning in overleg' : `Online in ${m.rijen[1][1]}`}</p><p class="bedrag">${m.vanaf ? '<small>vanaf</small> ' : ''}${m.prijs}</p></li>`).join('')}</ul>
+  <p class="noot">Prijzen excl. btw. Elke site is goed op mobiel, snel en beveiligd, met een formulier, bel- en WhatsApp-knop. <a class="tekst-link" href="/prijzen#websites">Bekijk alles per maat</a></p>
+</div></section>
+<section class="sectie"><div class="wrap spoor-blok">
+  <h2 data-in>Van gesprek <span class="serif">naar online</span></h2>
+  <ol class="spoor"><li data-in><h3>Je vertelt wat je zoekt</h3><p>Dan zeggen we eerlijk welke maat past.</p></li><li data-in><h3>Je krijgt de prijs op papier</h3><p>Pas na jouw akkoord beginnen we.</p></li><li data-in><h3>Je levert alles in één keer aan</h3><p>Foto's, logo en antwoorden op een vragenlijst. Bij de Startsite ook de teksten. Dan gaat de tijd lopen.</p></li><li data-in><h3>Jij kijkt, wij passen aan</h3><p>1 aanpasronde bij de Startsite, 2 bij de Website, 3 bij de Bedrijfssite.</p></li><li data-in><h3>Je site gaat online</h3><p>Fouten in ons werk lossen we de eerste 30 dagen gratis op.</p></li></ol>
+</div></section>
+<section class="sectie licht"><div class="wrap">
+  <h2 data-in>En als hij <span class="serif">online staat?</span></h2>
+  <div class="wie"><div data-in><h3>Online houden</h3><p>Voor €49 per maand excl. btw regelen we hosting, updates en back-ups.</p></div><div data-in><h3>Zelf hosten</h3><p>Je kiest zelf een hostingpartij en wij helpen met het koppelen. Dan betaal je ons geen maandbedrag.</p></div></div>
+  <p class="noot">Het domein regelen we apart. Wijzigingen na de oplevering kosten ${UUR}. Wil je ook elke maand beter gevonden worden, kijk dan bij <a class="tekst-link" href="/vindbaar-in-google-en-ai">vindbaar in Google en AI</a>. Staat je site bij ons, dan zit Online houden daar bij in.</p>
+</div></section>
+${vragenOpen(WEBSITE_FAQ, 'websites', 'Zit je in de buurt? Bekijk wat we bouwden bij <a class="tekst-link" href="/websites-laten-maken-arnhem">website laten maken in Arnhem</a>.', false)}
+${slot('Welke maat past <span class="serif">bij jou?</span>', 'Vertel kort wat je zoekt. We reageren binnen 1 werkdag, meestal sneller.', '/contact?over=websites', 'Bespreek je website')}`,
+})
+
+// 3. App laten maken: de drie maten als trap, daarna één groot voorbeeld.
+const APP_FAQ = [
+  ['Werkt de app op telefoon en computer?', 'Ja. We bouwen apps die in de browser werken, op allebei. Je hebt er geen app store voor nodig.'],
+  ['Kan de app koppelen met wat ik al gebruik?', 'Vaak wel, bijvoorbeeld met je boekhouding, agenda of e-mail. In het gratis gesprek kijken we wat er kan.'],
+  ['Wat zit er in het beheer per maand?', `Hosting, updates en back-ups. Beheer hoort bij elke app en je kunt het elke maand opzeggen. Wijzigingen kosten ${UUR}. Diensten van anderen, zoals een betaalprovider of sms, betaal je zelf.`],
+  ['Is de app van mij?', 'Na volledige betaling krijg je de broncode van je eigen app.'],
+]
+const APP_MAAT = { 'Tool op maat': 'Een hulpmiddel voor één taak, zoals een offerte-rekenhulp of een boekingsformulier.', 'App op maat': 'Een eigen app waar je team elke dag mee werkt, zoals uren of voorraad.', 'Software op maat': 'Je hele bedrijf in één systeem, zoals een klantportaal met planning.' }
+const appsPagina = pagina({
+  pad: '/apps-laten-maken', actief: 'diensten', sub: true,
+  titel: 'App laten maken op maat, vanaf €1.500 | AP Digital',
+  beschrijving: 'App laten maken voor je bedrijf? Van een kleine tool tot software voor je hele bedrijf, vanaf €1.500 excl. btw. Vaste prijs op papier vóór we beginnen.',
+  jsonld: [kruimelLd([['Diensten', '/diensten'], ['App laten maken', '/apps-laten-maken']]), dienstLd('App laten maken', 'Apps en software op maat voor bedrijven, van een tool voor één taak tot één systeem voor het hele bedrijf.', '/apps-laten-maken', { offers: appMaten.map(m => aanbodLd(m.naam, m.getal, { vanaf: true, tekst: APP_MAAT[m.naam] })) }), faqLd(APP_FAQ)],
+  body: `
+<section class="paginakop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
+  ${terug('apps')}
+  <h1>App laten maken <span class="serif">op maat</span></h1>
+  <p class="intro">Een app laten maken kan bij ons vanaf €1.500 excl. btw. Je krijgt software die past op hoe jouw bedrijf werkt, met een vaste prijs op papier vóór we beginnen.</p>
+</div></section>
+<section class="sectie licht" id="maten"><div class="wrap">
+  <h2 data-in>Hoe groot <span class="serif">is je klus?</span></h2>
+  <div class="trap">${appMaten.map((m, i) => `<div class="trede trede-${i + 1}" data-in><h3>${m.naam}</h3><p>${APP_MAAT[m.naam]}</p><p class="bedrag"><small>vanaf</small> ${m.prijs}</p><p class="klein">${i < 2 ? `Klaar in ${m.rijen[2][1]}, daarna beheer voor ${m.rijen[3][1]} per maand` : 'Planning en beheer in overleg'}</p></div>`).join('')}</div>
+  <p class="noot">Prijzen excl. btw. Wat buiten de afgesproken opdracht valt kost extra, en dat melden we vooraf.</p>
+</div></section>
+<section class="sectie"><div class="wrap">
+  <div class="app-voorbeeld-kop" data-in><h2>Een kassa die ook <span class="serif">de voorraad kent</span></h2><p>Gebouwd voor een winkel die ook online verkoopt.</p></div>
+  <figure class="groot-beeld" data-in>${duo('kassa-d.webp', 'kassa-m.webp', 'Kassa-app met nepdata')}</figure>
+  <dl class="drie-feiten" data-in><div><dt>Afrekenen</dt><dd>Op de telefoon en op de computer.</dd></div><div><dt>Voorraad tellen</dt><dd>In dezelfde app als de kassa.</dd></div><div><dt>Besteladvies</dt><dd>De app zegt wat er bij moet.</dd></div></dl>
+  <p class="noot">Getoond met nepdata. <a class="tekst-link" href="/werk#software">Bekijk meer software die we bouwden</a></p>
+</div></section>
+<section class="sectie licht"><div class="wrap">
+  <h2 data-in>Je klikt er <span class="serif">snel doorheen</span></h2>
+  <ol class="tijdlijn"><li data-in><span>Eerst</span><h3>Gratis gesprek</h3><p>Jij vertelt waar het knelt. Is een app niet nodig, dan zeggen we dat.</p></li><li data-in><span>Daarna</span><h3>Prijs op papier</h3><p>Wat we bouwen, wat het kost en wanneer het af is.</p></li><li class="nadruk" data-in><span>Binnen een week</span><h3>Eerste werkende versie</h3><p>Je klikt er zelf doorheen. De week telt vanaf je akkoord en eerste betaling. Bij Software op maat is het een eerste onderdeel.</p></li><li data-in><span>Tot het af is</span><h3>Verder bouwen</h3><p>Jij kijkt mee, wij bouwen verder tot de app klaar is voor gebruik.</p></li></ol>
+</div></section>
+${vragenOpen(APP_FAQ, 'apps', 'Gaat het om één klus die vanzelf moet lopen? Kijk bij <a class="tekst-link" href="/processen-automatiseren">processen automatiseren</a>. In de regio? Zie <a class="tekst-link" href="/app-laten-maken-arnhem">app laten maken in Arnhem</a>.', false)}
+${slot('Waar loopt je bedrijf <span class="serif">op vast?</span>', 'Vertel het in een gratis gesprek. Je hoort eerlijk of een app zin heeft.', '/contact?over=apps', 'Plan een gratis gesprek')}`,
+})
+
+// 4. Processen automatiseren: één echt voorbeeld als stroom. Dozenrit in de verleden tijd, zoals op /werk (zit nu in het planningssysteem).
+// Bewust geen bedrag, geen maat en niets over beheer of AI-kosten: dat heeft Alex voor lijn D nog niet beslist.
+const AUTO_FAQ = [
+  ['Moet ik alles uit handen geven?', 'Nee. We bouwen een moment in waarop jij kijkt of goedkeurt.'],
+  ['Werkt het met mijn huidige systemen?', 'Vaak wel. In het gratis gesprek kijken we welke systemen je gebruikt en wat daarmee te koppelen is. Kan het niet netjes, dan zeggen we dat ook.'],
+  ['Waarom staat er geen prijs?', 'Een automatisering kan heel klein of heel groot zijn. Daarom krijg je de prijs na een gratis gesprek, op papier, vóór we beginnen.'],
+]
+const autoPagina = pagina({
+  pad: '/processen-automatiseren', actief: 'diensten', sub: true,
+  titel: 'Processen automatiseren met AI voor je bedrijf | AP Digital',
+  beschrijving: 'Processen automatiseren: werk dat elke week terugkomt loopt vanzelf, en jij houdt de controle. Prijs op papier na een gratis gesprek.',
+  jsonld: [kruimelLd([['Diensten', '/diensten'], ['Processen automatiseren', '/processen-automatiseren']]), dienstLd('Processen automatiseren', 'Automatiseringen met AI voor werk dat elke week terugkomt, met een moment waarop een mens kijkt of goedkeurt. Prijs op aanvraag.', '/processen-automatiseren'), faqLd(AUTO_FAQ)],
+  body: `
+<section class="paginakop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
+  ${terug('auto')}
+  <h1>Processen automatiseren <span class="serif heel">met AI</span></h1>
+  <p class="intro">Processen automatiseren betekent dat werk dat elke week terugkomt vanzelf loopt. Jij houdt de controle. De prijs krijg je op papier na een gratis gesprek.</p>
+</div></section>
+<section class="sectie licht"><div class="wrap stroom-blok">
+  <div><h2 data-in>Zo liep een rit <span class="serif">vanzelf</span></h2><p class="onder-kop" data-in>Voor verhuisbedrijf Jacobs Heteren bouwden we de Dozenrit, voor het brengen en ophalen van verhuisdozen.</p>
+    <ol class="stroom"><li data-in><h3>Klanten uit de planning</h3><p>De klanten voor de rit kwamen er vanzelf uit.</p></li><li data-in><h3>In de snelste route</h3><p>De adressen kwamen in de goede volgorde.</p></li><li data-in><h3>Werkbon op de telefoon</h3><p>De chauffeur zag per stop wat hij moest doen.</p></li><li data-in><h3>Een mail per klant</h3><p>Met de tijd erin, klaar om te versturen.</p></li></ol>
+    <p class="noot">De Dozenrit zit nu in het planningssysteem dat we voor hetzelfde bedrijf bouwden.</p></div>
+  <figure data-in>${`<div class="telefoon">${w('dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata, op de telefoon')}</div>`}<figcaption>De werkbon van de chauffeur, getoond met nepdata.</figcaption></figure>
+</div></section>
+<section class="sectie"><div class="wrap">
+  <h2 data-in>Welk werk kan <span class="serif">vanzelf?</span></h2>
+  <ul class="werk-soorten"><li data-in><h3>Overtypen</h3><p>Gegevens ophalen en koppelen tussen systemen die nu los staan.</p></li><li data-in><h3>Steeds dezelfde mail</h3><p>Mails en rapporten staan op vaste momenten klaar.</p></li><li data-in><h3>Puzzelen met de planning</h3><p>Klanten in de snelste route, met een werkbon voor onderweg.</p></li></ul>
+</div></section>
+<section class="sectie licht"><div class="wrap spoor-blok">
+  <h2 data-in>Zo pakken <span class="serif">we het aan</span></h2>
+  <ol class="spoor"><li data-in><h3>Jij vertelt wat je tijd kost</h3><p>In een gratis gesprek, aan de telefoon of aan tafel.</p></li><li data-in><h3>Je krijgt een voorstel op papier</h3><p>Wat we bouwen, wanneer het af is en wat het kost.</p></li><li data-in><h3>We bouwen, jij kijkt mee</h3><p>Je ziet tussendoor wat er staat, en waar jij blijft goedkeuren.</p></li></ol>
+</div></section>
+${vragenOpen(AUTO_FAQ, 'auto', 'Wil je dat je team erin werkt? Kijk dan bij <a class="tekst-link" href="/apps-laten-maken">app laten maken</a>.', false)}
+${slot('Welk werk wil jij <span class="serif">nooit meer zelf doen?</span>', 'Noem één klus die elke week terugkomt. We reageren binnen 1 werkdag, meestal sneller.', '/contact?over=automatisering', 'Plan een gratis gesprek')}`,
 })
 
 // ---------- PRIJZEN ----------
@@ -1056,8 +1236,8 @@ function oudePagina(f, { pad, actief }) {
 // De bouw schrijft deze lijst zelf in vercel.json (de overige redirects en rewrites blijven staan).
 const VERVALLEN = {
   portfolio: '/werk', 'case-casa5': '/werk', 'case-marketing-fit': '/werk', 'bb-websites': '/werk', 'case-rubens': '/werk', 'case-devide': '/werk',
-  pakketten: '/prijzen', 'vindbaar-in-google-en-ai': '/prijzen', webshops: '/prijzen', 'onderhoud-en-hosting': '/prijzen', 'restaurant-websites': '/prijzen', 'horeca-websites': '/prijzen', 'website-redesign': '/prijzen',
-  'software-en-automatisering': '/diensten', 'apps-laten-maken': '/diensten', 'processen-automatiseren': '/diensten', 'websites-laten-maken': '/diensten', websites: '/diensten',
+  pakketten: '/prijzen', webshops: '/prijzen', 'onderhoud-en-hosting': '/prijzen', 'restaurant-websites': '/prijzen', 'horeca-websites': '/prijzen', 'website-redesign': '/prijzen',
+  'software-en-automatisering': '/diensten', websites: '/diensten',
   over: '/contact', 'gratis-check': '/contact', 'gratis-concept': '/contact',
   blog: '/',
   'blog-casa5-in-5-dagen-live': '/werk', 'blog-restaurant-website-voorbeelden': '/werk',
@@ -1068,16 +1248,14 @@ const VERVALLEN = {
 // Interne links mogen preciezer dan de 301: naar het juiste blok op de nieuwe pagina.
 const LINK_PRECIES = {
   pakketten: '/prijzen#websites', 'onderhoud-en-hosting': '/prijzen#websites', webshops: '/prijzen#websites', 'website-redesign': '/prijzen#websites',
-  'vindbaar-in-google-en-ai': '/diensten#vindbaar', 'websites-laten-maken': '/diensten#websites', 'apps-laten-maken': '/diensten#apps',
-  'software-en-automatisering': '/diensten#apps', 'processen-automatiseren': '/diensten#auto',
+  'software-en-automatisering': '/diensten#apps',
 }
-const ANKER_PRECIES = { 'apps-laten-maken#prijzen': '/prijzen#apps', 'vindbaar-in-google-en-ai#pakketten': '/prijzen#vindbaar', 'vindbaar-in-google-en-ai#grens': '/prijzen#vindbaar' }
 const HERLINK_LOG = {}
 // Zet links in href en in JSON-LD (url, item, @id) naar vervallen pagina's om naar de nieuwe. Een breadcrumb krijgt nooit een #.
 function herlink(html, f) {
   return html.replace(/(href="|"(?:url|item|@id)": ")(https:\/\/apdigital\.nl)?\/([a-z0-9-]+)(?:\.html)?\/?(#[^"]*)?(\?[^"#]*)?"/g, (m, voor, abs, slug, anker = '', vraag = '') => {
     if (!(slug in VERVALLEN)) return m
-    let doel = ANKER_PRECIES[slug + anker] || LINK_PRECIES[slug] || VERVALLEN[slug]
+    let doel = LINK_PRECIES[slug] || VERVALLEN[slug]
     if (voor !== 'href="') doel = doel.replace(/#.*$/, '')
     HERLINK_LOG[f] = (HERLINK_LOG[f] || 0) + 1
     return `${voor}${abs ? SITE : ''}${doel}"`
@@ -1121,6 +1299,10 @@ const pages = {
   'prijzen.html': prijzen,
   'werk.html': werk,
   'contact.html': contact,
+  'vindbaar-in-google-en-ai.html': vindbaar,
+  'websites-laten-maken.html': websitesPagina,
+  'apps-laten-maken.html': appsPagina,
+  'processen-automatiseren.html': autoPagina,
   'app-laten-maken-arnhem.html': appArnhem,
   '404.html': nietGevonden,
 }
@@ -1173,11 +1355,12 @@ vc.redirects = [...behouden, ...Object.entries(VERVALLEN).map(([s, d]) => ({ sou
 const kort = v => Array.isArray(v) ? `[${v.map(kort).join(', ')}]` : v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${kort(x)}`).join(', ')} }` : JSON.stringify(v)
 writeFileSync(join(ROOT, 'vercel.json'), `{\n${Object.entries(vc).map(([k, v]) => `  ${JSON.stringify(k)}: ${Array.isArray(v) ? `[\n${v.map(r => '    ' + kort(r)).join(',\n')}\n  ]` : JSON.stringify(v)}`).join(',\n')}\n}\n`)
 
-// Sitemap: de vijf pagina's, de stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden.
+// Sitemap: de vijf pagina's, de vier dienstpagina's, de stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden.
 const indexeerbaar = Object.keys(pages).filter(f => f !== '404.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''))
 const HOOFD = ['/', '/diensten', '/prijzen', '/werk', '/contact']
-const prio = u => u === '/' ? '1.0' : HOOFD.includes(u) ? '0.9' : /^\/(websites|app)-laten-maken-/.test(u) ? '0.7' : '0.3'
-const volgorde = u => HOOFD.includes(u) ? HOOFD.indexOf(u) : /^\/(websites|app)-laten-maken-/.test(u) ? 10 : 20
+const DIENSTEN = Object.values(DIENST_PAD).map(d => d[0])
+const prio = u => DIENSTEN.includes(u) ? '0.8' : u === '/' ? '1.0' : HOOFD.includes(u) ? '0.9' : /^\/(websites|app)-laten-maken-/.test(u) ? '0.7' : '0.3'
+const volgorde = u => DIENSTEN.includes(u) ? 5 + DIENSTEN.indexOf(u) / 10 : HOOFD.includes(u) ? HOOFD.indexOf(u) : /^\/(websites|app)-laten-maken-/.test(u) ? 10 : 20
 indexeerbaar.sort((a, b) => volgorde(a) - volgorde(b) || a.localeCompare(b))
 // lastmod = de laatste commitdatum van het uitvoerbestand (11-12-2026). Anders dan HEAD, nieuw of geen git: VANDAAG.
 // Draait alleen lokaal: Vercel bouwt niet (geen buildCommand, _bron/ staat in .vercelignore) en heeft geen git-historie.
@@ -1185,6 +1368,7 @@ const lastmod = u => {
   const f = u === '/' ? 'index.html' : u.slice(1) + '.html'
   const opt = { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'], encoding: 'utf8' }
   try {
+    execFileSync('git', ['cat-file', '-e', `HEAD:${f}`], opt) // nieuw (of eerder verwijderd en nu terug): VANDAAG
     execFileSync('git', ['diff', '--quiet', 'HEAD', '--', f], opt)
     return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], opt).trim() || VANDAAG
   } catch { return VANDAAG }

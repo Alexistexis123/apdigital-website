@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://apdigital.nl/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
-  <url><loc>https://apdigital.nl/diensten</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
-  <url><loc>https://apdigital.nl/prijzen</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
-  <url><loc>https://apdigital.nl/werk</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
-  <url><loc>https://apdigital.nl/contact</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
+  <url><loc>https://apdigital.nl/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://apdigital.nl/diensten</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://apdigital.nl/prijzen</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://apdigital.nl/werk</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://apdigital.nl/contact</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://apdigital.nl/vindbaar-in-google-en-ai</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apdigital.nl/websites-laten-maken</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apdigital.nl/apps-laten-maken</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apdigital.nl/processen-automatiseren</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://apdigital.nl/app-laten-maken-arnhem</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
   <url><loc>https://apdigital.nl/websites-laten-maken-alkmaar</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
   <url><loc>https://apdigital.nl/websites-laten-maken-almere</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
