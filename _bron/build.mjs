@@ -574,7 +574,7 @@ const websitesPagina = pagina({
 </div></section>
 <section class="sectie"><div class="wrap spoor-blok">
   <h2 data-in>Van gesprek <span class="serif">naar online</span></h2>
-  <ol class="spoor"><li data-in><h3>Je vertelt wat je zoekt</h3><p>Dan zeggen we eerlijk welke maat past.</p></li><li data-in><h3>Je krijgt de prijs op papier</h3><p>Pas na jouw akkoord beginnen we.</p></li><li data-in><h3>Je levert alles in één keer aan</h3><p>Foto's, logo en antwoorden op een vragenlijst. Bij de Startsite ook de teksten. Dan gaat de tijd lopen.</p></li><li data-in><h3>Jij kijkt, wij passen aan</h3><p>1 aanpasronde bij de Startsite, 2 bij de Website, 3 bij de Bedrijfssite.</p></li><li data-in><h3>Je site gaat online</h3><p>Fouten in ons werk lossen we de eerste 30 dagen gratis op.</p></li></ol>
+  <ol class="spoor"><li data-in><h3>Je vertelt wat je zoekt</h3><p>Dan zeggen we eerlijk welke maat past.</p></li><li data-in><h3>Je krijgt de prijs op papier</h3><p>Pas na jouw akkoord beginnen we.</p></li><li data-in><h3>Je levert alles in één keer aan</h3><p>Foto's, logo en antwoorden op een vragenlijst. Bij de Startsite ook de teksten.</p></li><li data-in><h3>Jij kijkt, wij passen aan</h3><p>1 aanpasronde bij de Startsite, 2 bij de Website, 3 bij de Bedrijfssite.</p></li><li data-in><h3>Je site gaat online</h3><p>Fouten in ons werk lossen we de eerste 30 dagen gratis op.</p></li></ol>
 </div></section>
 <section class="sectie licht"><div class="wrap">
   <h2 data-in>En als hij <span class="serif">online staat?</span></h2>
