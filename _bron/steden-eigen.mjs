@@ -1,4 +1,4 @@
-// Vier stadspagina's met een eigen opbouw (ontwerp 27-12-2026, go Alex "go for it"): Amstelveen, Doetinchem, Apeldoorn, Veenendaal.
+// Vier stadspagina's met een eigen opbouw (go Alex 27-12-2026): Amstelveen, Doetinchem, Apeldoorn, Veenendaal.
 // Reden: de stadspagina's waren gemiddeld 65% gelijk (reeksen van 5 woorden). Per pagina bepalen de echte zoekvragen de blokken.
 // Zoekvragen: Search Console, 26-09 t/m 24-12-2026, vertoningen per pagina+zoekvraag. Feiten en bedragen: vault Areas/AP Digital/aanbod.md
 // en voorwaarden 1.4; beschrijvingen van projecten gelijk aan /werk. Geen klant, kantoor of bezoek in deze plaatsen: dat staat er ook zo.
@@ -123,7 +123,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
     // ---------- VEENENDAAL ----------
     // Hoofdzoekwoord: website laten maken veenendaal (345 + 29 "in veenendaal"). Ernaast: ai website laten maken (188, plek 17),
     // website bouwen/maken (130), wordpress (55), software en app (69), webdesign (101).
-    // "Gebruiken jullie zelf AI": ja, zie de commits van deze repo. Beslispunt Alex of dat zo op de site mag.
+    // "Gebruiken jullie zelf AI": ja, zie de commits van deze repo. Akkoord Alex 27-12-2026.
     'websites-laten-maken-veenendaal': {
       beschrijving: 'Website laten maken in Veenendaal vanaf €299 excl. btw, online in 2 dagen. Zoek je een AI-website? Lees wat je zelf kunt doen en wat wij voor je maken.',
       dienst: 'Websites voor bedrijven in Veenendaal, vanaf €299 excl. btw. Ook vindbaarheid in AI en software op maat. Op afstand vanuit Arnhem.',

@@ -1042,9 +1042,9 @@ ${vindbaarBlok}
   })
 }
 
-// ---------- VIER STADSPAGINA'S MET EIGEN OPBOUW (ontwerp 27-12-2026): Amstelveen, Doetinchem, Apeldoorn, Veenendaal ----------
+// ---------- VIER STADSPAGINA'S MET EIGEN OPBOUW (go Alex 27-12-2026): Amstelveen, Doetinchem, Apeldoorn, Veenendaal ----------
 // Teksten, blokken en eigen stijl staan in steden-eigen.mjs. Opmaak van de dienstpagina's (site.css); wat alleen hier nodig is staat in de
-// pagina zelf, zodat site.css en dus de andere pagina's gelijk blijven. Eén volle gele knop per pagina: die van het formulier.
+// pagina zelf, zodat site.css en dus de andere pagina's gelijk blijven. Bovenaan een volle gele knop naar het formulier (wens Alex 27-12-2026), alleen op deze vier; de dienstpagina's houden de randknop.
 const EIGEN = stedenEigen({ duo, maten, appMaten, WERK: WERK_SITES, UUR })
 function stadEigen(s, e) {
   const waTekst = `Hoi AP Digital, ik wil een website laten maken in ${s.naam}.`
@@ -1063,7 +1063,7 @@ function stadEigen(s, e) {
   <div><p class="terug"><a href="${P.websites}"><span aria-hidden="true">←</span> Website laten maken</a></p>
     <h1>Website laten maken in <span class="serif">${s.naam}</span></h1>
     <p class="intro">${e.intro}</p>
-    <p class="los"><a class="knop-rand" href="#offerte">${e.knop}</a></p>
+    <p class="los"><a class="knop" href="#offerte">${e.knop}</a></p>
   </div>${e.kopNaast || ''}
 </div></section>
 ${e.blokken.join('\n')}
