@@ -1055,13 +1055,13 @@ function stadEigen(s, e) {
     jsonld: [
       kruimelLd([['Website laten maken', P.websites], [naam, '/' + s.slug]]),
       ld({ '@type': 'Service', serviceType: 'Website laten maken', name: naam, description: e.dienst, provider: BEDRIJF, areaServed: { '@type': 'City', name: s.naam }, url: `${SITE}/${s.slug}`,
-        offers: e.offers.map(([n, p]) => aanbodLd(n, p, { vanaf: !maten.some(x => x.naam === n && !x.vanaf) || (n === 'Website' && e.offers.length === 3 && p === maten[0].getal) })) }),
+        offers: e.offers.map(([n, p]) => aanbodLd(n, p, { vanaf: !maten.some(x => x.naam === n && !x.vanaf) || (n === 'Website' && p === maten[0].getal) })) }),
       faqLd(e.faq),
     ],
     body: `
 <section class="paginakop met-ruit">${ruit(e.kopNaast ? [] : KOP_VAKJES)}<div class="wrap${e.kopNaast ? ' kop-twee' : ''}">
   <div><p class="terug"><a href="${P.websites}"><span aria-hidden="true">←</span> Website laten maken</a></p>
-    <h1>Website laten maken in <span class="serif">${s.naam}</span></h1>
+    <h1>Website laten maken in <span class="serif">${s.naam.replace(' ', '&nbsp;')}</span></h1>
     <p class="intro">${e.intro}</p>
     <p class="los"><a class="knop" href="#offerte">${e.knop}</a></p>
   </div>${e.kopNaast || ''}

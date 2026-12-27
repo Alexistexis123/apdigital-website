@@ -1,24 +1,5 @@
 {
  "fixes": {
-  "websites-laten-maken-den-haag.html": [
-   "1x /webshops krijgt een 301 naar /websites-laten-maken",
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-ede.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-nijmegen.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-tiel.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-wageningen.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-zaltbommel.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
   "voorwaarden.html": [
    "1x /webshops krijgt een 301 naar /websites-laten-maken",
    "1x /horeca-websites krijgt een 301 naar /restaurant-websites",
@@ -34,12 +15,5 @@
    "1x pijlerpagina Websites"
   ]
  },
- "herlink": {
-  "websites-laten-maken-den-haag.html": 3,
-  "websites-laten-maken-ede.html": 2,
-  "websites-laten-maken-nijmegen.html": 3,
-  "websites-laten-maken-tiel.html": 2,
-  "websites-laten-maken-wageningen.html": 2,
-  "websites-laten-maken-zaltbommel.html": 2
- }
+ "herlink": {}
 }
