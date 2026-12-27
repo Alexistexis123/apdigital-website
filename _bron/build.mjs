@@ -24,9 +24,9 @@ const kaal = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 
 const TEL = '06 1416 0265', TEL_HREF = 'tel:+31614160265', MAIL = 'info@apdigital.nl'
 const WA = (t = 'Hoi AP Digital, ik heb een vraag.') => `https://wa.me/31614160265?text=${encodeURIComponent(t)}`
-// Linkdoelen op de pagina's die blijven: de vervallen pijler- en takpagina's zijn nu blokken op /diensten (besluit Alex 07-12-2026).
-const P = { websites: '/diensten#websites', apps: '/diensten#apps', automatisering: '/diensten#auto' }
-const T1 = '/diensten#vindbaar', T2 = '/diensten#apps', CHECK = '/contact'
+// Linkdoelen op de stadspagina's en app-laten-maken-arnhem: de vier dienstpagina's (go Alex 27-12-2026), niet de blokken op /diensten.
+const P = { websites: '/websites-laten-maken', apps: '/apps-laten-maken', automatisering: '/processen-automatiseren' }
+const T1 = '/vindbaar-in-google-en-ai', T2 = '/apps-laten-maken', CHECK = '/contact'
 
 
 // Afmetingen van de schermen (tegen verspringen bij laden)
@@ -1237,7 +1237,7 @@ function oudePagina(f, { pad, actief }) {
 const VERVALLEN = {
   portfolio: '/werk', 'case-casa5': '/werk', 'case-marketing-fit': '/werk', 'bb-websites': '/werk', 'case-rubens': '/werk', 'case-devide': '/werk',
   pakketten: '/prijzen', webshops: '/prijzen', 'onderhoud-en-hosting': '/prijzen', 'restaurant-websites': '/prijzen', 'horeca-websites': '/prijzen', 'website-redesign': '/prijzen',
-  'software-en-automatisering': '/diensten', websites: '/diensten',
+  'software-en-automatisering': '/diensten', websites: '/websites-laten-maken',
   over: '/contact', 'gratis-check': '/contact', 'gratis-concept': '/contact',
   blog: '/',
   'blog-casa5-in-5-dagen-live': '/werk', 'blog-restaurant-website-voorbeelden': '/werk',
@@ -1248,7 +1248,7 @@ const VERVALLEN = {
 // Interne links mogen preciezer dan de 301: naar het juiste blok op de nieuwe pagina.
 const LINK_PRECIES = {
   pakketten: '/prijzen#websites', 'onderhoud-en-hosting': '/prijzen#websites', webshops: '/prijzen#websites', 'website-redesign': '/prijzen#websites',
-  'software-en-automatisering': '/diensten#apps',
+  'software-en-automatisering': '/apps-laten-maken',
 }
 const HERLINK_LOG = {}
 // Zet links in href en in JSON-LD (url, item, @id) naar vervallen pagina's om naar de nieuwe. Een breadcrumb krijgt nooit een #.

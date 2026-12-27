@@ -41,7 +41,7 @@
     { "source": "/horeca-websites", "destination": "/prijzen", "statusCode": 301 },
     { "source": "/website-redesign", "destination": "/prijzen", "statusCode": 301 },
     { "source": "/software-en-automatisering", "destination": "/diensten", "statusCode": 301 },
-    { "source": "/websites", "destination": "/diensten", "statusCode": 301 },
+    { "source": "/websites", "destination": "/websites-laten-maken", "statusCode": 301 },
     { "source": "/over", "destination": "/contact", "statusCode": 301 },
     { "source": "/gratis-check", "destination": "/contact", "statusCode": 301 },
     { "source": "/gratis-concept", "destination": "/contact", "statusCode": 301 },
