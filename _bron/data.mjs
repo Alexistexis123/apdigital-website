@@ -42,7 +42,7 @@ export const naDeBouw = {
   keuze: `Na de bouw kies je zelf: ${onlineHouden.naam} voor ${onlineHouden.prijs} per maand, of je regelt de hosting zelf.`,
   inPakket: `Neem je een maandpakket voor vindbaarheid, dan zit ${onlineHouden.naam} erbij in.`,
 }
-// Het blok "Dit zit in de Startsite" op /websites-laten-maken en de 24 stadspagina's.
+// Het blok "Dit zit in de Startsite" op /websites-laten-maken en de stadspagina's.
 export const startsite = {
   kop: 'Dit zit in de Startsite van €299',
   punten: ["Tot 3 pagina's", 'Online in 2 dagen', "Teksten, foto's en logo lever je zelf aan", 'Vast ontwerp in jouw kleuren en logo', 'Basis vindbaarheid: titel en omschrijving', 'Formulier, bel- en WhatsApp-knop', '1 aanpasronde', 'Goed op mobiel, snel en beveiligd'],

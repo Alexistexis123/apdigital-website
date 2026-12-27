@@ -1,6 +1,6 @@
 // Generator apdigital.nl (ontwerp v2, bouw 07-12-2026). Draai vanuit de repo-root: BOUWDATUM=JJJJ-MM-DD node _bron/build.mjs
 // - Vijf hoofdpagina's (home, diensten, prijzen, werk, contact) uit ontwerp v2 (apdigital/website-clean/ontwerp-v2/), plus 404.
-// - Blijven staan, niet in het menu: 24 stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden. Nieuwe kop, voet en
+// - Blijven staan, niet in het menu: 11 stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden. Nieuwe kop, voet en
 //   bolletje, inhoud zoals hij was (inhoud.css). Links naar vervallen pagina's worden omgezet (herlink).
 // - Vervallen pagina's krijgen een 301 in vercel.json (VERVALLEN). Schrijft ook site.css, inhoud.css, site.js en sitemap.xml.
 // - _bron/ zelf gaat niet mee naar Vercel (.vercelignore).
@@ -262,7 +262,7 @@ const UUR = '€85 per uur, excl. btw'
 const WIJZIGINGEN = `Wijzigingen doen we tegen uurtarief (${UUR}).`
 // De vaste zinnen over na de bouw, op elke pagina gelijk. De _EURO-varianten zijn voor de oude pagina's en hun JSON-LD ("49 euro").
 // KEUZE = de doorlopende zin: de keuze uit twee over hosting plus kort dat Online houden in een maandpakket zit (uit data.mjs,
-//   staat via startsite.meer ook op de 24 stadspagina's; de bouw stopt onderaan als die uit elkaar lopen).
+//   staat via startsite.meer ook op de stadspagina's; de bouw stopt onderaan als die uit elkaar lopen).
 // IN_PAKKET + IN_PAKKET_PRIJS = de belofte voluit. IN_PAKKET_GRENS = de grens erbij (invulling Harvey 12-11-2026, niet door Alex beslist, dus zo
 //   zuinig mogelijk): één website die bij ons staat, precies wat Online houden is en niets meer, het domein zit er niet in.
 //   Er staat bewust niets over korting voor wie zelf host: dat belooft niemand.
@@ -1297,6 +1297,8 @@ const VERVALLEN = {
   'blog-wat-kost-een-website-laten-maken': '/prijzen', 'blog-moderne-website-vs-oude-website': '/prijzen',
   'blog-waarom-lokale-bedrijven-slechte-websites-hebben': '/diensten', 'blog-waarom-snelheid-belangrijk-is': '/diensten', 'blog-waarom-snelle-websites-meer-aanvragen-opleveren': '/diensten',
   'blog-website-laten-maken-arnhem': '/diensten', 'blog-website-laten-maken-of-zelf-bouwen': '/diensten',
+  // 13 stadspagina's doorgestuurd (go Alex 27-12-2026). Hun teksten staan in de git-geschiedenis van steden.json (t/m 15988aa).
+  ...Object.fromEntries(['alkmaar', 'almere', 'amersfoort', 'amsterdam', 'breda', 'den-bosch', 'eindhoven', 'groningen', 'hilversum', 'leiden', 'oss', 'utrecht', 'zwolle'].map(x => ['websites-laten-maken-' + x, '/websites-laten-maken'])),
 }
 // Interne links mogen preciezer dan de 301: naar het juiste blok op de nieuwe pagina.
 const LINK_PRECIES = {

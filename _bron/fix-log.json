@@ -1,26 +1,5 @@
 {
  "fixes": {
-  "websites-laten-maken-alkmaar.html": [
-   "1x /webshops krijgt een 301 naar /websites-laten-maken",
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-almere.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-amersfoort.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-amsterdam.html": [
-   "1x /webshops krijgt een 301 naar /websites-laten-maken",
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-breda.html": [
-   "1x /webshops krijgt een 301 naar /websites-laten-maken",
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-den-bosch.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
   "websites-laten-maken-den-haag.html": [
    "1x /webshops krijgt een 301 naar /websites-laten-maken",
    "1x hosting/domein apart (besluit Alex 05-11)"
@@ -28,39 +7,16 @@
   "websites-laten-maken-ede.html": [
    "1x hosting/domein apart (besluit Alex 05-11)"
   ],
-  "websites-laten-maken-eindhoven.html": [
-   "1x /webshops krijgt een 301 naar /websites-laten-maken",
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-groningen.html": [
-   "1x /webshops krijgt een 301 naar /websites-laten-maken",
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-hilversum.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-leiden.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
   "websites-laten-maken-nijmegen.html": [
    "1x hosting/domein apart (besluit Alex 05-11)"
   ],
-  "websites-laten-maken-oss.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
   "websites-laten-maken-tiel.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-utrecht.html": [
    "1x hosting/domein apart (besluit Alex 05-11)"
   ],
   "websites-laten-maken-wageningen.html": [
    "1x hosting/domein apart (besluit Alex 05-11)"
   ],
   "websites-laten-maken-zaltbommel.html": [
-   "1x hosting/domein apart (besluit Alex 05-11)"
-  ],
-  "websites-laten-maken-zwolle.html": [
    "1x hosting/domein apart (besluit Alex 05-11)"
   ],
   "voorwaarden.html": [
@@ -79,24 +35,11 @@
   ]
  },
  "herlink": {
-  "websites-laten-maken-alkmaar.html": 3,
-  "websites-laten-maken-almere.html": 2,
-  "websites-laten-maken-amersfoort.html": 2,
-  "websites-laten-maken-amsterdam.html": 3,
-  "websites-laten-maken-breda.html": 3,
-  "websites-laten-maken-den-bosch.html": 3,
   "websites-laten-maken-den-haag.html": 3,
   "websites-laten-maken-ede.html": 2,
-  "websites-laten-maken-eindhoven.html": 3,
-  "websites-laten-maken-groningen.html": 3,
-  "websites-laten-maken-hilversum.html": 2,
-  "websites-laten-maken-leiden.html": 2,
   "websites-laten-maken-nijmegen.html": 3,
-  "websites-laten-maken-oss.html": 2,
   "websites-laten-maken-tiel.html": 2,
-  "websites-laten-maken-utrecht.html": 2,
   "websites-laten-maken-wageningen.html": 2,
-  "websites-laten-maken-zaltbommel.html": 2,
-  "websites-laten-maken-zwolle.html": 2
+  "websites-laten-maken-zaltbommel.html": 2
  }
 }

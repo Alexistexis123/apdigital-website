@@ -7,7 +7,7 @@ Live op **https://apdigital.nl/** — gehost op Vercel, repo: github.com/Alexist
 
 Go Alex 07-12-2026. Bron van het ontwerp: `apdigital/website-clean/ontwerp-v2/` (werkmap). Bouwen: `BOUWDATUM=JJJJ-MM-DD node _bron/build.mjs`.
 - Hoofdmenu = alleen Home (logo), Diensten, Prijzen, Werk, Contact. Templates staan in build.mjs (`home`, `diensten`, `prijzen`, `werk`, `contact`, 404).
-- Blijven, niet in het menu: 24 stadspagina's, app-laten-maken-arnhem, privacy, voorwaarden (inhoud zoals hij was, nieuwe kop/voet).
+- Blijven, niet in het menu: 11 stadspagina's (Arnhem, Apeldoorn, Doetinchem, Veenendaal, Ede, Wageningen, Nijmegen, Tiel, Zaltbommel, Amstelveen, Den Haag; de andere 13 gaan sinds 27-12-2026 met een 301 naar /websites-laten-maken, lijst in `VERVALLEN`), app-laten-maken-arnhem, privacy, voorwaarden (inhoud zoals hij was, nieuwe kop/voet).
 - Vier dienstpagina's (live sinds 27-12-2026): /vindbaar-in-google-en-ai, /websites-laten-maken, /apps-laten-maken en /processen-automatiseren. Niet in het menu, ingang via /diensten (`DIENST_PAD`), de voet en de tegels op home, en sinds 27-12-2026 ook de links op de stadspagina's en /app-laten-maken-arnhem (`P`, `T1`, `T2`). IndexNow (Bing): de sleutel is het bestand `ca5294e5a61714cec487aa9610d54cc2.txt` in de root, laten staan. Eén `.knop` per pagina, bedragen gelijk aan /prijzen, geen Arnhem in titel of h1 (dat is van /websites-laten-maken-arnhem en /app-laten-maken-arnhem). `V_SITE` = cache-buster van site.css, `V` = inhoud.css en site.js.
 - Twee stylesheets: `site.css` (fonts + `_bron/css/basis.css` + `_bron/css/v2.css`) voor de vijf pagina's, `inhoud.css` (fonts + basis + `_bron/oud-site.css` zonder oude kop/voet/home-onderdelen, filter `OUD_WEG`) voor de rest. Bron van gedrag: `_bron/site.js` (wordt naar /site.js gekopieerd). Niet met de hand in site.css, inhoud.css, site.js of de .html's werken.
 - Vervallen pagina's staan in `VERVALLEN` in build.mjs: de bouw zet per pagina een 301 voor /x in vercel.json (/x.html en /x/ stuurt Vercel eerst zelf met 308 naar /x), wist de oude .html en zet interne links om (`herlink`). De bouw stopt bij een dode interne link of een ontbrekend #anker.
@@ -19,7 +19,7 @@ Go Alex 07-12-2026. Bron van het ontwerp: `apdigital/website-clean/ontwerp-v2/` 
 
 Alle pagina's komen uit een generator: `node _bron/build.mjs` (vanuit de repo-root). Daarna committen; niet met de hand in de .html's werken.
 - `_bron/data.mjs`: pijlers, portfolio, verhalen, team (teksten uit het goedgekeurde ontwerp, branch `ontwerp-herstart`).
-- `_bron/steden.json`: de stad-eigen teksten van de 24 stadspagina's (eenmalig uit de oude pagina's gehaald met `extract-steden.mjs`).
+- `_bron/steden.json`: de stad-eigen teksten van de 11 stadspagina's (eenmalig uit de oude pagina's gehaald met `extract-steden.mjs`).
 - `_bron/steden-eigen.mjs` (go live Alex 27-12-2026): Amstelveen, Doetinchem, Apeldoorn en Veenendaal hebben een eigen opbouw per zoekvraag uit Search Console, in de opmaak van de dienstpagina's. Van deze vier gebruikt de bouw uit steden.json alleen nog naam en slug. Nooit blokken tussen deze pagina's kopieren: dat is precies het probleem dat ze oplossen.
 - `_bron/oud/`: de oude pagina's. Blogs, sectorpagina's, cases en juridisch houden die inhoud en krijgen de nieuwe kop, voet en stijl; tekstfixes in `FIXES` in build.mjs.
 - Stijl `site.css`, gedrag `site.js`, schermen in `img/werk/`, fonts zelf gehost in `fonts/` (Geist, Geist Mono, Instrument Serif).

@@ -54,7 +54,20 @@
     { "source": "/blog-waarom-snelheid-belangrijk-is", "destination": "/diensten", "statusCode": 301 },
     { "source": "/blog-waarom-snelle-websites-meer-aanvragen-opleveren", "destination": "/diensten", "statusCode": 301 },
     { "source": "/blog-website-laten-maken-arnhem", "destination": "/diensten", "statusCode": 301 },
-    { "source": "/blog-website-laten-maken-of-zelf-bouwen", "destination": "/diensten", "statusCode": 301 }
+    { "source": "/blog-website-laten-maken-of-zelf-bouwen", "destination": "/diensten", "statusCode": 301 },
+    { "source": "/websites-laten-maken-alkmaar", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-almere", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-amersfoort", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-amsterdam", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-breda", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-den-bosch", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-eindhoven", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-groningen", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-hilversum", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-leiden", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-oss", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-utrecht", "destination": "/websites-laten-maken", "statusCode": 301 },
+    { "source": "/websites-laten-maken-zwolle", "destination": "/websites-laten-maken", "statusCode": 301 }
   ],
   "rewrites": [
     { "source": "/wof-v2/:path*", "destination": "https://wof-v2-deploy.vercel.app/wof-v2/:path*" },
