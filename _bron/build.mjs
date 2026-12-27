@@ -94,7 +94,7 @@ function voet() {
   return `<footer class="voet"><div class="wrap">
   <div class="voet-boven">
     <div class="voet-kol voet-merk"><a class="logo" href="/"><b>AP</b><span>AP Digital</span></a><p class="voet-zin">Websites, vindbaarheid en software voor ondernemers, <span class="serif">uit Arnhem.</span></p></div>
-    ${kol('Diensten', [['/diensten#vindbaar', 'Vindbaar in Google en AI'], ['/diensten#websites', 'Websites'], ['/diensten#apps', 'Apps'], ['/diensten#auto', 'Automatiseringen met AI']])}
+    ${kol('Diensten', [['/vindbaar-in-google-en-ai', 'Vindbaar in Google en AI'], ['/websites-laten-maken', 'Websites'], ['/apps-laten-maken', 'Apps'], ['/processen-automatiseren', 'Automatiseringen met AI']])}
     ${kol('AP Digital', [['/prijzen', 'Prijzen'], ['/werk', 'Werk'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/voorwaarden', 'Voorwaarden']])}
     ${kol('Contact', [[TEL_HREF, `Bel ${TEL}`], [`mailto:${MAIL}`, MAIL], [WA(), 'WhatsApp', true], [GOOGLE, '★ 5,0 op Google', true]])}
   </div>
@@ -436,7 +436,7 @@ const home = pagina({
 
 <section class="sectie licht"><div class="wrap">
   <div class="sectie-kop" data-in><div><div class="label">Wat we doen</div><h2>Waar we je <span class="serif">mee helpen</span></h2></div><a class="tekst-link" href="/diensten">Alle diensten →</a></div>
-  <div class="tegels"><a class="tegel" href="/diensten#vindbaar" data-in><span class="ico">${ICO2.vindbaar}</span><h3>Vindbaar in Google en AI</h3><p>Elke maand gemeten en verbeterd, zodat klanten je vinden.</p><span class="prijs">vanaf €299 per maand →</span></a><a class="tegel" href="/diensten#websites" data-in><span class="ico">${ICO2.websites}</span><h3>Websites</h3><p>Nieuw of vernieuwd. Snel, goed op mobiel en gebouwd om gevonden te worden.</p><span class="prijs">vanaf €299 →</span></a><a class="tegel" href="/diensten#apps" data-in><span class="ico">${ICO2.apps}</span><h3>Apps</h3><p>Software die past op hoe jouw bedrijf werkt.</p><span class="prijs">vanaf €1.500 →</span></a><a class="tegel" href="/diensten#auto" data-in><span class="ico">${ICO2.auto}</span><h3>Automatiseringen met AI</h3><p>Werk dat elke week terugkomt, loopt vanzelf.</p><span class="prijs">prijs op aanvraag →</span></a></div>
+  <div class="tegels"><a class="tegel" href="/vindbaar-in-google-en-ai" data-in><span class="ico">${ICO2.vindbaar}</span><h3>Vindbaar in Google en AI</h3><p>Elke maand gemeten en verbeterd, zodat klanten je vinden.</p><span class="prijs">vanaf €299 per maand →</span></a><a class="tegel" href="/websites-laten-maken" data-in><span class="ico">${ICO2.websites}</span><h3>Websites</h3><p>Nieuw of vernieuwd. Snel, goed op mobiel en gebouwd om gevonden te worden.</p><span class="prijs">vanaf €299 →</span></a><a class="tegel" href="/apps-laten-maken" data-in><span class="ico">${ICO2.apps}</span><h3>Apps</h3><p>Software die past op hoe jouw bedrijf werkt.</p><span class="prijs">vanaf €1.500 →</span></a><a class="tegel" href="/processen-automatiseren" data-in><span class="ico">${ICO2.auto}</span><h3>Automatiseringen met AI</h3><p>Werk dat elke week terugkomt, loopt vanzelf.</p><span class="prijs">prijs op aanvraag →</span></a></div>
 </div></section>
 
 <section class="sectie met-ruit">${ruit(VAK_RAND)}<div class="wrap">
