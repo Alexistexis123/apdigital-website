@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { projecten, pijlers, team, maten, startsite, onlineHouden, zelfHosten, hoofd, naDeBouw, appMaten, appBelofte, appGrens } from './data.mjs'
+import stedenEigen from './steden-eigen.mjs'
 
 const D = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(D, '..')
@@ -1041,6 +1042,58 @@ ${vindbaarBlok}
   })
 }
 
+// ---------- VIER STADSPAGINA'S MET EIGEN OPBOUW (ontwerp 27-12-2026): Amstelveen, Doetinchem, Apeldoorn, Veenendaal ----------
+// Teksten, blokken en eigen stijl staan in steden-eigen.mjs. Opmaak van de dienstpagina's (site.css); wat alleen hier nodig is staat in de
+// pagina zelf, zodat site.css en dus de andere pagina's gelijk blijven. Eén volle gele knop per pagina: die van het formulier.
+const EIGEN = stedenEigen({ duo, maten, appMaten, WERK: WERK_SITES, UUR })
+function stadEigen(s, e) {
+  const waTekst = `Hoi AP Digital, ik wil een website laten maken in ${s.naam}.`
+  const naam = `Website laten maken in ${s.naam}`
+  return pagina({
+    pad: '/' + s.slug, actief: 'diensten', sub: true, titel: `${naam}, vanaf ${maten[0].prijs} | AP Digital`, beschrijving: e.beschrijving,
+    kopExtra: `<style>${e.stijl}</style>`,
+    jsonld: [
+      kruimelLd([['Website laten maken', P.websites], [naam, '/' + s.slug]]),
+      ld({ '@type': 'Service', serviceType: 'Website laten maken', name: naam, description: e.dienst, provider: BEDRIJF, areaServed: { '@type': 'City', name: s.naam }, url: `${SITE}/${s.slug}`,
+        offers: e.offers.map(([n, p]) => aanbodLd(n, p, { vanaf: !maten.some(x => x.naam === n && !x.vanaf) || (n === 'Website' && e.offers.length === 3 && p === maten[0].getal) })) }),
+      faqLd(e.faq),
+    ],
+    body: `
+<section class="paginakop met-ruit">${ruit(e.kopNaast ? [] : KOP_VAKJES)}<div class="wrap${e.kopNaast ? ' kop-twee' : ''}">
+  <div><p class="terug"><a href="${P.websites}"><span aria-hidden="true">←</span> Website laten maken</a></p>
+    <h1>Website laten maken in <span class="serif">${s.naam}</span></h1>
+    <p class="intro">${e.intro}</p>
+    <p class="los"><a class="knop-rand" href="#offerte">${e.knop}</a></p>
+  </div>${e.kopNaast || ''}
+</div></section>
+${e.blokken.join('\n')}
+<section class="sectie licht" id="vragen"><div class="wrap">
+  <h2 data-in>${e.faqKop}</h2>
+  <div class="vragen-open">${e.faq.map(([v, x]) => `<div data-in><h3>${v}</h3><p>${x}</p></div>`).join('')}</div>${e.faqOnder ? `
+  <p class="noot">${e.faqOnder}</p>` : ''}
+</div></section>
+<section class="sectie" id="offerte"><div class="wrap"><div class="contact">
+  <div data-in><h2>${e.slot[0]}</h2><p class="onder-kop">${e.slot[1]}</p>
+    <div class="direct"><a href="${TEL_HREF}"><small>Bellen</small>${TEL}</a><a href="${WA(waTekst)}" target="_blank" rel="noopener"><small>WhatsApp</small>Stuur een bericht</a><a href="mailto:${MAIL}"><small>Mail</small>${MAIL}</a></div>
+    <p style="margin-top:28px">${sterRegel}</p></div>
+  <div class="formkaart" data-in>
+    <form class="form" id="contactForm" novalidate>
+      <input type="hidden" id="pakket" name="pakket" value=""><input type="hidden" id="abo" name="abo" value="">
+      <input type="hidden" id="stad" name="stad" value="${s.naam}"><input type="hidden" id="looking_for" name="looking_for" value="Website laten maken">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div id="formFields" class="form">
+        <div class="rij"><label class="veld">Naam<input id="name" name="name" autocomplete="name" required><span class="veld-fout">Vul je naam in</span></label><label class="veld">Bedrijf<input id="company" name="company" autocomplete="organization"></label></div>
+        <div class="rij"><label class="veld">Telefoon<input id="phone" name="phone" type="tel" autocomplete="tel"></label><label class="veld">E-mail<input id="email" name="email" type="email" autocomplete="email"><span class="veld-fout">Vul een e-mailadres of telefoonnummer in</span></label></div>
+        <label class="veld">Je bericht<textarea id="message" name="message" rows="4"></textarea></label>
+        <div><button class="knop" type="submit">Versturen</button><p class="privacy-regel">We gebruiken je gegevens alleen om contact met je op te nemen. Zie ons <a href="/privacy">privacybeleid</a>.</p></div>
+      </div>
+      <div class="form-success" id="formSuccess" role="status"><h2>Verstuurd. Bedankt!</h2><p>We reageren binnen 1 werkdag, meestal sneller.</p></div>
+    </form>
+  </div>
+</div></div></section>`,
+  })
+}
+
 // ---------- APP LATEN MAKEN ARNHEM ----------
 const appArnhemFaq = [
   ['Web-app of een echte app in de App Store?', 'Voor de meeste bedrijven is een web-app de slimste keuze. Die werkt op iPhone, Android en desktop vanuit een en dezelfde code, en je kunt hem op het startscherm zetten als een gewone app. Een native app in de App Store is alleen nodig bij zware eisen zoals offline gebruik of camera- en sensorfuncties. We adviseren eerlijk welke kant het op moet, voordat je iets bouwt.'],
@@ -1306,7 +1359,7 @@ const pages = {
   'app-laten-maken-arnhem.html': appArnhem,
   '404.html': nietGevonden,
 }
-for (const s of steden) pages[s.slug + '.html'] = fix(s.slug === ARNHEM.slice(1) ? arnhemPagina(s) : stadPagina(s), s.slug + '.html')
+for (const s of steden) pages[s.slug + '.html'] = EIGEN[s.slug] ? stadEigen(s, EIGEN[s.slug]) : fix(s.slug === ARNHEM.slice(1) ? arnhemPagina(s) : stadPagina(s), s.slug + '.html')
 for (const [f, o] of Object.entries(OUDE_PAGINAS)) pages[f] = oudePagina(f, o)
 for (const f of Object.keys(pages)) pages[f] = ruitOveral(herlink(pages[f], f))
 

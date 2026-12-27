@@ -20,6 +20,7 @@ Go Alex 07-12-2026. Bron van het ontwerp: `apdigital/website-clean/ontwerp-v2/` 
 Alle pagina's komen uit een generator: `node _bron/build.mjs` (vanuit de repo-root). Daarna committen; niet met de hand in de .html's werken.
 - `_bron/data.mjs`: pijlers, portfolio, verhalen, team (teksten uit het goedgekeurde ontwerp, branch `ontwerp-herstart`).
 - `_bron/steden.json`: de stad-eigen teksten van de 24 stadspagina's (eenmalig uit de oude pagina's gehaald met `extract-steden.mjs`).
+- `_bron/steden-eigen.mjs` (ontwerp 27-12-2026, branch `steden-eigen`, wacht op Alex): Amstelveen, Doetinchem, Apeldoorn en Veenendaal hebben een eigen opbouw per zoekvraag uit Search Console, in de opmaak van de dienstpagina's. Van deze vier gebruikt de bouw uit steden.json alleen nog naam en slug. Nooit blokken tussen deze pagina's kopieren: dat is precies het probleem dat ze oplossen.
 - `_bron/oud/`: de oude pagina's. Blogs, sectorpagina's, cases en juridisch houden die inhoud en krijgen de nieuwe kop, voet en stijl; tekstfixes in `FIXES` in build.mjs.
 - Stijl `site.css`, gedrag `site.js`, schermen in `img/werk/`, fonts zelf gehost in `fonts/` (Geist, Geist Mono, Instrument Serif).
 - Meten blijft `events.js` (GA4, Ads, Consent Mode, Meta Pixel na consent) + Vercel Analytics + Clarity. Formulier: Web3Forms, ids `contactForm`/`formSuccess`/`looking_for` niet hernoemen (events.js leunt erop).
