@@ -412,12 +412,23 @@ const slot = (kop, tekst, href, knop, metRuit = true) => `
   <p class="ster-onder">${sterRegel}</p>
 </div></section>`
 // Reviews: ingekort, zoals in het ontwerp. Staan echt op Google (REVIEWS hierboven, 5,0 uit 3).
-const reviewsV2 = `
-<section class="sectie licht"><div class="wrap"><div class="sectie-kop" data-in><div><div class="label">Wat klanten zeggen</div><h2>Reviews op <span class="serif">Google.</span></h2></div><div class="reviews-top"><strong>${REVIEWS.score}</strong><span class="klein">${REVIEWS.aantal} reviews, ingekort</span></div></div><div class="reviews"><figure class="review" data-in><div class="ster" aria-label="5 sterren">★★★★★</div><blockquote>“Topbedrijf! Vanaf de eerste stap tot en met de oplevering ben ik ontzettend goed geholpen. Alles werd duidelijk uitgelegd en er werd echt met mij meegedacht.”</blockquote><figcaption>RH Scooter Service Arnhem, Google-review</figcaption></figure><figure class="review" data-in><div class="ster" aria-label="5 sterren">★★★★★</div><blockquote>“Top ervaring met APDigital. Duidelijke communicatie, snel geschakeld en het resultaat mag er zijn: professioneel, snel en werkt perfect op desktop en mobiel.”</blockquote><figcaption>Laisser-faire, Google-review</figcaption></figure></div></div></section>`
+const reviewsV2 = (label = 'Wat klanten zeggen') => `
+<section class="sectie licht"><div class="wrap"><div class="sectie-kop" data-in><div>${label ? `<div class="label">${label}</div>` : ''}<h2>Reviews op <span class="serif">Google.</span></h2></div><div class="reviews-top"><strong>${REVIEWS.score}</strong><span class="klein">${REVIEWS.aantal} reviews, ingekort</span></div></div><div class="reviews"><figure class="review" data-in><div class="ster" aria-label="5 sterren">★★★★★</div><blockquote>“Topbedrijf! Vanaf de eerste stap tot en met de oplevering ben ik ontzettend goed geholpen. Alles werd duidelijk uitgelegd en er werd echt met mij meegedacht.”</blockquote><figcaption>RH Scooter Service Arnhem, Google-review</figcaption></figure><figure class="review" data-in><div class="ster" aria-label="5 sterren">★★★★★</div><blockquote>“Top ervaring met APDigital. Duidelijke communicatie, snel geschakeld en het resultaat mag er zijn: professioneel, snel en werkt perfect op desktop en mobiel.”</blockquote><figcaption>Laisser-faire, Google-review</figcaption></figure></div></div></section>`
 
 // ---------- HOME ----------
-const home = pagina({
-  pad: '/',
+// VOORBEELD 29-12-2026 (branch home-voorbeeld, niet live, wacht op Alex). Twee koppen, verder gelijk: A = index.html, B = home-b.html
+// (noindex, niet in de sitemap; weghalen zodra Alex kiest). Diensten: op de computer een lijst, op de telefoon kaarten die je veegt
+// (gewone horizontale scroll met scroll-snap, werkt zonder script; het script doet alleen de streepjes eronder). Prijzen: vault aanbod.md.
+const HOME_DIENSTEN = [
+  ['/vindbaar-in-google-en-ai', 'Vindbaar in Google en AI', 'Elke maand meten we waar je staat en verbeteren we je site.', '<span>vanaf</span> <b>€299</b> per maand'],
+  ['/websites-laten-maken', 'Websites', 'Nieuw of vernieuwd, en ook op de telefoon goed te gebruiken.', `<span>vanaf</span> <b>${maten[0].prijs}</b>`],
+  ['/webshop-laten-maken', 'Webshops', 'Je klanten bestellen en betalen online.', `<span>vanaf</span> <b>${webshop.prijs}</b>`],
+  ['/apps-laten-maken', 'Apps', 'Software die past op hoe jouw bedrijf werkt.', `<span>vanaf</span> <b>${appMaten[0].prijs}</b>`],
+  ['/processen-automatiseren', 'Automatiseringen met AI', 'Werk dat elke week terugkomt, loopt vanzelf.', '<span>prijs</span> <b>op aanvraag</b>'],
+]
+const HOME_JS = `<script>(function(){var l=document.querySelector('.diensten-lijst'),s=document.querySelector('.diensten-stip');if(!l||!s)return;var k=[].slice.call(l.children),b=[].slice.call(s.children),bezig=0;s.classList.add('aan');function nu(){bezig=0;var m=l.scrollWidth-l.clientWidth,x=l.scrollLeft,i=x>=m-4?k.length-1:Math.round(x/(k[1].offsetLeft-k[0].offsetLeft));b.forEach(function(e,n){e.setAttribute('aria-current',n===i?'true':'false')})}l.addEventListener('scroll',function(){if(!bezig){bezig=1;requestAnimationFrame(nu)}},{passive:true});b.forEach(function(e,n){e.addEventListener('click',function(){l.scrollLeft=k[n].offsetLeft-k[0].offsetLeft})})})()</script>`
+const homePagina = (kop, extra = {}) => pagina({
+  pad: '/', kopExtra: `<style>\n${readFileSync(join(D, 'css/home.css'), 'utf8').replace(/\r\n/g, '\n').replace(/^\/\*.*\*\/\n/, '')}</style>`, voetExtra: HOME_JS, ...extra,
   titel: 'AP Digital Arnhem | Vindbaar in Google en AI, sites en apps',
   beschrijving: 'Websites, apps en automatiseringen voor ondernemers, en vindbaar in Google en AI. AP Digital, Arnhem.',
   jsonld: [
@@ -427,26 +438,29 @@ const home = pagina({
   body: `
 <section class="hero met-ruit">${ruit(HERO_VAKJES, HERO_KLEIN)}<div class="wrap">
   <div>
-    <div class="label">AP Digital · Arnhem</div>
-    <h1 style="margin-top:18px">Digitaal werk dat <span class="serif">gewoon werkt.</span></h1>
-    <p class="intro">Jij onderneemt, wij regelen je website, je vindbaarheid en je software.</p>
+    <h1>${kop}</h1>
+    <p class="intro">Wij bouwen je website, app of webshop en zorgen dat klanten je vinden.</p>
     <div class="knoppen"><a class="knop" href="/contact">Neem contact op</a><p class="score"><span>★★★★★</span> ${REVIEWS.score} op Google, ${REVIEWS.aantal} reviews</p></div>
   </div>
   <div data-in>${wissel}</div>
 </div></section>
 
 <section class="sectie licht"><div class="wrap">
-  <div class="sectie-kop" data-in><div><div class="label">Wat we doen</div><h2>Waar we je <span class="serif">mee helpen</span></h2></div><a class="tekst-link" href="/diensten">Alle diensten</a></div>
-  <div class="tegels"><a class="tegel" href="/vindbaar-in-google-en-ai" data-in><span class="ico">${ICO2.vindbaar}</span><h3>Vindbaar in Google en AI</h3><p>Elke maand gemeten en verbeterd, zodat klanten je vinden.</p><span class="prijs">vanaf €299 per maand</span></a><a class="tegel" href="/websites-laten-maken" data-in><span class="ico">${ICO2.websites}</span><h3>Websites</h3><p>Nieuw of vernieuwd. Snel, goed op mobiel en gebouwd om gevonden te worden.</p><span class="prijs">vanaf €299</span></a><a class="tegel" href="/apps-laten-maken" data-in><span class="ico">${ICO2.apps}</span><h3>Apps</h3><p>Software die past op hoe jouw bedrijf werkt.</p><span class="prijs">vanaf €1.500</span></a><a class="tegel" href="/processen-automatiseren" data-in><span class="ico">${ICO2.auto}</span><h3>Automatiseringen met AI</h3><p>Werk dat elke week terugkomt, loopt vanzelf.</p><span class="prijs">prijs op aanvraag</span></a></div>
+  <div class="sectie-kop diensten-kop" data-in><div><h2>Waar we je <span class="serif">mee helpen</span></h2></div><a class="tekst-link" href="/diensten">Alle diensten</a></div>
+  <ul class="diensten-lijst" role="list" aria-label="Onze diensten" data-in>${HOME_DIENSTEN.map(([href, naam, zin, prijs]) => `<li><a href="${href}"><h3>${naam}</h3><p>${zin}</p><span class="prijs">${prijs}</span></a></li>`).join('')}</ul>
+  <div class="diensten-stip" role="group" aria-label="Kies een dienst">${HOME_DIENSTEN.map(([, naam], i) => `<button type="button" aria-label="Toon ${naam}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>
+  <p class="noot">Prijzen excl. btw.</p>
 </div></section>
 
 <section class="sectie met-ruit">${ruit(VAK_RAND)}<div class="wrap">
   <div class="sectie-kop" data-in><div><h2>Ons <span class="serif">werk</span></h2></div><a class="tekst-link" href="/werk">Bekijk al ons werk</a></div>
   <div class="drie"><figure data-in><a href="/werk" class="beeld">${w('jacobs-d.webp', 'Website Jacobs Heteren')}</a><figcaption><h3>Jacobs Heteren</h3><p>Verhuisbedrijf in Gelderland.</p></figcaption></figure><figure data-in><a href="/werk" class="beeld">${w('rhscooter-d.webp', 'Website RH Scooter Service')}</a><figcaption><h3>RH Scooter Service</h3><p>Scooterwerkplaats in Arnhem.</p></figcaption></figure><figure data-in><a href="/werk" class="beeld">${w('casa5-d.webp', 'Website Casa Agosto Azul')}</a><figcaption><h3>Casa Agosto Azul</h3><p>Vakantieappartement in de Algarve.</p></figcaption></figure></div>
 </div></section>
-${reviewsV2}
+${reviewsV2('')}
 ${slot('Even <span class="serif">kennismaken?</span>', 'Vertel kort waar het over gaat. We reageren binnen 1 werkdag, meestal sneller.', '/contact', 'Neem contact op', true)}`,
 })
+const home = homePagina('Digitaal werk dat <span class="serif">gewoon werkt.</span>')
+const homeB = homePagina('Meer klanten uit <span class="serif">Google en AI</span>', { pad: '/home-b', noindex: true })
 
 // ---------- DIENSTEN ----------
 // Werkwijze in 4 stappen = de vaste stappen van de vorige site (const stappen), als één rij (besluit Alex 07-12).
@@ -831,7 +845,7 @@ const werk = pagina({
 <section class="met-ruit" id="software">${ruit(VAK_RAND)}<div class="wrap">
   <h2 class="groep-kop">Software</h2>${WERK_SOFTWARE.map(([media, soort, naam, tekst, url, linktekst], i) => caseV2(i % 2 === 1, media, soort, naam, tekst, url || '', i === 0, linktekst)).join('')}
 </div></section>
-${reviewsV2}
+${reviewsV2()}
 ${slot('Ook zoiets voor <span class="serif">jouw bedrijf?</span>', '', '/contact', 'Neem contact op')}`,
 })
 
@@ -1431,6 +1445,7 @@ const pages = {
   'webshop-laten-maken.html': webshopPagina,
   'app-laten-maken-arnhem.html': appArnhem,
   '404.html': nietGevonden,
+  'home-b.html': homeB,
 }
 for (const s of steden) pages[s.slug + '.html'] = EIGEN[s.slug] ? stadEigen(s, EIGEN[s.slug]) : fix(s.slug === ARNHEM.slice(1) ? arnhemPagina(s) : stadPagina(s), s.slug + '.html')
 for (const [f, o] of Object.entries(OUDE_PAGINAS)) pages[f] = oudePagina(f, o)
@@ -1482,7 +1497,7 @@ const kort = v => Array.isArray(v) ? `[${v.map(kort).join(', ')}]` : v && typeof
 writeFileSync(join(ROOT, 'vercel.json'), `{\n${Object.entries(vc).map(([k, v]) => `  ${JSON.stringify(k)}: ${Array.isArray(v) ? `[\n${v.map(r => '    ' + kort(r)).join(',\n')}\n  ]` : JSON.stringify(v)}`).join(',\n')}\n}\n`)
 
 // Sitemap: de vijf pagina's, de vier dienstpagina's, de stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden.
-const indexeerbaar = Object.keys(pages).filter(f => f !== '404.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''))
+const indexeerbaar = Object.keys(pages).filter(f => f !== '404.html' && f !== 'home-b.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''))
 const HOOFD = ['/', '/diensten', '/prijzen', '/werk', '/contact']
 const DIENSTEN = [...Object.values(DIENST_PAD).map(d => d[0]), WEBSHOP]
 const prio = u => DIENSTEN.includes(u) ? '0.8' : u === '/' ? '1.0' : HOOFD.includes(u) ? '0.9' : /^\/(websites|app)-laten-maken-/.test(u) ? '0.7' : '0.3'
