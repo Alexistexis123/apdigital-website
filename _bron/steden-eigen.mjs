@@ -7,7 +7,7 @@ const link = (href, t) => `<a class="tekst-link" href="${href}"${/^http/.test(hr
 const m = s => `<span class="serif">${s}</span>`
 const sectie = (licht, inhoud, cls = '') => `<section class="sectie${licht ? ' licht' : ''}"${cls}><div class="wrap">${inhoud}</div></section>`
 
-export default ({ duo, maten, appMaten, WERK, UUR }) => {
+export default ({ duo, webshop, maten, appMaten, WERK, UUR }) => {
   const [start, web, bedrijf, op] = maten
   const [tool, app] = appMaten
   const werk = id => WERK.find(x => x[0] === id)
@@ -19,15 +19,15 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
     // Hoofdzoekwoord: website laten maken amstelveen (573). Ernaast: webdesign (670), webshop laten bouwen/op maat/bouwen/laten maken (1.259 samen),
     // website bouwen (427), website op maat (360), webapplicatie(s) (456), online marketing(bureau) (230).
     'websites-laten-maken-amstelveen': {
-      beschrijving: 'Website, webshop of webapplicatie laten maken in Amstelveen? Website vanaf €299, online in 2 dagen. Webshop op maat vanaf €2.500. Prijzen excl. btw.',
-      dienst: 'Websites vanaf €299, webshops en andere sites op maat vanaf €2.500 en webapplicaties vanaf €5.000, excl. btw. Op afstand gemaakt vanuit Arnhem.',
-      offers: [['Website', start.getal], ['Webshop of site op maat', op.getal], ['Webapplicatie', app.getal]],
-      intro: `Een website laten maken in Amstelveen kan vanaf ${start.prijs} excl. btw, online in 2 dagen. Een webshop of een andere site op maat begint bij ${op.prijs}, met de planning in overleg.`,
+      beschrijving: 'Website, webshop of webapplicatie laten maken in Amstelveen? Website vanaf €299, online in 2 dagen. Webshop vanaf €1.500. Prijzen excl. btw.',
+      dienst: 'Websites vanaf €299, webshops vanaf €1.500, andere sites op maat vanaf €2.500 en webapplicaties vanaf €5.000, excl. btw. Op afstand gemaakt vanuit Arnhem.',
+      offers: [['Website', start.getal], ['Webshop', webshop.getal], ['Site op maat', op.getal], ['Webapplicatie', app.getal]],
+      intro: `Een website laten maken in Amstelveen kan vanaf ${start.prijs} excl. btw, online in 2 dagen. Een webshop begint bij ${webshop.prijs} en een andere site op maat bij ${op.prijs}, met de planning in overleg.`,
       knop: 'Vertel wat je zoekt',
       stijl: `.maat-rijen.keuze li{grid-template-columns:minmax(0,1fr) 210px 230px}.licht .paar{border-top:0;padding:56px 0 0}@media (max-width:760px){.maat-rijen.keuze li{grid-template-columns:minmax(0,1fr) auto}}`,
       blokken: [
         sectie(true, `<h2 data-in>Wat moet een bezoeker ${m('kunnen?')}</h2><p class="onder-kop" data-in>Dat bepaalt wat je nodig hebt, en dus de prijs.</p>
-  <ul class="maat-rijen keuze"><li data-in><div><h3>Lezen en contact opnemen</h3><p>Dan is een website genoeg. Er zijn drie maten, tot 3, 5 of 10 pagina's. Altijd met een formulier, bel- en WhatsApp-knop.</p></div><p class="tijd">Online in 2 tot 14 dagen</p><p class="bedrag"><small>vanaf</small> ${start.prijs}</p></li><li data-in><div><h3>Kopen, boeken of betalen</h3><p>Dan wordt het een webshop of een site op maat.</p></div><p class="tijd">Planning in overleg</p><p class="bedrag"><small>vanaf</small> ${op.prijs}</p></li><li data-in><div><h3>Inloggen en gegevens bijhouden</h3><p>Dan heb je een webapplicatie nodig, bijvoorbeeld voor de uren of de voorraad van je team.</p></div><p class="tijd">Klaar in 4 tot 6 weken</p><p class="bedrag"><small>vanaf</small> ${app.prijs}</p></li></ul>
+  <ul class="maat-rijen keuze"><li data-in><div><h3>Lezen en contact opnemen</h3><p>Dan is een website genoeg. Er zijn drie maten, tot 3, 5 of 10 pagina's. Altijd met een formulier, bel- en WhatsApp-knop.</p></div><p class="tijd">Online in 2 tot 14 dagen</p><p class="bedrag"><small>vanaf</small> ${start.prijs}</p></li><li data-in><div><h3>Kopen en afrekenen</h3><p>Dan wordt het een webshop.</p></div><p class="tijd">Planning in overleg</p><p class="bedrag"><small>vanaf</small> ${webshop.prijs}</p></li><li data-in><div><h3>Boeken of koppelen</h3><p>Dan wordt het een site op maat.</p></div><p class="tijd">Planning in overleg</p><p class="bedrag"><small>vanaf</small> ${op.prijs}</p></li><li data-in><div><h3>Inloggen en gegevens bijhouden</h3><p>Dan heb je een webapplicatie nodig, bijvoorbeeld voor de uren of de voorraad van je team.</p></div><p class="tijd">Klaar in 4 tot 6 weken</p><p class="bedrag"><small>vanaf</small> ${app.prijs}</p></li></ul>
   <p class="noot">Bedragen excl. btw. Bij een webapplicatie komt beheer voor €249 per maand. Is het één klein hulpmiddel, zoals een offerte-rekenhulp, dan begint het bij ${tool.prijs}. Meer daarover bij ${link('/apps-laten-maken', 'app laten maken')}.</p>`),
         sectie(false, `<h2 data-in>Webshop op maat ${m('laten bouwen')}</h2><p class="onder-kop" data-in>Elke webshop maken we op maat. Met de antwoorden op deze vijf vragen kunnen we de prijs met je afspreken.</p>
   <ul class="werk-soorten"><li data-in><h3>Hoeveel producten?</h3><p>Tien vaste artikelen vragen ander werk dan een assortiment dat elke week wisselt.</p></li><li data-in><h3>Hoe rekenen klanten af?</h3><p>Met iDEAL, met een kaart, op rekening of alle drie.</p></li><li data-in><h3>Verzenden of ophalen?</h3><p>Schrijf op waar je naartoe stuurt en wat je daarvoor rekent.</p></li><li data-in><h3>Wat moet gekoppeld worden?</h3><p>Denk aan je kassa, je voorraad of je boekhouding.</p></li><li data-in><h3>Wie maakt teksten en foto's?</h3><p>Bij maatwerk spreken we samen af wie wat doet.</p></li></ul>`, ' id="webshop"'),
@@ -37,7 +37,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
   <div class="wie"><div data-in><h3>Een vast ontwerp</h3><p>Voor ${start.prijs} of ${web.prijs}. De indeling ligt vast. Bij de Startsite van ${start.prijs} zetten we hem in jouw kleuren, met je logo erop.</p></div><div data-in><h3>Een ontwerp voor jou alleen</h3><p>Voor ${bedrijf.prijs}. We tekenen de site speciaal voor je bedrijf, tot 10 pagina's, en je kunt er drie rondes op reageren.</p></div></div>`),
       ],
       faq: [
-        ['Wat kost een webshop laten maken in Amstelveen?', `Vanaf ${op.prijs} excl. btw. Het aantal producten, de manieren van betalen en de koppelingen maken het verschil. We spreken de prijs af voordat we beginnen.`],
+        ['Wat kost een webshop laten maken in Amstelveen?', `Vanaf ${webshop.prijs} excl. btw. Het aantal producten, de manieren van betalen en de koppelingen maken het verschil. We spreken de prijs af voordat we beginnen.`],
         ['Kan ik klein beginnen en later een webshop nemen?', `Dat kan. De webshop is dan een nieuwe opdracht met een eigen prijs. Ga je binnen drie maanden van de Startsite naar een Website of Bedrijfssite, dan verrekenen we de ${start.prijs}.`],
         ['Hebben jullie een kantoor in Amstelveen?', 'Nee, we zitten in Arnhem. Je belt, appt of mailt met de persoon die je site bouwt, en tussendoor zie je wat er al staat.'],
         ['Doen jullie ook online marketing?', `Eén deel ervan: we maken je beter vindbaar in Google en AI, vanaf €299 per maand excl. btw. Advertenties en socialposts zitten daar niet in. Lees meer over <a href="/vindbaar-in-google-en-ai">vindbaar worden</a>.`],
@@ -71,7 +71,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
       faq: [
         ['Werken jullie ook voor bedrijven in Zeddam, Kilder of Gaanderen?', 'Ja, in de hele Achterhoek, voor dezelfde prijs. Voor het werk maakt de afstand niet uit.'],
         ['Kom ik in al die plaatsen bovenaan in Google?', 'Dat kunnen we niet beloven, Google bepaalt de volgorde. Een goede pagina per plaats geeft Google wel iets om te laten zien.'],
-        ['Wat kost een webshop maken in Doetinchem?', `Een webshop is maatwerk en begint bij ${op.prijs} excl. btw. Wat erin moet bepaalt de prijs, en die staat vast voordat we starten.`],
+        ['Wat kost een webshop maken in Doetinchem?', `Een webshop begint bij ${webshop.prijs} excl. btw. Wat erin moet bepaalt de prijs, en die staat vast voordat we starten.`],
         ['Is webdesign iets anders dan webontwikkeling?', 'Webdesign is hoe je site eruitziet, webontwikkeling is het bouwen. Bij ons doet één persoon allebei, dus je hoeft niets dubbel uit te leggen.'],
         ['Wat gebeurt er met mijn oude site?', 'Pagina\'s waar nu al mensen op binnenkomen houden we of sturen we door. Een oude site vernieuwen kost evenveel als een nieuwe laten bouwen.'],
       ],
@@ -89,7 +89,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
       offers: maten.map(x => [x.naam, x.getal]),
       intro: `Een website laten maken in Apeldoorn kost ${start.prijs}, ${web.prijs} of ${bedrijf.prijs} excl. btw. Die maten staan in 2, 7 of 14 dagen online.`,
       knop: 'Vraag wat bij je past',
-      kopNaast: `<div class="meting" data-in><p class="meting-kop">Snel kiezen</p><p class="meting-vraag">Wat is bij jou het geval?</p><dl><div><dt>Ik heb mijn teksten al</dt><dd>${start.prijs}</dd></div><div><dt>Jullie moeten schrijven</dt><dd>${web.prijs}</dd></div><div><dt>Ik wil een eigen ontwerp</dt><dd>${bedrijf.prijs}</dd></div><div><dt>Ik wil online verkopen</dt><dd>vanaf ${op.prijs}</dd></div></dl></div>`,
+      kopNaast: `<div class="meting" data-in><p class="meting-kop">Snel kiezen</p><p class="meting-vraag">Wat is bij jou het geval?</p><dl><div><dt>Ik heb mijn teksten al</dt><dd>${start.prijs}</dd></div><div><dt>Jullie moeten schrijven</dt><dd>${web.prijs}</dd></div><div><dt>Ik wil een eigen ontwerp</dt><dd>${bedrijf.prijs}</dd></div><div><dt>Ik wil online verkopen</dt><dd>vanaf ${webshop.prijs}</dd></div></dl></div>`,
       stijl: `.krijg{width:100%;border-collapse:collapse;margin-top:44px;table-layout:fixed}.krijg th,.krijg td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-top:1px solid var(--licht-lijn);font-size:17px;line-height:1.45}.krijg thead td{border-top:0}.krijg thead th{border-top:0;font-size:22px;font-weight:600;letter-spacing:-.02em}.krijg thead span{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.15}.krijg tbody th{font-weight:600}.krijg td{color:var(--inkt-zacht)}.hosting .maat .bedrag{color:var(--inkt)}@media (max-width:760px){.krijg,.krijg thead,.krijg tbody{display:block}.krijg tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;padding:16px 0;border-top:1px solid var(--licht-lijn)}.krijg thead tr{border-top:0}.krijg thead td{display:none}.krijg th,.krijg td{border:0;padding:0;font-size:15px}.krijg tbody th{grid-column:1/-1;font-size:16px}.krijg thead th{font-size:15px}.krijg thead span{font-size:24px}}`,
       blokken: [
         sectie(true, `<h2 data-in>Wat krijg je ${m('voor welk bedrag?')}</h2>
@@ -101,7 +101,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
     ['Extra', 'Formulier, bellen en appen', 'Offerte-aanvraag', 'Reviews en projecten'],
     ['Aanpassen', '1 ronde', '2 rondes', '3 rondes'],
   ].map(([k, ...c]) => `<tr><th scope="row">${k}</th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
-  <p class="noot">Een grotere maat heeft ook wat er in de kleinere zit, en elke site werkt goed op de telefoon. Een webshop, boekingen of koppelingen vallen onder maatwerk, vanaf ${op.prijs}. Alles excl. btw.</p>`),
+  <p class="noot">Een grotere maat heeft ook wat er in de kleinere zit, en elke site werkt goed op de telefoon. Een webshop begint bij ${webshop.prijs}. Boekingen of koppelingen vallen onder maatwerk, vanaf ${op.prijs}. Alles excl. btw.</p>`),
         sectie(false, `<h2 data-in>Zelf een website maken ${m('of niet?')}</h2>
   <div class="wie"><div data-in><h3>Zelf doen</h3><p>Slim als je tijd hebt en het leuk vindt. Je schrijft de teksten, zoekt de foto's uit, zorgt dat het op de telefoon klopt en stelt de titels voor Google in.</p></div><div data-in><h3>Uit handen geven</h3><p>Slim als je avonden al vol zitten. Jij stuurt foto's en vertelt over je werk. De bouw, de telefoonversie en de titels doen wij. Alleen bij de Startsite lever je ook de teksten.</p></div></div>`),
         sectie(true, `<div class="hosting"><h2 data-in>Hosting: bij ons ${m('of ergens anders')}</h2><p class="onder-kop" data-in>Een website moet ergens staan. Dat betaal je los van de bouw en je beslist zelf waar.</p>
@@ -137,7 +137,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
         sectie(false, `<h2 data-in>AI-bouwer of ${m('laten bouwen?')}</h2>
   <div class="wie"><div data-in><h3>Als je het met AI doet</h3><p>Je hebt snel iets op je scherm. Lees daarna elke zin na, want AI kan dingen verzinnen over je bedrijf. Vervang nepfoto's door echte en controleer of je formulier aankomt.</p></div><div data-in><h3>Als wij het doen</h3><p>Vanaf ${web.prijs} schrijven wij de teksten met wat jij in de vragenlijst zet. Elke pagina richten we op één zoekterm. Wat niet klopt geef je door in een aanpasronde.</p></div></div>`),
         sectie(true, `<h2 data-in>Hoe snel ${m('en voor hoeveel?')}</h2>
-  <ol class="tijdlijn gelijk"><li data-in><span>2 dagen</span><h3>Startsite, ${start.prijs}</h3><p>Voor als je zelf al teksten, foto's en een logo hebt. Drie pagina's.</p></li><li data-in><span>7 dagen</span><h3>Website, ${web.prijs}</h3><p>Vijf pagina's met onze teksten en een offerte-aanvraag.</p></li><li data-in><span>14 dagen</span><h3>Bedrijfssite, ${bedrijf.prijs}</h3><p>Tien pagina's in een ontwerp dat alleen jij hebt.</p></li><li data-in><span>In overleg</span><h3>Maatwerk, vanaf ${op.prijs}</h3><p>Als je site moet verkopen, boeken of koppelen.</p></li></ol>
+  <ol class="tijdlijn gelijk"><li data-in><span>2 dagen</span><h3>Startsite, ${start.prijs}</h3><p>Voor als je zelf al teksten, foto's en een logo hebt. Drie pagina's.</p></li><li data-in><span>7 dagen</span><h3>Website, ${web.prijs}</h3><p>Vijf pagina's met onze teksten en een offerte-aanvraag.</p></li><li data-in><span>14 dagen</span><h3>Bedrijfssite, ${bedrijf.prijs}</h3><p>Tien pagina's in een ontwerp dat alleen jij hebt.</p></li><li data-in><span>In overleg</span><h3>Maatwerk, vanaf ${op.prijs}</h3><p>Als je site moet boeken of koppelen. Een webshop begint bij ${webshop.prijs}.</p></li></ol>
   <p class="noot">Aantallen zijn maximaal, prijzen excl. btw. Hosting kies je daarna zelf, bij ons voor €49 per maand of elders. ${link('/websites-laten-maken', 'Alles over een website laten maken')}</p>`),
         `<section><div class="wrap"><div class="dienst om"><div class="tekst" data-in><h2>Software laten maken ${m('kan ook')}</h2><p class="intro">Dit is een cockpit voor iemand met meerdere bedrijven. Taken, mail, agenda en cijfers staan bij elkaar, en elke ochtend ligt er een overzicht van de dag klaar.</p><p class="prijs">Een klein hulpmiddel vanaf ${tool.prijs}, een app voor je team vanaf ${app.prijs}, excl. btw en met beheer per maand</p><p class="los">${link('/apps-laten-maken', 'Bekijk wat een app kost')}</p></div><figure class="voorbeeld" data-in>${duo('cockpit-d.webp', 'cockpit-m.webp', 'AI-cockpit met nepdata')}<figcaption>De gegevens in beeld zijn nep.</figcaption></figure></div></div></section>`,
       ],
@@ -176,7 +176,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
         ['Wat is een betaalbare website als ik net begin?', `De Startsite van ${start.prijs}. Je hebt dan drie pagina's, een formulier en knoppen om te bellen en te appen.`],
         ['Hoeveel is dat met btw?', `Voor de Startsite €361,79. Als ondernemer kun je de btw meestal terugvragen, daarom noemen we de bedragen zonder.`],
         ['Is een oude site opknappen goedkoper?', 'Nee, een redesign kost bij ons hetzelfde als nieuw.'],
-        ['Wat kost een webshop in Ede?', `Reken op minstens ${op.prijs} excl. btw. Het precieze bedrag hangt af van wat de winkel moet kunnen.`],
+        ['Wat kost een webshop in Ede?', `Reken op minstens ${webshop.prijs} excl. btw. Het precieze bedrag hangt af van wat de winkel moet kunnen.`],
         ['Kan de prijs tijdens het bouwen stijgen?', 'Alleen als je er iets bij wilt dat niet was afgesproken. Dat melden we voordat we eraan beginnen.'],
       ],
       faqKop: `Meer over ${m('de kosten')}`,
@@ -233,7 +233,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
       faq: [
         ['Hoe laat ik een marketingwebsite maken in Nijmegen?', `Begin met één doel, bijvoorbeeld meer offerteaanvragen. Daarna kiezen we de maat. Met ${web.prijs} heb je vijf pagina's die elk op een eigen zoekwoord zijn gericht.`],
         ['Hoeveel aanvragen levert het op?', 'Dat kunnen we niet voorspellen. Het hangt af van hoeveel mensen zoeken en van je aanbod.'],
-        ['Wat kost een webshop laten maken in Nijmegen?', `Minimaal ${op.prijs} excl. btw. Een webshop is altijd maatwerk.`],
+        ['Wat kost een webshop laten maken in Nijmegen?', `Minimaal ${webshop.prijs} excl. btw. Wat je winkel moet kunnen bepaalt het bedrag.`],
         ['Bouwen jullie ook apps?', `Ja. Een klein hulpmiddel begint bij ${tool.prijs} en een app voor je hele team bij ${app.prijs}, excl. btw en met beheer per maand. Kijk bij <a href="/apps-laten-maken">apps</a>.`],
         ['Doen jullie ook de advertenties?', 'Nee, advertenties beheren zit niet in het maandpakket. Daarin werken we aan je pagina\'s en je Google-profiel.'],
       ],
@@ -246,7 +246,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
     // Tweede: webshop maken/laten maken/bouwen tiel en betuwe 687. Betuwe en rivierenland 141 (zonder webshop en vindbaarheid).
     'websites-laten-maken-tiel': {
       beschrijving: 'Website laten maken in Tiel vanaf €299 excl. btw, online vanaf 2 dagen. Lees wat je klaarlegt, hoe we bouwen en wat een webshop extra vraagt.',
-      dienst: 'Websites bouwen voor bedrijven in Tiel en de Betuwe, vanaf €299 excl. btw. Webshops vanaf €2.500. Op afstand vanuit Arnhem.',
+      dienst: 'Websites bouwen voor bedrijven in Tiel en de Betuwe, vanaf €299 excl. btw. Webshops vanaf €1.500. Op afstand vanuit Arnhem.',
       offers: maten.map(x => [x.naam, x.getal]),
       intro: `Lever je alles zelf aan, dan kost een website laten maken in Tiel ${start.prijs} excl. btw en is hij in 2 dagen online. Schrijven wij de teksten, dan is het ${web.prijs} en duurt het een week.`,
       knop: 'Laat je site bouwen',
@@ -256,7 +256,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
   <ul class="klaarleggen"><li data-in><h3>Je logo</h3><p>Het liefst het originele bestand van wie het maakte.</p></li><li data-in><h3>Foto's</h3><p>Van je werk, je zaak en jezelf. Van je telefoon is prima, als ze scherp zijn.</p></li><li data-in><h3>Je diensten</h3><p>Wat doe je wel en wat juist niet?</p></li><li data-in><h3>Je werkgebied</h3><p>Alleen Tiel, de hele Betuwe of verder.</p></li><li data-in><h3>Je gegevens</h3><p>Telefoon, mail, adres, openingstijden en KVK-nummer.</p></li><li data-in><h3>Je teksten</h3><p>Alleen voor de Startsite. Anders vul je onze vragenlijst in.</p></li></ul>`),
         sectie(false, `<div class="spoor-blok"><div><h2 data-in>Dan gaan wij ${m('bouwen')}</h2><p class="onder-kop" data-in>Alles gaat op afstand. Jij zit in Tiel, wij in Arnhem, en bellen of appen kan altijd tussendoor.</p></div>
   <ol class="spoor"><li data-in><h3>De opzet</h3><p>Welke pagina's komen er, en in welke volgorde staan ze in het menu?</p></li><li data-in><h3>De inhoud</h3><p>Tekst en beeld komen op hun plek. Elke pagina krijgt een titel en omschrijving voor Google.</p></li><li data-in><h3>De telefoon</h3><p>We lopen de site na op klein scherm en testen het formulier.</p></li><li data-in><h3>Jouw opmerkingen</h3><p>Je verzamelt ze en wij verwerken ze samen in één ronde. Bij ${web.prijs} heb je twee rondes, bij ${bedrijf.prijs} drie.</p></li></ol></div>`),
-        sectie(true, `<div class="ritme"><div><h2 data-in>Een webshop ${m('vraagt meer')}</h2><p class="onder-kop" data-in>Daarom begint die bij ${op.prijs} excl. btw, en maken we samen een planning.</p></div>
+        sectie(true, `<div class="ritme"><div><h2 data-in>Een webshop ${m('vraagt meer')}</h2><p class="onder-kop" data-in>Daarom begint die bij ${webshop.prijs} excl. btw, en maken we samen een planning.</p></div>
   <ul><li data-in><b>Per product</b> heb je een naam, prijs, foto en omschrijving nodig. Begin met de tien die je het meest verkoopt.</li><li data-in><b>Voor het betalen</b> open je zelf een rekening bij een betaaldienst. Het geld komt dan rechtstreeks bij jou.</li><li data-in><b>Voor het bezorgen</b> bepaal je wat verzending kost en of ophalen in Tiel ook kan.</li></ul></div>`),
         `<section><div class="wrap"><div class="dienst om"><div class="tekst" data-in><h2>Gebouwd ${m('in WordPress')}</h2><p class="intro">Voor contentstrateeg Marketing Fit maakten we een WordPress-site. Bezoekers vinden er de diensten en cases, met een knop om kennis te maken.</p><p class="los">${link('https://marketing-fit.nl/', 'Ga naar Marketing Fit')}</p></div><figure class="voorbeeld" data-in>${duo('marketingfit-d.webp', 'marketingfit-m.webp', 'Website Marketing Fit')}</figure></div></div></section>`,
       ],
@@ -296,7 +296,7 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
         ['Zoek ik een webdesigner of een websitebouwer?', 'Bij een klein bedrijf meestal iemand die beide kan. Een ontwerp zonder bouwer blijft een plaatje.'],
         ['Kom ik met een nieuw ontwerp hoger in Google?', 'Dat kan niemand toezeggen. Google kijkt naar veel meer dan hoe je site eruitziet.'],
         ['Kan mijn oude logo blijven?', 'Ja, lever het aan met je foto\'s. Dan komt het op je nieuwe site.'],
-        ['Maken jullie ook webshops in Zaltbommel?', `Ja, als maatwerk vanaf ${op.prijs} excl. btw.`],
+        ['Maken jullie ook webshops in Zaltbommel?', `Ja, vanaf ${webshop.prijs} excl. btw.`],
       ],
       faqKop: `Vragen over ${m('webdesign')}`,
       slot: [`Hoe moet jouw site ${m('eruitzien?')}`, 'Noem een site die je mooi vindt en vertel wat je eraan aanspreekt. Daar beginnen we mee. Reactie krijg je binnen 1 werkdag.'],
@@ -306,10 +306,10 @@ export default ({ duo, maten, appMaten, WERK, UUR }) => {
     // Onderwerp: webshop, en wie hem daarna bijhoudt. webshop laten maken/bouwen den haag 198 (1 klik), wordpress 138, hosting 76 (hosting den haag 71 op plek 10,3), onderhoud 60. App laten maken 131.
     // Anders dan Amstelveen: daar de vragen vooraf, hier een bestelling van begin tot eind en de situaties na de oplevering.
     'websites-laten-maken-den-haag': {
-      beschrijving: 'Website laten maken in Den Haag vanaf €299 excl. btw, online vanaf 2 dagen. Webshop vanaf €2.500. Lees ook wie je site daarna bijhoudt.',
-      dienst: 'Websites vanaf €299 en webshops vanaf €2.500 excl. btw voor bedrijven in Den Haag, met hosting en onderhoud naar keuze.',
-      offers: [['Website', start.getal], ['Webshop', op.getal]],
-      intro: `Een website laten maken in Den Haag doe je bij ons vanaf ${start.prijs} excl. btw, met 2 dagen als kortste levertijd. Voor een webshop is ${op.prijs} het startbedrag en prikken we samen een datum.`,
+      beschrijving: 'Website laten maken in Den Haag vanaf €299 excl. btw, online vanaf 2 dagen. Webshop vanaf €1.500. Lees ook wie je site daarna bijhoudt.',
+      dienst: 'Websites vanaf €299 en webshops vanaf €1.500 excl. btw voor bedrijven in Den Haag, met hosting en onderhoud naar keuze.',
+      offers: [['Website', start.getal], ['Webshop', webshop.getal]],
+      intro: `Een website laten maken in Den Haag doe je bij ons vanaf ${start.prijs} excl. btw, met 2 dagen als kortste levertijd. Voor een webshop is ${webshop.prijs} het startbedrag en prikken we samen een datum.`,
       knop: 'Vertel over je plannen',
       stijl: `.tijdlijn.bestelling{grid-template-columns:repeat(4,minmax(0,1fr))}.tijdlijn.bestelling li{border-color:var(--geel)}.maat-rijen.daarna li{grid-template-columns:minmax(0,1fr) 260px}.maat-rijen.daarna .bedrag{font-size:26px}.maat-rijen.daarna .bedrag small{font-size:15px;font-weight:400}@media (max-width:1000px){.tijdlijn.bestelling{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.tijdlijn.bestelling,.maat-rijen.daarna li{grid-template-columns:minmax(0,1fr)}.maat-rijen.daarna li{gap:10px}.maat-rijen.daarna .bedrag{text-align:left;grid-column:1}}`,
       blokken: [

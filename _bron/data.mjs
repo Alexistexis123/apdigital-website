@@ -6,6 +6,9 @@
 // en de onderhoudsabonnementen Brons, Zilver en Goud. Alleen wat daar als vastgesteld staat; de rijen volgen de tabel.
 // Waar de tabel "plus ..." zegt staat hier "Zoals de <vorige maat>, plus ...", zodat een kaart ook los te lezen is.
 // De actie (Startsite gratis bij een jaar maandpakket) staat sinds 13-11-2026 op de site (go Alex 13-11), zie ACTIE in build.mjs.
+// VOORSTEL 29-12-2026, nog NIET vastgesteld door Alex: een webshop heeft een eigen prijs, los van Maatwerk (dat blijft voor boekingen, betalen en koppelingen).
+// Grens: tot 25 producten met tekst en foto's van de klant, online betalen, een verzendtarief binnen Nederland, geen koppelingen.
+export const webshop = { prijs: '€1.500', getal: '1500', producten: 25 }
 export const maten = [
   { naam: 'Startsite', prijs: '€299', getal: '299', kop: 'Online in 2 dagen.',
     rijen: [['Pagina\'s', 'Tot 3'], ['Online in', '2 dagen'], ['Teksten', 'Lever je zelf aan, met foto\'s en logo'], ['Ontwerp', 'Vast ontwerp in jouw kleuren en logo'], ['Vindbaarheid', 'Basis: titel en omschrijving'], ['Erbij', 'Formulier, bel- en WhatsApp-knop'], ['Aanpasrondes', '1']] },
@@ -14,7 +17,7 @@ export const maten = [
   { naam: 'Bedrijfssite', prijs: '€1.250', getal: '1250', kop: 'Een eigen ontwerp, speciaal voor jou.',
     rijen: [['Pagina\'s', 'Tot 10'], ['Online in', '14 dagen'], ['Teksten', 'Schrijven wij'], ['Ontwerp', 'Eigen ontwerp, speciaal voor jou'], ['Vindbaarheid', 'Zoals de Website, plus een pagina per dienst en per plaats'], ['Erbij', 'Zoals de Website, plus reviews en projecten in beeld'], ['Aanpasrondes', '3']] },
   { naam: 'Maatwerk', prijs: '€2.500', getal: '2500', vanaf: true, kop: 'Voor als de site meer moet doen.',
-    rijen: [['Pagina\'s', 'In overleg'], ['Online in', 'In overleg'], ['Teksten', 'In overleg'], ['Ontwerp', 'In overleg'], ['Vindbaarheid', 'In overleg'], ['Erbij', 'De site neemt werk over: webshop, boekingen, betalen, koppelingen'], ['Aanpasrondes', 'In overleg']] },
+    rijen: [['Pagina\'s', 'In overleg'], ['Online in', 'In overleg'], ['Teksten', 'In overleg'], ['Ontwerp', 'In overleg'], ['Vindbaarheid', 'In overleg'], ['Erbij', 'De site neemt werk over: boekingen, betalen, koppelingen'], ['Aanpasrondes', 'In overleg']] },
 ]
 // ---------- NA DE BOUW: HOSTING IS EEN KEUZE UIT TWEE, HET MAANDPAKKET IS IETS ANDERS ----------
 // Twee besluiten van Alex op 12-11-2026:
@@ -98,7 +101,7 @@ export const pijlers = [
       ['Startsite', 'Tot 3 pagina\'s. Je levert zelf je teksten, foto\'s en logo aan.', '€299', 'online in 2 dagen'],
       ['Website', 'Tot 5 pagina\'s. Wij schrijven de teksten, op basis van een vragenlijst.', '€595', 'online in 7 dagen'],
       ['Bedrijfssite', 'Tot 10 pagina\'s, met een eigen ontwerp. Wij schrijven de teksten.', '€1.250', 'online in 14 dagen'],
-      ['Maatwerk', 'De site neemt werk over: webshop, boekingen, betalen, koppelingen.', 'vanaf €2.500', 'in overleg'],
+      ['Maatwerk', 'De site neemt werk over: boekingen, betalen, koppelingen.', 'vanaf €2.500', 'in overleg'],
     ],
     aanbodGrens: startsite,
     faq: [
