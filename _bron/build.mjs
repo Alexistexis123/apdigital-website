@@ -109,7 +109,7 @@ ${CONTACTKAART}`
 // Precies drie keuzes en bewust geen belknop (Alex). ?over= vult het formulier op /contact in (site.js, VOORAF).
 const CONTACTKAART = `<div class="ck" id="contactkaart" role="dialog" aria-labelledby="ck-titel" tabindex="-1" data-nosnippet hidden>
   <div class="ck-top">
-    <img src="/img/alex-kaart.webp" alt="" width="800" height="432" loading="lazy" decoding="async">
+    <img src="/img/alex-kaart-2.webp" alt="" width="1200" height="648" loading="lazy" decoding="async">
     <p id="ck-titel"><span class="ck-groet">Hoi</span>, <span class="ck-naam">ik ben Alex.</span> <span class="serif">Waar kan ik je mee helpen?</span></p>
     <button type="button" class="ck-dicht" aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
