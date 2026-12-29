@@ -416,19 +416,36 @@ const reviewsV2 = (label = 'Wat klanten zeggen') => `
 <section class="sectie licht"><div class="wrap"><div class="sectie-kop" data-in><div>${label ? `<div class="label">${label}</div>` : ''}<h2>Reviews op <span class="serif">Google.</span></h2></div><div class="reviews-top"><strong>${REVIEWS.score}</strong><span class="klein">${REVIEWS.aantal} reviews, ingekort</span></div></div><div class="reviews"><figure class="review" data-in><div class="ster" aria-label="5 sterren">★★★★★</div><blockquote>“Topbedrijf! Vanaf de eerste stap tot en met de oplevering ben ik ontzettend goed geholpen. Alles werd duidelijk uitgelegd en er werd echt met mij meegedacht.”</blockquote><figcaption>RH Scooter Service Arnhem, Google-review</figcaption></figure><figure class="review" data-in><div class="ster" aria-label="5 sterren">★★★★★</div><blockquote>“Top ervaring met APDigital. Duidelijke communicatie, snel geschakeld en het resultaat mag er zijn: professioneel, snel en werkt perfect op desktop en mobiel.”</blockquote><figcaption>Laisser-faire, Google-review</figcaption></figure></div></div></section>`
 
 // ---------- HOME ----------
-// VOORBEELD 29-12-2026 (branch home-voorbeeld, niet live, wacht op Alex). Twee koppen, verder gelijk: A = index.html, B = home-b.html
-// (noindex, niet in de sitemap; weghalen zodra Alex kiest). Diensten: op de computer een lijst, op de telefoon kaarten die je veegt
-// (gewone horizontale scroll met scroll-snap, werkt zonder script; het script doet alleen de streepjes eronder). Prijzen: vault aanbod.md.
+// VOORBEELD 29-12-2026 (branch home-voorbeeld, niet live, wacht op Alex). Keuzes Alex: kop blijft, vier witte kaarten blijven, webshops
+// in de kaart Websites, labeltjes weg. Op de telefoon een kaart per scherm: gewone horizontale scroll met scroll-snap (werkt zonder
+// script), het script doet alleen de streepjes eronder. De kaart Websites heeft twee links naast elkaar, geen link in een link:
+// de titel is over de hele kaart gelegd (::after), de webshoplink ligt daarbovenop. Prijzen: vault aanbod.md.
 const HOME_DIENSTEN = [
-  ['/vindbaar-in-google-en-ai', 'Vindbaar in Google en AI', 'Elke maand meten we waar je staat en verbeteren we je site.', '<span>vanaf</span> <b>€299</b> per maand'],
-  ['/websites-laten-maken', 'Websites', 'Nieuw of vernieuwd, en ook op de telefoon goed te gebruiken.', `<span>vanaf</span> <b>${maten[0].prijs}</b>`],
-  ['/webshop-laten-maken', 'Webshops', 'Je klanten bestellen en betalen online.', `<span>vanaf</span> <b>${webshop.prijs}</b>`],
-  ['/apps-laten-maken', 'Apps', 'Software die past op hoe jouw bedrijf werkt.', `<span>vanaf</span> <b>${appMaten[0].prijs}</b>`],
-  ['/processen-automatiseren', 'Automatiseringen met AI', 'Werk dat elke week terugkomt, loopt vanzelf.', '<span>prijs</span> <b>op aanvraag</b>'],
+  ['vindbaar', '/vindbaar-in-google-en-ai', 'Vindbaar in Google en AI', 'Elke maand gemeten en verbeterd, zodat klanten je vinden.', 'vanaf €299 per maand'],
+  ['websites', '/websites-laten-maken', 'Websites en webshops', 'Nieuw of vernieuwd, en goed op mobiel.', `website vanaf ${maten[0].prijs}`, ['/webshop-laten-maken', `webshop vanaf ${webshop.prijs}`]],
+  ['apps', '/apps-laten-maken', 'Apps', 'Software die past op hoe jouw bedrijf werkt.', `vanaf ${appMaten[0].prijs}`],
+  ['auto', '/processen-automatiseren', 'Automatiseringen met AI', 'Werk dat elke week terugkomt, loopt vanzelf.', 'prijs op aanvraag'],
 ]
-const HOME_JS = `<script>(function(){var l=document.querySelector('.diensten-lijst'),s=document.querySelector('.diensten-stip');if(!l||!s)return;var k=[].slice.call(l.children),b=[].slice.call(s.children),bezig=0;s.classList.add('aan');function nu(){bezig=0;var m=l.scrollWidth-l.clientWidth,x=l.scrollLeft,i=x>=m-4?k.length-1:Math.round(x/(k[1].offsetLeft-k[0].offsetLeft));b.forEach(function(e,n){e.setAttribute('aria-current',n===i?'true':'false')})}l.addEventListener('scroll',function(){if(!bezig){bezig=1;requestAnimationFrame(nu)}},{passive:true});b.forEach(function(e,n){e.addEventListener('click',function(){l.scrollLeft=k[n].offsetLeft-k[0].offsetLeft})})})()</script>`
-const homePagina = (kop, extra = {}) => pagina({
-  pad: '/', kopExtra: `<style>\n${readFileSync(join(D, 'css/home.css'), 'utf8').replace(/\r\n/g, '\n').replace(/^\/\*.*\*\/\n/, '')}</style>`, voetExtra: HOME_JS, ...extra,
+const homeTegel = ([ico, href, naam, zin, prijs, extra]) => extra
+  ? `<div class="tegel dubbel" data-in><span class="ico">${ICO2[ico]}</span><h3><a href="${href}">${naam}</a></h3><p>${zin}</p><div class="prijzen"><span class="prijs">${prijs}</span><a class="prijs shop" href="${extra[0]}">${extra[1]}</a></div></div>`
+  : `<a class="tegel" href="${href}" data-in><span class="ico">${ICO2[ico]}</span><h3>${naam}</h3><p>${zin}</p><span class="prijs">${prijs}</span></a>`
+const HOME_JS = `<script>(function(){
+var l=document.querySelector('.diensten-veeg'),s=document.querySelector('.diensten-stip');if(!l||!s)return
+var k=[].slice.call(l.children),b=[].slice.call(s.children),bezig=0,van=-1,stap=0
+s.classList.add('aan')
+function maat(){stap=k[1].offsetLeft-k[0].offsetLeft}
+function nu(){bezig=0;maat();var i=Math.round(l.scrollLeft/stap);b.forEach(function(e,n){e.setAttribute('aria-current',n===i?'true':'false')})}
+// Vangnet bij een heel harde veeg: sommige browsers schieten ondanks scroll-snap-stop een kaart te ver door.
+l.addEventListener('touchstart',function(e){if(e.touches.length===1){maat();van=Math.round(l.scrollLeft/stap)}},{passive:true})
+l.addEventListener('scroll',function(){
+if(van>-1&&stap){var x=l.scrollLeft,m=(van+1)*stap,n=(van-1)*stap,d=x>m+1?m:x<n-1?n:-1
+if(d>-1){l.style.overflowX='hidden';l.scrollTo({left:d,behavior:'instant'});requestAnimationFrame(function(){l.style.overflowX=''})}}
+if(!bezig){bezig=1;requestAnimationFrame(nu)}},{passive:true})
+b.forEach(function(e,n){e.addEventListener('click',function(){van=-1;maat();l.scrollLeft=n*stap})})
+;['focusin','wheel','keydown'].forEach(function(t){l.addEventListener(t,function(){van=-1},{passive:true})})
+})()</script>`
+const home = pagina({
+  pad: '/', kopExtra: `<style>\n${readFileSync(join(D, 'css/home.css'), 'utf8').replace(/\r\n/g, '\n').replace(/^\/\*.*\*\/\n/, '')}</style>`, voetExtra: HOME_JS,
   titel: 'AP Digital Arnhem | Vindbaar in Google en AI, sites en apps',
   beschrijving: 'Websites, apps en automatiseringen voor ondernemers, en vindbaar in Google en AI. AP Digital, Arnhem.',
   jsonld: [
@@ -438,8 +455,8 @@ const homePagina = (kop, extra = {}) => pagina({
   body: `
 <section class="hero met-ruit">${ruit(HERO_VAKJES, HERO_KLEIN)}<div class="wrap">
   <div>
-    <h1>${kop}</h1>
-    <p class="intro">Wij bouwen je website, app of webshop en zorgen dat klanten je vinden.</p>
+    <h1>Digitaal werk dat <span class="serif">gewoon werkt.</span></h1>
+    <p class="intro">Het digitale bureau dat meedenkt: websites, apps, vindbaarheid en slimme automatisering met AI.</p>
     <div class="knoppen"><a class="knop" href="/contact">Neem contact op</a><p class="score"><span>★★★★★</span> ${REVIEWS.score} op Google, ${REVIEWS.aantal} reviews</p></div>
   </div>
   <div data-in>${wissel}</div>
@@ -447,8 +464,8 @@ const homePagina = (kop, extra = {}) => pagina({
 
 <section class="sectie licht"><div class="wrap">
   <div class="sectie-kop diensten-kop" data-in><div><h2>Waar we je <span class="serif">mee helpen</span></h2></div><a class="tekst-link" href="/diensten">Alle diensten</a></div>
-  <ul class="diensten-lijst" role="list" aria-label="Onze diensten" data-in>${HOME_DIENSTEN.map(([href, naam, zin, prijs]) => `<li><a href="${href}"><h3>${naam}</h3><p>${zin}</p><span class="prijs">${prijs}</span></a></li>`).join('')}</ul>
-  <div class="diensten-stip" role="group" aria-label="Kies een dienst">${HOME_DIENSTEN.map(([, naam], i) => `<button type="button" aria-label="Toon ${naam}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>
+  <div class="tegels diensten-veeg">${HOME_DIENSTEN.map(homeTegel).join('')}</div>
+  <div class="diensten-stip" role="group" aria-label="Kies een dienst">${HOME_DIENSTEN.map(([, , naam], i) => `<button type="button" aria-label="Toon ${naam}" aria-current="${i ? 'false' : 'true'}"></button>`).join('')}</div>
   <p class="noot">Prijzen excl. btw.</p>
 </div></section>
 
@@ -459,8 +476,6 @@ const homePagina = (kop, extra = {}) => pagina({
 ${reviewsV2('')}
 ${slot('Even <span class="serif">kennismaken?</span>', 'Vertel kort waar het over gaat. We reageren binnen 1 werkdag, meestal sneller.', '/contact', 'Neem contact op', true)}`,
 })
-const home = homePagina('Digitaal werk dat <span class="serif">gewoon werkt.</span>')
-const homeB = homePagina('Meer klanten uit <span class="serif">Google en AI</span>', { pad: '/home-b', noindex: true })
 
 // ---------- DIENSTEN ----------
 // Werkwijze in 4 stappen = de vaste stappen van de vorige site (const stappen), als één rij (besluit Alex 07-12).
@@ -1445,7 +1460,6 @@ const pages = {
   'webshop-laten-maken.html': webshopPagina,
   'app-laten-maken-arnhem.html': appArnhem,
   '404.html': nietGevonden,
-  'home-b.html': homeB,
 }
 for (const s of steden) pages[s.slug + '.html'] = EIGEN[s.slug] ? stadEigen(s, EIGEN[s.slug]) : fix(s.slug === ARNHEM.slice(1) ? arnhemPagina(s) : stadPagina(s), s.slug + '.html')
 for (const [f, o] of Object.entries(OUDE_PAGINAS)) pages[f] = oudePagina(f, o)
@@ -1497,7 +1511,7 @@ const kort = v => Array.isArray(v) ? `[${v.map(kort).join(', ')}]` : v && typeof
 writeFileSync(join(ROOT, 'vercel.json'), `{\n${Object.entries(vc).map(([k, v]) => `  ${JSON.stringify(k)}: ${Array.isArray(v) ? `[\n${v.map(r => '    ' + kort(r)).join(',\n')}\n  ]` : JSON.stringify(v)}`).join(',\n')}\n}\n`)
 
 // Sitemap: de vijf pagina's, de vier dienstpagina's, de stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden.
-const indexeerbaar = Object.keys(pages).filter(f => f !== '404.html' && f !== 'home-b.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''))
+const indexeerbaar = Object.keys(pages).filter(f => f !== '404.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''))
 const HOOFD = ['/', '/diensten', '/prijzen', '/werk', '/contact']
 const DIENSTEN = [...Object.values(DIENST_PAD).map(d => d[0]), WEBSHOP]
 const prio = u => DIENSTEN.includes(u) ? '0.8' : u === '/' ? '1.0' : HOOFD.includes(u) ? '0.9' : /^\/(websites|app)-laten-maken-/.test(u) ? '0.7' : '0.3'
