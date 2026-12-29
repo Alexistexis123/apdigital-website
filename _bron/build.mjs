@@ -416,7 +416,7 @@ const reviewsV2 = (label = 'Wat klanten zeggen') => `
 <section class="sectie licht"><div class="wrap"><div class="sectie-kop" data-in><div>${label ? `<div class="label">${label}</div>` : ''}<h2>Reviews op <span class="serif">Google.</span></h2></div><div class="reviews-top"><strong>${REVIEWS.score}</strong><span class="klein">${REVIEWS.aantal} reviews, ingekort</span></div></div><div class="reviews"><figure class="review" data-in><div class="ster" aria-label="5 sterren">★★★★★</div><blockquote>“Topbedrijf! Vanaf de eerste stap tot en met de oplevering ben ik ontzettend goed geholpen. Alles werd duidelijk uitgelegd en er werd echt met mij meegedacht.”</blockquote><figcaption>RH Scooter Service Arnhem, Google-review</figcaption></figure><figure class="review" data-in><div class="ster" aria-label="5 sterren">★★★★★</div><blockquote>“Top ervaring met APDigital. Duidelijke communicatie, snel geschakeld en het resultaat mag er zijn: professioneel, snel en werkt perfect op desktop en mobiel.”</blockquote><figcaption>Laisser-faire, Google-review</figcaption></figure></div></div></section>`
 
 // ---------- HOME ----------
-// VOORBEELD 29-12-2026 (branch home-voorbeeld, niet live, wacht op Alex). Keuzes Alex: kop blijft, vier witte kaarten blijven, webshops
+// Homepage 29-12-2026, live op go Alex. Keuzes Alex: kop blijft, vier witte kaarten blijven, webshops
 // in de kaart Websites, labeltjes weg. Op de telefoon een kaart per scherm: gewone horizontale scroll met scroll-snap (werkt zonder
 // script), het script doet alleen de streepjes eronder. De kaart Websites heeft twee links naast elkaar, geen link in een link:
 // de titel is over de hele kaart gelegd (::after), de webshoplink ligt daarbovenop. Prijzen: vault aanbod.md.
