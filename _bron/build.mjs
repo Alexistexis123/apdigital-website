@@ -1174,7 +1174,7 @@ const appArnhemFaq = [
 ]
 const appArnhem = pagina({
   pad: '/app-laten-maken-arnhem',
-  titel: 'App laten maken of ontwikkelen in Arnhem | vanaf €1.500 | AP Digital',
+  titel: 'App laten maken of ontwikkelen in Arnhem | AP Digital',
   beschrijving: 'App laten maken of ontwikkelen in Arnhem? AP Digital uit Arnhem bouwt web-apps, klantportalen en interne tools. Tool op maat vanaf €1.500, app op maat vanaf €5.000.',
   soort: 'inhoud',
   jsonld: [dienstLd('App laten maken in Arnhem', 'Web-apps, klantenportalen en interne tools voor ondernemers in Arnhem en omgeving, gebouwd rond het proces dat beter moet. Tool op maat vanaf 1.500 euro, app op maat vanaf 5.000 euro.', '/app-laten-maken-arnhem', { areaServed: { '@type': 'City', name: 'Arnhem' } }), faqLd(appArnhemFaq), kruimelLd([['Diensten', '/diensten'], ['App laten maken in Arnhem', '/app-laten-maken-arnhem']])],
