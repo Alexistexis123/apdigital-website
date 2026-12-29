@@ -1,6 +1,7 @@
 // AP Digital, gedrag van de site (ontwerp v2, 07-12-2026). Wordt door de bouw naar /site.js gekopieerd.
 // 1. Zacht invliegen bij scrollen ([data-in] van v2, [data-reveal] van de stadspagina's). Uit bij reduced motion.
 // 2. WhatsApp-bolletje gaat even weg als het over een knop of formulierveld zou vallen.
+// 2b. Contactkaartje: opent alleen na een klik op het bolletje, met een groet op Nederlandse tijd.
 // 3. Formulier (Web3Forms, zelfde route en ids als de vorige site, zodat events.js de aanvraag telt).
 // 4. Meten (events.js met Google-tag en cookiebanner, en Clarity) pas na de pagina: bij de eerste interactie of 3,5 s na load.
 ;(function () {
@@ -64,6 +65,48 @@
     requestAnimationFrame(check)
   }
 
+  // ---------- 2b. contactkaartje ----------
+  var kaartje = document.getElementById('contactkaart')
+  if (bol && kaartje) {
+    var melding = null
+    // Pas bij het openen bepaald, in de browser: de pagina zelf komt uit de cache en kent de tijd niet.
+    var groet = function () {
+      var uur = NaN
+      try { uur = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', hourCycle: 'h23' }).format(new Date()), 10) } catch (x) {}
+      return uur >= 18 ? 'Goedenavond' : uur >= 12 ? 'Goedemiddag' : uur >= 6 ? 'Goedemorgen' : 'Hoi'
+    }
+    // De cookiemelding staat ook onderin: het kaartje schuift er dan boven.
+    var plek = function () {
+      var c = document.getElementById('ap-consent')
+      kaartje.style.setProperty('--ck-op', (c ? c.offsetHeight + 12 : 0) + 'px')
+    }
+    var sluit = function (terug) {
+      if (kaartje.hidden) return
+      kaartje.hidden = true
+      bol.setAttribute('aria-expanded', 'false')
+      if (melding) melding.disconnect()
+      removeEventListener('resize', plek)
+      if (terug) bol.focus({ preventScroll: true })
+    }
+    bol.addEventListener('click', function () {
+      kaartje.querySelector('.ck-groet').textContent = groet()
+      plek()
+      kaartje.hidden = false
+      bol.setAttribute('aria-expanded', 'true')
+      kaartje.focus({ preventScroll: true })
+      melding = new MutationObserver(plek)
+      melding.observe(document.body, { childList: true })
+      addEventListener('resize', plek)
+    })
+    kaartje.querySelector('.ck-dicht').addEventListener('click', function () { sluit(true) })
+    kaartje.querySelector('.ck-keuzes').addEventListener('click', function (e) { if (e.target.closest('a')) sluit(false) })
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sluit(true) })
+    // Ernaast klikken of met Tab eruit lopen sluit ook; de cookiemelding telt niet als ernaast.
+    var buiten = function (el) { return !kaartje.contains(el) && !bol.contains(el) && !(el.closest && el.closest('#ap-consent')) }
+    document.addEventListener('pointerdown', function (e) { if (buiten(e.target)) sluit(false) })
+    kaartje.addEventListener('focusout', function (e) { if (e.relatedTarget && buiten(e.relatedTarget)) sluit(false) })
+  }
+
   // ---------- 3. formulier ----------
   var form = document.getElementById('contactForm')
   if (form) {
@@ -72,6 +115,18 @@
     if (over) {
       form.querySelectorAll('input[name=over]').forEach(function (i) { if (i.value === over) i.checked = true })
       var lf0 = document.getElementById('looking_for'); if (lf0 && !lf0.value && !form.querySelector('input[name=over]')) lf0.value = over
+    }
+    // Vanuit het contactkaartje: onderwerp van de mail en het begin van het bericht staan al klaar, de bezoeker kan alles aanpassen.
+    var VOORAF = {
+      offerte: ['Offerteaanvraag', 'Offerteaanvraag via AP Digital', 'Ik wil graag een offerte voor: '],
+      websitecheck: ['Gratis websitecheck', 'Aanvraag gratis websitecheck via AP Digital', 'Ik wil graag de gratis websitecheck: een korte check met 3 verbeterpunten.\nMijn website is: ']
+    }
+    var vooraf = Object.prototype.hasOwnProperty.call(VOORAF, over) && VOORAF[over]
+    if (vooraf) {
+      var lf1 = document.getElementById('looking_for'), tekst0 = document.getElementById('message')
+      if (lf1) lf1.value = vooraf[0]
+      form.dataset.onderwerp = vooraf[1]
+      if (tekst0 && !tekst0.value) tekst0.value = vooraf[2]
     }
     ;['pakket', 'abo'].forEach(function (k) { var v = q.get(k), el = document.getElementById(k); if (v && el) el.value = v })
     var veld = function (id) { return document.getElementById(id) }

@@ -16,8 +16,8 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '17' // cache-buster inhoud.css / site.js
-const V_SITE = '18' // cache-buster site.css, los van V: zo blijven de stadspagina's en hun lastmod ongemoeid als alleen site.css wijzigt
+const V = '18' // cache-buster inhoud.css / site.js
+const V_SITE = '19' // cache-buster site.css, los van V: zo blijven de stadspagina's en hun lastmod ongemoeid als alleen site.css wijzigt
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -102,8 +102,23 @@ function voet() {
   <div class="voet-steden"><h2>Website laten maken in</h2><ul>${steden.map(s => `<li><a href="/${s.slug}">${s.naam}</a></li>`).join('')}<li><a href="/app-laten-maken-arnhem">App laten maken in Arnhem</a></li></ul></div>
   <div class="voet-onder"><span>© 2026 AP Digital · 6831&nbsp;AT Arnhem · KVK&nbsp;42080619</span><span>Digitaal werk dat gewoon werkt.</span></div>
 </div></footer>
-<a class="wa-bol" href="${WA()}" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht">${WA_ICO}</a>`
+<button type="button" class="wa-bol" aria-haspopup="dialog" aria-expanded="false" aria-controls="contactkaart" aria-label="Contact met Alex">${WA_ICO}</button>
+${CONTACTKAART}`
 }
+// Contactkaartje (29-12-2026, voorbeeld): opent alleen na een klik op het bolletje, nooit vanzelf. Groet en gedrag in site.js (2b).
+// Precies drie keuzes en bewust geen belknop (Alex). ?over= vult het formulier op /contact in (site.js, VOORAF).
+const CONTACTKAART = `<div class="ck" id="contactkaart" role="dialog" aria-labelledby="ck-titel" tabindex="-1" data-nosnippet hidden>
+  <div class="ck-top">
+    <img src="/img/alex-kaart.webp" alt="" width="800" height="432" loading="lazy" decoding="async">
+    <p id="ck-titel"><span class="ck-groet">Hoi</span>, <span class="ck-naam">ik ben Alex.</span> <span class="serif">Waar kan ik je mee helpen?</span></p>
+    <button type="button" class="ck-dicht" aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="ck-keuzes">
+    <a class="ck-hoofd" href="/contact?over=offerte#contactForm"><b>Offerte aanvragen</b> <span>Vertel kort wat je nodig hebt</span></a>
+    <a href="/contact?over=websitecheck#contactForm"><b>Gratis websitecheck</b> <span>Korte check met 3 verbeterpunten</span></a>
+    <a href="${WA()}" target="_blank" rel="noopener"><b>Vraag via WhatsApp</b> <span>Stuur Alex een bericht</span></a>
+  </div>
+</div>`
 
 // Raster van 64px dat naar de randen vervaagt, in zwarte vlakken (bovenkant D, besluit Alex 07-12-2026 "D wel grappig").
 // Raster en vakjes hangen allebei aan een laag van 2560px rond het midden (telefoon: aan de linkerrand), zodat een vakje

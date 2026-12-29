@@ -291,6 +291,7 @@ p{color:var(--tekst)}
 .licht .app-los{border-color:var(--licht-lijn)}
 /* Contact: onderste deel licht, grote foto (punt 20) */
 .contact-blok{padding:96px 0 120px}
+.contact-blok #contactForm{scroll-margin-top:32px}
 .contact-blok .formkaart{border:1px solid var(--licht-lijn)}
 .contact-blok .persoon{border-color:var(--licht-lijn)}
 .contact-blok .persoon .foto{width:100%;height:auto;aspect-ratio:1100/792;border-radius:18px;border:0;object-fit:cover}
