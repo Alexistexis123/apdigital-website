@@ -474,7 +474,7 @@ const diensten = pagina({
   <p class="intro">Je hebt één vaste contactpersoon voor alles.</p>
 </div></section>
 ${dienst('vindbaar', true, false, ICO2.vindbaar, 'Vindbaar in <span class="heel">Google en AI</span>', 'Elke maand meten we waar je staat in Google en in de AI\'s, en verbeteren we wat het meeste oplevert.', ['Elke maand gemeten in Google en AI', 'Nieuwe en betere pagina\'s, elke maand', 'Je Google-bedrijfsprofiel en reviews bijgehouden'], 'vanaf €299 per maand', duo('rhscooter-d.webp', 'rhscooter-m.webp', 'Website RH Scooter Service'), 'Voorbeeld uit ons werk: <b>RH Scooter Service</b>, pagina\'s per merk en per plaats, zodat mensen hem vinden op wat ze zoeken.')}
-${dienst('websites', false, true, ICO2.websites, 'Websites', 'Nieuw of vernieuwd. Een herdesign kost hetzelfde als een nieuwe site.', ['Goed op mobiel, snel en beveiligd', 'Formulier, bel- en WhatsApp-knop', 'Je eigen huisstijl en echte foto\'s'], 'vanaf €299', duo('jacobs-d.webp', 'jacobs-m.webp', 'Website Jacobs Heteren'), 'Voorbeeld uit ons werk: <b>Jacobs Heteren</b>, verhuisbedrijf in Gelderland. De offerte-aanvraag staat direct op de voorpagina. Meer werk uit de regio staat bij <a class="tekst-link" href="/websites-laten-maken-arnhem">website laten maken in Arnhem</a>.')}
+${dienst('websites', false, true, ICO2.websites, 'Websites', 'Nieuw of vernieuwd. Een herdesign kost hetzelfde als een nieuwe site. Online verkopen? Bekijk <a class="tekst-link" href="/webshop-laten-maken">webshop laten maken</a>.', ['Goed op mobiel, snel en beveiligd', 'Formulier, bel- en WhatsApp-knop', 'Je eigen huisstijl en echte foto\'s'], 'vanaf €299', duo('jacobs-d.webp', 'jacobs-m.webp', 'Website Jacobs Heteren'), 'Voorbeeld uit ons werk: <b>Jacobs Heteren</b>, verhuisbedrijf in Gelderland. De offerte-aanvraag staat direct op de voorpagina. Meer werk uit de regio staat bij <a class="tekst-link" href="/websites-laten-maken-arnhem">website laten maken in Arnhem</a>.')}
 ${dienst('apps', true, false, ICO2.apps, 'Apps', 'Software die past op hoe jouw bedrijf werkt, in plaats van andersom.', ['Binnen een week een werkende eerste versie om op te klikken', 'Werkt op telefoon en computer', 'Beheer per maand hoort erbij'], 'vanaf €1.500', duo('moveflow-d.webp', 'moveflow-m.webp', 'MoveFlow met nepdata'), 'Voorbeeld uit ons werk: <b>MoveFlow</b>, planningssysteem voor een verhuisbedrijf. Aanvraag, offerte, planning en werkbon in één dossier per verhuizing. Getoond met nepdata.')}
 ${dienst('auto', false, true, ICO2.auto, 'Automatiseringen met AI', 'Werk dat elke week terugkomt, laten we automatisch lopen. Jij houdt de controle.', ['Gegevens ophalen en koppelen', 'Mails en rapporten op vaste momenten', 'Een moment waarop jij kijkt of goedkeurt'], 'prijs op aanvraag', duo('dozenrit-d.webp', 'dozenrit-m.webp', 'Werkbon van de Dozenrit met nepdata'), 'Voorbeeld uit ons werk: <b>Dozenrit</b> voor Jacobs Heteren. Haalt de klanten voor de dozenrit uit de planning, zet ze in de snelste route en geeft de chauffeur een werkbon op zijn telefoon. De mail met de tijd per klant staat klaar om te versturen. Getoond met nepdata.')}
 <section class="sectie licht" id="werkwijze"><div class="wrap">
@@ -571,7 +571,7 @@ const websitesPagina = pagina({
 <section class="sectie licht" id="maten"><div class="wrap">
   <h2 data-in>Kies de maat <span class="serif">die past</span></h2>
   <ul class="maat-rijen">${maten.map(m => `<li data-in><div><h3>${m.naam}</h3><p>${MAAT_ZIN[m.naam]}</p></div><p class="tijd">${m.vanaf ? 'Planning in overleg' : `Online in ${m.rijen[1][1]}`}</p><p class="bedrag">${m.vanaf ? '<small>vanaf</small> ' : ''}${m.prijs}</p></li>`).join('')}</ul>
-  <p class="noot">Prijzen excl. btw. Elke site is goed op mobiel, snel en beveiligd, met een formulier, bel- en WhatsApp-knop. <a class="tekst-link" href="/prijzen#websites">Bekijk alles per maat</a></p>
+  <p class="noot">Prijzen excl. btw. Elke site is goed op mobiel, snel en beveiligd, met een formulier, bel- en WhatsApp-knop. <a class="tekst-link" href="/prijzen#websites">Bekijk alles per maat</a> of lees meer over een <a class="tekst-link" href="/webshop-laten-maken">webshop laten maken</a>.</p>
 </div></section>
 <section class="sectie"><div class="wrap spoor-blok">
   <h2 data-in>Van gesprek <span class="serif">naar online</span></h2>
@@ -660,6 +660,80 @@ ${vragenOpen(AUTO_FAQ, 'auto', 'Wil je dat je team erin werkt? Kijk dan bij <a c
 ${slot('Welk werk wil jij <span class="serif">nooit meer zelf doen?</span>', 'Noem één klus die elke week terugkomt. We reageren binnen 1 werkdag, meestal sneller.', '/contact?over=automatisering', 'Plan een gratis gesprek')}`,
 })
 
+// 5. Webshop laten maken (ontwerp 29-12-2026, punt 5 van het verbeterplan, go Alex op alleen een ontwerp).
+// Hoofdzoekwoord (KWFinder NL, 29-12-2026): webshop laten maken 430, KD 15. Plaatsnamen bewust niet: die termen zijn van de stadspagina's.
+// Bewust geen eigen webshop als voorbeeld: Radiant is niet openbaar (keuze Alex 07-12) en de kassa is geen webshop. De bestelpagina is getekend en zo genoemd.
+// Bewust geen termijn, aantal producten, betaalprovider of systeem: bij Maatwerk is dat allemaal "in overleg" (vault aanbod.md, lijn B).
+// Regels voor webshops: https://ondernemersplein.overheid.nl/regels-voor-online-verkoop/, acm.nl/nl/bedenktijd en de KVK (gelezen 29-12-2026).
+const WEBSHOP = '/webshop-laten-maken'
+const SHOP = maten.find(m => m.naam === 'Maatwerk')
+const WEBSHOP_FAQ = [
+  ['Wat kost een webshop laten maken?', `Bij ons vanaf ${SHOP.prijs} excl. btw. Dat is een ondergrens. Je producten, betaalwijzen, verzending en koppelingen bepalen het echte bedrag. Dat staat op papier voordat we beginnen.`],
+  ['Heb ik wel een webshop nodig?', 'Niet altijd. Wil je vooral aanvragen en telefoontjes, dan is een gewone website genoeg. Die is er vanaf €299 excl. btw. Bekijk <a href="/websites-laten-maken">website laten maken</a>.'],
+  ['Hoe lang duurt het?', 'Dat verschilt per winkel, dus hier noemen we geen termijn. De planning staat in je voorstel.'],
+  ['Kan ik zelf producten toevoegen?', 'Vertel in het gesprek wat je zelf wilt kunnen, zoals producten toevoegen of prijzen aanpassen. Dan nemen we dat mee in de bouw en in de prijs.'],
+  ['Kom ik met mijn webshop bovenaan in Google?', 'Dat kan niemand beloven. Wil je er elke maand aan werken, dan is daar een apart maandpakket voor: <a href="/vindbaar-in-google-en-ai">vindbaar in Google en AI</a>.'],
+  ['Is de webshop van mij?', 'Ja, na volledige betaling. Stop je met ons, dan leveren we op verzoek binnen 14 dagen de bestanden aan.'],
+]
+const WEBSHOP_PRIJS = [
+  ['Producten', 'Een klein, vast assortiment', 'Veel producten, met maten, kleuren en filters'],
+  ['Betalen', 'Klanten betalen meteen online', 'Ook op rekening, of met een abonnement'],
+  ['Verzenden', 'Eén tarief binnen Nederland', 'Meer landen, of een tarief per gewicht'],
+  ['Koppelingen', 'Geen, je verwerkt bestellingen zelf', 'Met je kassa, voorraad of boekhouding'],
+  ['Tekst en foto\'s', 'Liggen klaar per product', 'Moeten nog gemaakt of overgezet worden'],
+]
+const stip = n => `<span class="stip-nr" aria-hidden="true">${n}</span>`
+const webshopPagina = pagina({
+  pad: WEBSHOP, actief: 'diensten', sub: true, kopExtra: `<style>\n${readFileSync(join(D, 'css/webshop.css'), 'utf8').replace(/\r\n/g, '\n').replace(/^\/\*.*\*\/\n/, '')}</style>`,
+  titel: `Webshop laten maken op maat, vanaf ${SHOP.prijs} | AP Digital`,
+  beschrijving: `Webshop laten maken? Dat kan vanaf ${SHOP.prijs} excl. btw, met de prijs op papier vóór we beginnen. Bekijk wat de prijs bepaalt en wat je daarna betaalt.`,
+  jsonld: [kruimelLd([['Diensten', '/diensten'], ['Webshop laten maken', WEBSHOP]]), dienstLd('Webshop laten maken', 'Een webshop op maat, met een prijs op papier voordat de bouw begint.', WEBSHOP, { offers: [aanbodLd('Webshop op maat', SHOP.getal, { vanaf: true, tekst: 'Ondergrens. Producten, betaalwijzen, verzending en koppelingen bepalen de prijs in het voorstel.' })] }), faqLd(WEBSHOP_FAQ)],
+  body: `
+<section class="paginakop met-ruit">${ruit()}<div class="wrap kop-twee kop-bon">
+  <div>${terug('websites')}
+    <h1>Webshop laten <span class="serif">maken</span></h1>
+    <p class="intro">Een webshop laten maken kan bij ons vanaf ${SHOP.prijs} excl. btw. We maken hem op maat, en je krijgt de prijs op papier vóór we beginnen.</p>
+  </div>
+  <div class="bon" data-in>
+    <h2>Wat je betaalt</h2>
+    <p class="bon-kop">Eenmalig</p>
+    <dl><div class="bon-groot"><dt>Webshop bouwen</dt><dd><small>vanaf</small> ${SHOP.prijs}</dd></div></dl>
+    <p class="bon-kop">Daarna kies je</p>
+    <dl><div><dt>Online houden<span>Hosting, updates en back-ups door ons</span></dt><dd>€49 <small>per maand</small></dd></div><div><dt>Of zelf hosten<span>Wij helpen met het koppelen</span></dt><dd>€0</dd></div></dl>
+    <p class="bon-kop">Komt er los bij</p>
+    <dl><div><dt>Wijzigingen na oplevering</dt><dd>€85 <small>per uur</small></dd></div><div><dt>Domein en betaalprovider</dt><dd>apart</dd></div></dl>
+    <p class="bon-noot">Alle bedragen excl. btw.</p>
+  </div>
+</div></section>
+<section class="sectie licht" id="prijs"><div class="wrap">
+  <h2 data-in>Wat maakt een webshop <span class="serif">duurder?</span></h2>
+  <p class="onder-kop" data-in>Hoe meer de winkel moet kunnen, hoe meer werk het is. Aan deze vijf punten zie je waar jij ongeveer zit.</p>
+  <table class="klein-groot" data-in><thead><tr><td></td><th scope="col">Minder werk</th><th scope="col">Meer werk</th></tr></thead><tbody>${WEBSHOP_PRIJS.map(([k, a, b]) => `<tr><th scope="row">${k}</th><td data-kop="Minder werk">${a}</td><td data-kop="Meer werk">${b}</td></tr>`).join('')}</tbody></table>
+  <p class="noot">Dit zijn voorbeelden, geen pakketten. Ook een kleine webshop begint bij ${SHOP.prijs}. Wat er in jouw webshop zit, staat in je voorstel. Wat daarbuiten valt kost extra, en dat melden we vooraf.</p>
+</div></section>
+<section class="sectie"><div class="wrap kassa-blok">
+  <figure data-in><div class="bestel" role="img" aria-label="Getekend voorbeeld van een bestelpagina, met zes genummerde onderdelen">
+    <div aria-hidden="true">
+      <p class="bestel-titel">Je bestelling</p>
+      <div class="bestel-rij">${stip(1)}<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="10"/><path d="M18 22h24v18a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6zM42 26h3a5 5 0 0 1 0 12h-3"/></svg><div><b>Mok, 300 ml</b><small>Kleur: wit</small></div><b>€18,00</b></div>
+      <div class="bestel-som"><p><span>Verzenden</span><span>€5,00</span></p><p class="som">${stip(2)}<b>Totaal incl. btw</b><b>€23,00</b></p></div>
+      <p class="bestel-lijn">${stip(3)}<span>Bezorgd op donderdag</span></p>
+      <p class="bestel-knop">${stip(4)}<span>Bestellen en betalen</span></p>
+      <p class="bestel-lijn">${stip(5)}<span>14 dagen bedenktijd. <u>Koop ongedaan maken</u></span></p>
+      <p class="bestel-voet">${stip(6)}<span>Bedrijfsnaam, adres, KVK, btw-nummer, contact</span></p>
+    </div></div><figcaption>Een getekend voorbeeld, geen bestaande winkel.</figcaption></figure>
+  <div><h2 data-in>Wat je klant ziet <span class="serif heel">vóór hij betaalt</span></h2><p class="onder-kop" data-in>Verkoop je online aan consumenten, dan moet dit duidelijk in je winkel staan.</p></div>
+  <div class="kassa-lijst"><ol class="nummers"><li data-in><h3>Wat hij koopt</h3><p>Het product, met de maat of kleur die hij koos.</p></li><li data-in><h3>Wat het in totaal kost</h3><p>Met btw en verzendkosten erbij.</p></li><li data-in><h3>Wanneer het komt</h3><p>En hoe en waar je bezorgt.</p></li><li data-in><h3>Dat hij nu gaat betalen</h3><p>Dat staat op de knop zelf.</p></li><li data-in><h3>Hoe hij ervan af kan</h3><p>Meestal is er 14 dagen bedenktijd, met een knop om de koop ongedaan te maken.</p></li><li data-in><h3>Van wie hij koopt</h3><p>Je bedrijfsgegevens en hoe je te bereiken bent.</p></li></ol>
+    <p class="noot">Een samenvatting, geen juridisch advies. Voor sommige producten gelden andere regels. Alles staat bij <a class="tekst-link" href="https://ondernemersplein.overheid.nl/regels-voor-online-verkoop/" target="_blank" rel="noopener">Ondernemersplein</a>. Je voorwaarden en retourregels lever je zelf aan.</p></div>
+</div></section>
+<section class="sectie licht"><div class="wrap">
+  <h2 data-in>Zo komt je <span class="serif">webshop er</span></h2>
+  <ol class="tijdlijn vier"><li data-in><h3>Je vertelt wat je verkoopt</h3><p>Neem je productlijst mee, ook als die nog niet af is.</p></li><li data-in><h3>Je krijgt een voorstel</h3><p>Met wat we bouwen, de planning en de prijs. Pas na jouw akkoord beginnen we.</p></li><li data-in><h3>Wij bouwen, jij kijkt mee</h3><p>Je ziet tussendoor wat er staat.</p></li><li data-in><h3>De winkel gaat open</h3><p>Fouten in ons werk lossen we de eerste 30 dagen gratis op. Nieuwe wensen vallen daar niet onder.</p></li></ol>
+</div></section>
+${vragenOpen(WEBSHOP_FAQ, 'websites', 'Zoek je een kassa of voorraadsysteem voor je team? Kijk dan bij <a class="tekst-link" href="/apps-laten-maken">app laten maken</a>.', false)}
+${slot('Wat wil jij <span class="serif">online verkopen?</span>', 'Vertel het kort. We reageren binnen 1 werkdag, meestal sneller.', '/contact?over=webshops', 'Bespreek je webshop')}`,
+})
+
 // ---------- PRIJZEN ----------
 // Grenzen per maandpakket = het oude blok "Wat er wel en niet onder valt" (GRENS, van /vindbaar-in-google-en-ai).
 // Twee aanpassingen: de link naar /onderhoud-en-hosting wijst naar het blok Websites hieronder, en de zin over de actie
@@ -695,7 +769,7 @@ const prijzen = pagina({
 </div></section><section class="prijsblok met-ruit" id="websites">${ruit(VAK_RAND)}<div class="wrap">
   <div class="kop2" data-in><div><div class="label">Eenmalig</div><h2 style="margin-top:10px">Websites</h2></div><p>Nieuw of herdesign, zelfde prijs.</p></div>
   <div class="maten">${maatV2('Startsite', '€299', 'Online in 2 dagen.', ['Tot 3 pagina\'s', 'Teksten, foto\'s en logo lever je zelf aan', 'Vast ontwerp in jouw kleuren', '1 aanpasronde'])}${maatV2('Website', '€595', 'Wij schrijven je teksten.', ['Tot 5 pagina\'s', 'Online in 7 dagen', 'Elke pagina ingesteld op een zoekterm', '2 aanpasrondes'])}${maatV2('Bedrijfssite', '€1.250', 'Een eigen ontwerp, speciaal voor jou.', ['Tot 10 pagina\'s', 'Online in 14 dagen', 'Reviews en projecten in beeld', '3 aanpasrondes'])}${maatV2('Maatwerk', '<small>vanaf</small> €2.500', 'Voor als de site meer moet doen.', ['Webshop, boekingen, betalen of koppelingen', 'Planning in overleg'])}</div><div class="twee">${maatV2('Online houden', '€49 <small>per maand</small>', 'Wij houden je site in de lucht.', ['Hosting', 'Updates', 'Back-ups'], ' aanrader')}${maatV2('Zelf hosten', '€0', 'Je regelt hosting en domein zelf.', ['Wij helpen met het koppelen van je site', 'Updates en back-ups regel je zelf'])}</div>
-  <p class="noot">Na de bouw kies je zelf hoe je site online blijft. Wijzigingen na de oplevering doen we tegen uurtarief.</p>
+  <p class="noot">Na de bouw kies je zelf hoe je site online blijft. Wijzigingen na de oplevering doen we tegen uurtarief. Wil je online verkopen, lees dan wat de prijs bepaalt bij <a class="tekst-link" href="/webshop-laten-maken">webshop laten maken</a>.</p>
 </div></section><section class="prijsblok licht" id="apps"><div class="wrap">
   <div class="kop2" data-in><div><div class="label">Software op maat</div><h2 style="margin-top:10px">Apps</h2></div><p>Na een gratis gesprek krijg je een vaste prijs op papier, voordat we beginnen.</p></div>
   <div class="maten">${maatV2('Tool op maat', '<small>vanaf</small> €1.500', 'Een hulpmiddel voor één taak, zoals een offerte-rekenhulp of een boekingsformulier.', ['Klaar in 1 tot 2 weken', 'Beheer €99 per maand'])}${maatV2('App op maat', '<small>vanaf</small> €5.000', 'Een eigen app waar je team elke dag mee werkt, zoals uren of voorraad.', ['Klaar in 4 tot 6 weken', 'Beheer €249 per maand'])}${maatV2('Software op maat', '<small>vanaf</small> €15.000', 'Je hele bedrijf in één systeem, zoals een klantportaal met planning.', ['Planning en beheer in overleg'])}</div>
@@ -1289,7 +1363,7 @@ function oudePagina(f, { pad, actief }) {
 // De bouw schrijft deze lijst zelf in vercel.json (de overige redirects en rewrites blijven staan).
 const VERVALLEN = {
   portfolio: '/werk', 'case-casa5': '/werk', 'case-marketing-fit': '/werk', 'bb-websites': '/werk', 'case-rubens': '/werk', 'case-devide': '/werk',
-  pakketten: '/prijzen', webshops: '/prijzen', 'onderhoud-en-hosting': '/prijzen', 'restaurant-websites': '/prijzen', 'horeca-websites': '/prijzen', 'website-redesign': '/prijzen',
+  pakketten: '/prijzen', webshops: '/webshop-laten-maken', 'onderhoud-en-hosting': '/prijzen', 'restaurant-websites': '/prijzen', 'horeca-websites': '/prijzen', 'website-redesign': '/prijzen',
   'software-en-automatisering': '/diensten', websites: '/websites-laten-maken',
   over: '/contact', 'gratis-check': '/contact', 'gratis-concept': '/contact',
   blog: '/',
@@ -1302,7 +1376,7 @@ const VERVALLEN = {
 }
 // Interne links mogen preciezer dan de 301: naar het juiste blok op de nieuwe pagina.
 const LINK_PRECIES = {
-  pakketten: '/prijzen#websites', 'onderhoud-en-hosting': '/prijzen#websites', webshops: '/prijzen#websites', 'website-redesign': '/prijzen#websites',
+  pakketten: '/prijzen#websites', 'onderhoud-en-hosting': '/prijzen#websites', 'website-redesign': '/prijzen#websites',
   'software-en-automatisering': '/apps-laten-maken',
 }
 const HERLINK_LOG = {}
@@ -1358,6 +1432,7 @@ const pages = {
   'websites-laten-maken.html': websitesPagina,
   'apps-laten-maken.html': appsPagina,
   'processen-automatiseren.html': autoPagina,
+  'webshop-laten-maken.html': webshopPagina,
   'app-laten-maken-arnhem.html': appArnhem,
   '404.html': nietGevonden,
 }
@@ -1413,7 +1488,7 @@ writeFileSync(join(ROOT, 'vercel.json'), `{\n${Object.entries(vc).map(([k, v]) =
 // Sitemap: de vijf pagina's, de vier dienstpagina's, de stadspagina's, app-laten-maken-arnhem, privacy en voorwaarden.
 const indexeerbaar = Object.keys(pages).filter(f => f !== '404.html').map(f => f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''))
 const HOOFD = ['/', '/diensten', '/prijzen', '/werk', '/contact']
-const DIENSTEN = Object.values(DIENST_PAD).map(d => d[0])
+const DIENSTEN = [...Object.values(DIENST_PAD).map(d => d[0]), WEBSHOP]
 const prio = u => DIENSTEN.includes(u) ? '0.8' : u === '/' ? '1.0' : HOOFD.includes(u) ? '0.9' : /^\/(websites|app)-laten-maken-/.test(u) ? '0.7' : '0.3'
 const volgorde = u => DIENSTEN.includes(u) ? 5 + DIENSTEN.indexOf(u) / 10 : HOOFD.includes(u) ? HOOFD.indexOf(u) : /^\/(websites|app)-laten-maken-/.test(u) ? 10 : 20
 indexeerbaar.sort((a, b) => volgorde(a) - volgorde(b) || a.localeCompare(b))

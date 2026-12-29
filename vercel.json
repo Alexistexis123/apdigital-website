@@ -35,7 +35,7 @@
     { "source": "/case-rubens", "destination": "/werk", "statusCode": 301 },
     { "source": "/case-devide", "destination": "/werk", "statusCode": 301 },
     { "source": "/pakketten", "destination": "/prijzen", "statusCode": 301 },
-    { "source": "/webshops", "destination": "/prijzen", "statusCode": 301 },
+    { "source": "/webshops", "destination": "/webshop-laten-maken", "statusCode": 301 },
     { "source": "/onderhoud-en-hosting", "destination": "/prijzen", "statusCode": 301 },
     { "source": "/restaurant-websites", "destination": "/prijzen", "statusCode": 301 },
     { "source": "/horeca-websites", "destination": "/prijzen", "statusCode": 301 },
