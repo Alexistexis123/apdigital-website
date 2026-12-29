@@ -660,10 +660,10 @@ ${vragenOpen(AUTO_FAQ, 'auto', 'Wil je dat je team erin werkt? Kijk dan bij <a c
 ${slot('Welk werk wil jij <span class="serif">nooit meer zelf doen?</span>', 'Noem één klus die elke week terugkomt. We reageren binnen 1 werkdag, meestal sneller.', '/contact?over=automatisering', 'Plan een gratis gesprek')}`,
 })
 
-// 5. Webshop laten maken (ontwerp 29-12-2026, punt 5 van het verbeterplan, go Alex op alleen een ontwerp).
+// 5. Webshop laten maken (punt 5 van het verbeterplan, live sinds 29-12-2026, go Alex).
 // Hoofdzoekwoord (KWFinder NL, 29-12-2026): webshop laten maken 430, KD 15. Plaatsnamen bewust niet: die termen zijn van de stadspagina's.
 // Bewust geen eigen webshop als voorbeeld: Radiant is niet openbaar (keuze Alex 07-12) en de kassa is geen webshop. De bestelpagina is getekend en zo genoemd.
-// Prijs en grens komen uit data.mjs (webshop) en zijn een VOORSTEL: Alex moet ze nog vaststellen. Termijn, betaalprovider en systeem staan er bewust niet.
+// Prijs en grens komen uit data.mjs (webshop), go Alex 29-12-2026. Termijn, betaalprovider en systeem staan er bewust niet.
 // Regels voor webshops: https://ondernemersplein.overheid.nl/regels-voor-online-verkoop/, acm.nl/nl/bedenktijd en de KVK (gelezen 29-12-2026).
 const WEBSHOP = '/webshop-laten-maken'
 const WEBSHOP_FAQ = [
@@ -703,7 +703,7 @@ const webshopPagina = pagina({
 </div></section>
 <section class="sectie licht" id="prijs"><div class="wrap">
   <h2 data-in>Wat zit er <span class="serif">in de prijs?</span></h2>
-  <p class="onder-kop" data-in>Voor ${webshop.prijs} krijg je een winkel zoals in de eerste kolom. Heb je iets uit de tweede kolom nodig, dan kost dat extra.</p>
+  <p class="onder-kop" data-in>Dit krijg je voor ${webshop.prijs}, en dit kost extra.</p>
   <table class="klein-groot" data-in><thead><tr><td></td><th scope="col">Voor ${webshop.prijs}</th><th scope="col">Kost extra</th></tr></thead><tbody>${WEBSHOP_PRIJS.map(([k, a, b]) => `<tr><th scope="row">${k}</th><td data-kop="Voor ${webshop.prijs}">${a}</td><td data-kop="Kost extra">${b}</td></tr>`).join('')}</tbody></table>
   <p class="noot">Ook met minder producten begint een webshop bij ${webshop.prijs}. In je voorstel staat precies wat je krijgt en wat het kost. Komt er later iets bij, dan hoor je de prijs vooraf.</p>
 </div></section>

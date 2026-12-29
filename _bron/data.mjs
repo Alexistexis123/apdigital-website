@@ -6,7 +6,7 @@
 // en de onderhoudsabonnementen Brons, Zilver en Goud. Alleen wat daar als vastgesteld staat; de rijen volgen de tabel.
 // Waar de tabel "plus ..." zegt staat hier "Zoals de <vorige maat>, plus ...", zodat een kaart ook los te lezen is.
 // De actie (Startsite gratis bij een jaar maandpakket) staat sinds 13-11-2026 op de site (go Alex 13-11), zie ACTIE in build.mjs.
-// VOORSTEL 29-12-2026, nog NIET vastgesteld door Alex: een webshop heeft een eigen prijs, los van Maatwerk (dat blijft voor boekingen, betalen en koppelingen).
+// Go Alex 29-12-2026 (vault aanbod.md): een webshop heeft een eigen prijs, los van Maatwerk (dat blijft voor boekingen, betalen en koppelingen).
 // Grens: tot 25 producten met tekst en foto's van de klant, online betalen, een verzendtarief binnen Nederland, geen koppelingen.
 export const webshop = { prijs: '€1.500', getal: '1500', producten: 25 }
 export const maten = [
