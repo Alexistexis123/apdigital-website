@@ -152,6 +152,12 @@
       var onderwerp = form.dataset.onderwerp || 'Nieuwe aanvraag via AP Digital'
       data.append('subject', onderwerp)
       data.append('from_name', 'AP Digital contactformulier')
+      // Waar het formulier is ingevuld, en van welke eigen pagina iemand kwam. Alleen het pad, nooit wat achter ? staat.
+      data.append('pagina', location.pathname)
+      try {
+        var vorige = new URL(document.referrer)
+        if (vorige.host === location.host && vorige.pathname !== location.pathname) data.append('vorige_pagina', vorige.pathname)
+      } catch (e) { /* geen vorige pagina bekend */ }
       function klaar() {
         veld('formFields').style.display = 'none'
         veld('formSuccess').classList.add('visible')
