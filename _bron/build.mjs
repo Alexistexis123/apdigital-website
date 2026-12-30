@@ -17,7 +17,7 @@ const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
 const V = '19' // cache-buster inhoud.css / site.js
-const V_SITE = '20' // cache-buster site.css, los van V: zo blijven de stadspagina's en hun lastmod ongemoeid als alleen site.css wijzigt
+const V_SITE = '21' // cache-buster site.css, los van V: zo blijven de stadspagina's en hun lastmod ongemoeid als alleen site.css wijzigt
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -538,7 +538,7 @@ ${slot('Wil je weten <span class="serif">wat het kost?</span>', 'Alle prijzen st
 })
 
 // ---------- VIER DIENSTPAGINA'S (ontwerp 24-12-2026, vraag Alex: op een dienst kunnen klikken en er meer over lezen) ----------
-// Op de oude adressen. Niet in het hoofdmenu; ingang is /diensten (kop, beeld en "Lees meer"). Per pagina één volle gele knop, in het slotblok.
+// Op de oude adressen. Niet in het hoofdmenu; ingang is /diensten (kop, beeld en "Lees meer"). Per pagina twee volle gele knoppen met dezelfde tekst: in de kop en in het slotblok (go Alex 30-12-2026).
 // Bedragen komen uit data.mjs of staan gelijk op /prijzen. Bron van de feiten: vault Areas/AP Digital/aanbod.md en voorwaarden 1.4.
 // Hoofdzoekwoord per pagina (KWFinder NL, 24-12-2026): vindbaar in google 150, website laten maken 4.400, app laten maken 260,
 // processen automatiseren 90. /websites-laten-maken noemt Arnhem bewust niet in titel of h1: die term is van ARNHEM.
@@ -568,6 +568,7 @@ const vindbaar = pagina({
   <div>${terug('vindbaar')}
     <h1>Vindbaar in <span class="serif heel">Google en AI</span></h1>
     <p class="intro">Vindbaar in Google en AI worden is elke maand werk. Wij meten waar je staat, verbeteren je site en laten zien wat het deed. Vanaf €299 per maand excl. btw, elke maand opzegbaar.</p>
+    <div class="knoppen"><a class="knop" href="/contact?over=vindbaar#contactForm">Vraag de gratis check aan</a></div>
   </div>
   <div class="meting" data-in>
     <p class="meting-kop">Zo volgen we een klantvraag</p>
@@ -619,6 +620,7 @@ const websitesPagina = pagina({
   ${terug('websites')}
   <h1>Website laten <span class="serif">maken</span></h1>
   <p class="intro">Een website laten maken kan bij ons vanaf €299 excl. btw, online vanaf 2 dagen. Een herdesign kost hetzelfde als een nieuwe site.</p>
+  <div class="knoppen"><a class="knop" href="/contact?over=websites#contactForm">Bespreek je website</a></div>
   <figure class="groot-beeld">${duo('casa5-d.webp', 'casa5-m.webp', 'Website Casa Agosto Azul', { lui: false, voorrang: true })}<figcaption><b>Casa Agosto Azul</b>, vakantieappartement in de Algarve. In vier talen, met prijzen en beschikbaarheid, zodat gasten direct kunnen boeken. <a class="tekst-link" href="https://casa5.nl/" target="_blank" rel="noopener">Bekijk de site</a></figcaption></figure>
 </div></section>
 <section class="sectie licht" id="maten"><div class="wrap">
@@ -657,6 +659,7 @@ const appsPagina = pagina({
   ${terug('apps')}
   <h1>App laten maken <span class="serif">op maat</span></h1>
   <p class="intro">Een app laten maken kan bij ons vanaf €1.500 excl. btw. Je krijgt software die past op hoe jouw bedrijf werkt, met een vaste prijs op papier vóór we beginnen.</p>
+  <div class="knoppen"><a class="knop" href="/contact?over=apps#contactForm">Plan een gratis gesprek</a></div>
 </div></section>
 <section class="sectie licht" id="maten"><div class="wrap">
   <h2 data-in>Hoe groot <span class="serif">is je klus?</span></h2>
@@ -694,6 +697,7 @@ const autoPagina = pagina({
   ${terug('auto')}
   <h1>Processen automatiseren <span class="serif heel">met AI</span></h1>
   <p class="intro">Processen automatiseren betekent dat werk dat elke week terugkomt vanzelf loopt. Jij houdt de controle. De prijs krijg je op papier na een gratis gesprek.</p>
+  <div class="knoppen"><a class="knop" href="/contact?over=automatisering#contactForm">Plan een gratis gesprek</a></div>
 </div></section>
 <section class="sectie licht"><div class="wrap stroom-blok">
   <div><h2 data-in>Zo liep een rit <span class="serif">vanzelf</span></h2><p class="onder-kop" data-in>Voor verhuisbedrijf Jacobs Heteren bouwden we de Dozenrit, voor het brengen en ophalen van verhuisdozen.</p>
@@ -704,6 +708,7 @@ const autoPagina = pagina({
 <section class="sectie"><div class="wrap">
   <h2 data-in>Welk werk kan <span class="serif">vanzelf?</span></h2>
   <ul class="werk-soorten"><li data-in><h3>Overtypen</h3><p>Gegevens ophalen en koppelen tussen systemen die nu los staan.</p></li><li data-in><h3>Steeds dezelfde mail</h3><p>Mails en rapporten staan op vaste momenten klaar.</p></li><li data-in><h3>Puzzelen met de planning</h3><p>Klanten in de snelste route, met een werkbon voor onderweg.</p></li></ul>
+  <div class="knoppen"><a class="knop-rand" href="/contact?over=automatisering#contactForm">Plan een gratis gesprek</a></div>
 </div></section>
 <section class="sectie licht"><div class="wrap spoor-blok">
   <h2 data-in>Zo pakken <span class="serif">we het aan</span></h2>
@@ -877,10 +882,12 @@ const werk = pagina({
 <section class="paginakop met-ruit">${ruit(KOP_VAKJES)}<div class="wrap">
   <h1>Ons <span class="serif">werk</span></h1>
   <p class="intro">Websites voor klanten en software die we bouwden.</p>
+  <div class="knoppen"><a class="knop" href="/contact#contactForm">Neem contact op</a></div>
   <nav class="sprong" aria-label="Naar soort werk"><a href="#websites">Websites</a><a href="#software">Software</a></nav>
 </div></section>
 <section class="licht" id="websites"><div class="wrap">
   <h2 class="groep-kop">Websites</h2>${WERK_SITES.map(([id, naam, tekst, url, alleenLaptop], i) => caseV2(i % 2 === 1, alleenLaptop ? laptop(`${id}-d.webp`, `Website ${naam}`, { lui: i > 0 }) : duo(`${id}-d.webp`, `${id}-m.webp`, `Website ${naam}`, { lui: i > 0 }), 'Website', naam, tekst, url, i === 0)).join('')}
+  <div class="knoppen"><a class="knop-rand" href="/contact?over=websites#contactForm">Bespreek je website</a></div>
 </div></section>
 <section class="met-ruit" id="software">${ruit(VAK_RAND)}<div class="wrap">
   <h2 class="groep-kop">Software</h2>${WERK_SOFTWARE.map(([media, soort, naam, tekst, url, linktekst], i) => caseV2(i % 2 === 1, media, soort, naam, tekst, url || '', i === 0, linktekst)).join('')}

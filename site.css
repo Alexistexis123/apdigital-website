@@ -646,3 +646,12 @@ p{color:var(--tekst)}
   .drie-prijzen .kies,.wie.met-kies .kies{align-self:stretch}
   .dienst-knoppen .knop-rand{width:100%;text-align:center}
 }
+/* /werk: knop tussen Websites en Software, met dezelfde ruimte eronder als onder een case (30-12-2026) */
+#websites>.wrap>.knoppen{margin-top:0;padding-bottom:88px}
+@media (max-width:760px){#websites>.wrap>.knoppen{padding-bottom:64px}}
+/* Telefoon: iets minder lucht in de kop van de dienstpagina's met een knop, zodat die op 375x667 boven de cookiemelding blijft (30-12-2026) */
+@media (max-width:760px){
+  .paginakop:has(.terug):has(.knoppen){padding-top:32px}
+  .paginakop:has(.knoppen) .terug{margin-bottom:6px}
+  .paginakop:has(.terug) .knoppen{margin-top:22px}
+}
