@@ -9,6 +9,18 @@
 // Go Alex 29-12-2026 (vault aanbod.md): een webshop heeft een eigen prijs, los van Maatwerk (dat blijft voor boekingen, betalen en koppelingen).
 // Grens: tot 25 producten met tekst en foto's van de klant, online betalen, een verzendtarief binnen Nederland, geen koppelingen.
 export const webshop = { prijs: '€1.500', getal: '1500', producten: 25 }
+// Wat een bezoeker met een knop in een prijsblok kan kiezen (30-12-2026). Sleutel = ?pakket= in de link, tekst = wat zichtbaar in het
+// formulier komt en als "pakket" in de aanvraag staat, over = het onderwerp op /contact. site.js krijgt deze lijst bij de bouw.
+export const keuzes = {
+  basis: ['Maandpakket Basis', 'vindbaar'], groei: ['Maandpakket Groei', 'vindbaar'], compleet: ['Maandpakket Compleet', 'vindbaar'],
+  startsite: ['Startsite', 'websites'], website: ['Website', 'websites'], bedrijfssite: ['Bedrijfssite', 'websites'], maatwerk: ['Maatwerk website', 'websites'],
+  'nieuwe-opzet': ['Nieuwe opzet van mijn website', 'websites'], wijziging: ['Wijziging aan mijn website', 'websites'],
+  'online-houden': ['Online houden', 'websites'], 'zelf-hosten': ['Zelf hosten', 'websites'],
+  webshop: ['Webshop', 'webshops'],
+  'tool-op-maat': ['Tool op maat', 'apps'], 'app-op-maat': ['App op maat', 'apps'], 'software-op-maat': ['Software op maat', 'apps'], webapplicatie: ['Webapplicatie (App op maat)', 'apps'],
+}
+// Zonder pakket: het onderwerp van ?over=, ook zichtbaar in het formulier.
+export const onderwerpen = { vindbaar: 'Vindbaar in Google en AI', websites: 'Websites', webshops: 'Webshops', apps: 'Apps', automatisering: 'Automatiseringen' }
 export const maten = [
   { naam: 'Startsite', prijs: '€299', getal: '299', kop: 'Online in 2 dagen.',
     rijen: [['Pagina\'s', 'Tot 3'], ['Online in', '2 dagen'], ['Teksten', 'Lever je zelf aan, met foto\'s en logo'], ['Ontwerp', 'Vast ontwerp in jouw kleuren en logo'], ['Vindbaarheid', 'Basis: titel en omschrijving'], ['Erbij', 'Formulier, bel- en WhatsApp-knop'], ['Aanpasrondes', '1']] },

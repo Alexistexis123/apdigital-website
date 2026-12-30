@@ -43,7 +43,7 @@
   var bol = document.querySelector('.wa-bol')
   if (bol) {
     // Ook de bel-, WhatsApp- en mailregels; op smalle telefoons (onder 360) ook de introzin naast een kop (09-12-2026).
-    var knoppen = null, lijst = function () { return [].slice.call(document.querySelectorAll('.knop, .knop-2, button[type=submit], input:not([type=hidden]):not(.hp), textarea, .wissel-stip, .contact-regels a, .direct a' + (innerWidth < 360 ? ', .kop2>p' : ''))) }
+    var knoppen = null, lijst = function () { return [].slice.call(document.querySelectorAll('.knop, .knop-2, .knop-rand, button[type=submit], input:not([type=hidden]):not(.hp), textarea, .wissel-stip, .contact-regels a, .direct a' + (innerWidth < 360 ? ', .kop2>p' : ''))) }
     var bezig = false
     function check() {
       bezig = false
@@ -112,6 +112,8 @@
   if (form) {
     var q = new URLSearchParams(location.search)
     var over = q.get('over')
+    // Vóór het invullen onthouden: bij een verborgen veld verandert defaultValue mee met value.
+    var lfOud = (document.getElementById('looking_for') || {}).value || ''
     if (over) {
       form.querySelectorAll('input[name=over]').forEach(function (i) { if (i.value === over) i.checked = true })
       var lf0 = document.getElementById('looking_for'); if (lf0 && !lf0.value && !form.querySelector('input[name=over]')) lf0.value = over
@@ -128,7 +130,35 @@
       form.dataset.onderwerp = vooraf[1]
       if (tekst0 && !tekst0.value) tekst0.value = vooraf[2]
     }
-    ;['pakket', 'abo'].forEach(function (k) { var v = q.get(k), el = document.getElementById(k); if (v && el) el.value = v })
+    var abo = q.get('abo'), aboVeld = document.getElementById('abo')
+    if (abo && aboVeld) aboVeld.value = abo
+    // Vanuit een knop in een prijsblok (?pakket=groei) of bij een dienst (?over=apps): de keuze staat zichtbaar boven het formulier en
+    // gaat mee in de aanvraag (pakket, looking_for). Alleen keuzes uit de lijst in _bron/data.mjs, de bouw zet ze hier neer.
+    var KEUZES = /*KEUZES*/{}, ONDERWERPEN = /*ONDERWERPEN*/{}
+    var uit = function (lijst, k) { return Object.prototype.hasOwnProperty.call(lijst, k) ? lijst[k] : '' }
+    var gekozen = uit(KEUZES, (q.get('pakket') || '').trim().toLowerCase().replace(/\s+/g, '-'))
+    var onderwerp0 = uit(ONDERWERPEN, over), pakketVeld = document.getElementById('pakket'), velden = document.getElementById('formFields')
+    if ((gekozen || onderwerp0) && velden && pakketVeld) {
+      var lf2 = document.getElementById('looking_for')
+      pakketVeld.value = gekozen
+      if (onderwerp0 && lf2) lf2.value = onderwerp0
+      var blok0 = document.createElement('div'), naam0 = document.createElement('p'), label0 = document.createElement('small'), weg0 = document.createElement('button')
+      blok0.className = 'gekozen'
+      label0.textContent = gekozen ? 'Je keuze' : 'Je vraag gaat over'
+      naam0.appendChild(label0)
+      naam0.appendChild(document.createTextNode(gekozen || onderwerp0))
+      weg0.type = 'button'
+      weg0.textContent = 'Weghalen'
+      weg0.addEventListener('click', function () {
+        pakketVeld.value = ''
+        if (lf2) lf2.value = lfOud
+        blok0.remove()
+        document.getElementById('name').focus()
+      })
+      blok0.appendChild(naam0)
+      blok0.appendChild(weg0)
+      velden.insertBefore(blok0, velden.firstChild)
+    }
     var veld = function (id) { return document.getElementById(id) }
     var fout = function (el, aan) { el.closest('.veld').classList.toggle('fout', aan) }
     form.addEventListener('submit', function (e) {

@@ -458,3 +458,34 @@ p{color:var(--tekst)}
   .werk-soorten li{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){.beeld-link{transition:none}}
+/* Knop in elk prijsblok (30-12-2026): kies() in build.mjs. Onderaan het blok, in een rij op dezelfde hoogte. */
+.kies{text-align:center}
+.knop.kies{font-size:16px;padding:15px 26px}
+.maat.aanrader .kies{margin-bottom:-1px}
+.contact #contactForm{scroll-margin-top:32px}
+.licht .knop-rand{border-color:var(--inkt);color:var(--inkt)}
+.licht .knop-rand:hover{background:var(--geel);border-color:var(--geel)}
+.licht .trede-3 .knop-rand{border-color:var(--geel);color:var(--geel)}
+.licht .trede-3 .knop-rand:hover{color:var(--zwart)}
+.maat .kies{margin-top:auto;padding-left:16px;padding-right:16px}
+.maat>:nth-last-child(2){margin-bottom:26px}
+.trede .kies{margin-top:22px;padding-left:16px;padding-right:16px}
+.drie-prijzen>div,.wie.met-kies>div{display:flex;flex-direction:column;align-items:flex-start}
+.drie-prijzen>div>:nth-last-child(2),.wie.met-kies>div>:nth-last-child(2){margin-bottom:24px}
+.drie-prijzen .kies,.wie.met-kies .kies{margin-top:auto;min-width:200px}
+.maat-rijen li{grid-template-columns:minmax(0,1fr) 176px 160px 182px;gap:24px}
+.maat-rijen .kies{padding-left:12px;padding-right:12px}
+.winkelprijs .kies{display:block;margin-top:24px}
+.dienst-knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:22px}
+.dienst .dienst-knoppen .lees{margin-top:0}
+@media (max-width:1000px){
+  .maat-rijen li{grid-template-columns:minmax(0,1fr) 190px 200px}
+  .maat-rijen li>.kies{grid-column:1/-1;justify-self:start;min-width:200px}
+  .maat .kies,.trede .kies{font-size:15px;padding-left:6px;padding-right:6px}
+}
+@media (max-width:760px){
+  .maat-rijen li{grid-template-columns:minmax(0,1fr) auto}
+  .maat-rijen li>.kies{justify-self:stretch;margin-top:8px}
+  .drie-prijzen .kies,.wie.met-kies .kies{align-self:stretch}
+  .dienst-knoppen .knop-rand{width:100%;text-align:center}
+}

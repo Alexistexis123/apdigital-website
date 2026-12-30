@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { projecten, pijlers, team, webshop, maten, startsite, onlineHouden, zelfHosten, hoofd, naDeBouw, appMaten, appBelofte, appGrens } from './data.mjs'
+import { keuzes, onderwerpen, projecten, pijlers, team, webshop, maten, startsite, onlineHouden, zelfHosten, hoofd, naDeBouw, appMaten, appBelofte, appGrens } from './data.mjs'
 import stedenEigen from './steden-eigen.mjs'
 
 const D = dirname(fileURLToPath(import.meta.url))
@@ -16,8 +16,8 @@ const ROOT = join(D, '..')
 const OUD = join(D, 'oud')
 const SITE = 'https://apdigital.nl'
 const VANDAAG = process.env.BOUWDATUM || new Date().toISOString().slice(0, 10)
-const V = '18' // cache-buster inhoud.css / site.js
-const V_SITE = '19' // cache-buster site.css, los van V: zo blijven de stadspagina's en hun lastmod ongemoeid als alleen site.css wijzigt
+const V = '19' // cache-buster inhoud.css / site.js
+const V_SITE = '20' // cache-buster site.css, los van V: zo blijven de stadspagina's en hun lastmod ongemoeid als alleen site.css wijzigt
 const steden = JSON.parse(readFileSync(join(D, 'steden.json'), 'utf8'))
 const oud = f => readFileSync(join(OUD, f), 'utf8')
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -26,6 +26,14 @@ const kaal = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 const TEL = '06 1416 0265', TEL_HREF = 'tel:+31614160265', MAIL = 'info@apdigital.nl'
 const WA = (t = 'Hoi AP Digital, ik heb een vraag.') => `https://wa.me/31614160265?text=${encodeURIComponent(t)}`
 // Linkdoelen op de stadspagina's en app-laten-maken-arnhem: de vier dienstpagina's (go Alex 27-12-2026), niet de blokken op /diensten.
+// Knop in een prijsblok: naar het formulier met de keuze ingevuld (site.js, 3). Zonder `pagina` naar /contact, met `pagina` naar het
+// formulier op die (plaats)pagina zelf, zodat de plaats meekomt. De lijst met keuzes staat in data.mjs.
+const kies = (sleutel, { tekst, pagina = '', klasse = 'knop-rand' } = {}) => {
+  const k = keuzes[sleutel]
+  if (!k) throw new Error(`onbekende keuze: ${sleutel}`)
+  return `<a class="${klasse} kies" href="${pagina ? `${pagina}?pakket=${sleutel}` : `/contact?over=${k[1]}&amp;pakket=${sleutel}`}#contactForm">${tekst || (sleutel === 'maatwerk' ? 'Bespreek je plan' : `Kies ${k[0].replace('Maandpakket ', '')}`)}</a>`
+}
+const sleutelVan = naam => naam.toLowerCase().replace(/ /g, '-')
 const P = { websites: '/websites-laten-maken', apps: '/apps-laten-maken', automatisering: '/processen-automatiseren' }
 const T1 = '/vindbaar-in-google-en-ai', T2 = '/apps-laten-maken', CHECK = '/contact'
 
@@ -502,9 +510,10 @@ const WERKWIJZE = [
 ]
 // Titel, beeld en "Lees meer" gaan naar de eigen dienstpagina (24-12-2026). Het beeld is een dubbele link: niet in de tabvolgorde.
 const DIENST_PAD = { vindbaar: ['/vindbaar-in-google-en-ai', 'vindbaar in Google en AI'], websites: ['/websites-laten-maken', 'websites'], apps: ['/apps-laten-maken', 'apps'], auto: ['/processen-automatiseren', 'automatiseringen met AI'] }
+const DIENST_CONTACT = { vindbaar: ['vindbaar', 'Bespreek je vindbaarheid'], websites: ['websites', 'Bespreek je website'], apps: ['apps', 'Bespreek je app'], auto: ['automatisering', 'Bespreek je automatisering'] }
 const dienst = (id, licht, om, ico, kop, intro, punten, prijs, beeld, onder) => `
 <section class="${licht ? 'licht' : 'met-ruit'}">${licht ? '' : ruit(VAK_RAND)}<div class="wrap"><div class="dienst${om ? ' om' : ''}" id="${id}">
-    <div class="tekst" data-in><span class="ico">${ico}</span><h2><a href="${DIENST_PAD[id][0]}">${kop}</a></h2><p class="intro">${intro}</p><ul>${punten.map(p => `<li>${p}</li>`).join('')}</ul><p class="prijs">${prijs}</p><p class="lees"><a class="tekst-link" href="${DIENST_PAD[id][0]}">Lees meer<span class="vo"> over ${DIENST_PAD[id][1]}</span></a></p></div>
+    <div class="tekst" data-in><span class="ico">${ico}</span><h2><a href="${DIENST_PAD[id][0]}">${kop}</a></h2><p class="intro">${intro}</p><ul>${punten.map(p => `<li>${p}</li>`).join('')}</ul><p class="prijs">${prijs}</p><div class="dienst-knoppen"><a class="knop-rand" href="/contact?over=${DIENST_CONTACT[id][0]}#contactForm">${DIENST_CONTACT[id][1]}</a><p class="lees"><a class="tekst-link" href="${DIENST_PAD[id][0]}">Lees meer<span class="vo"> over ${DIENST_PAD[id][1]}</span></a></p></div></div>
     <figure class="voorbeeld" data-in><a class="beeld-link" href="${DIENST_PAD[id][0]}" tabindex="-1" aria-hidden="true">${beeld}</a><figcaption>${onder}</figcaption></figure>
   </div></div></section>`
 const diensten = pagina({
@@ -584,7 +593,7 @@ const vindbaar = pagina({
 </div></section>
 <section class="sectie" id="prijs"><div class="wrap">
   <h2 data-in>Wat het kost <span class="serif">per maand</span></h2>
-  <div class="drie-prijzen" data-in>${[['Basis', '€299', 'Tot 8 pagina\'s, 15 klantvragen gevolgd'], ['Groei', '€499', 'Tot 15 pagina\'s, 30 klantvragen, en we volgen je concurrenten'], ['Compleet', '€799', 'Tot 30 pagina\'s, 60 klantvragen, en we volgen je concurrenten']].map(([n, p, t]) => `<div><h3>${n}</h3><p class="bedrag">${p}</p><p>${t}</p></div>`).join('')}</div>
+  <div class="drie-prijzen" data-in>${[['Basis', '€299', 'Tot 8 pagina\'s, 15 klantvragen gevolgd'], ['Groei', '€499', 'Tot 15 pagina\'s, 30 klantvragen, en we volgen je concurrenten'], ['Compleet', '€799', 'Tot 30 pagina\'s, 60 klantvragen, en we volgen je concurrenten']].map(([n, p, t]) => `<div><h3>${n}</h3><p class="bedrag">${p}</p><p>${t}</p>${kies(sleutelVan(n))}</div>`).join('')}</div>
   <p class="noot">Per maand, excl. btw. Pagina's zijn nieuw of verbeterd. <a class="tekst-link" href="/prijzen#vindbaar">Bekijk precies wat erin zit</a></p>
 </div></section>
 ${vragenOpen(VINDBAAR_FAQ, 'vindbaar', '')}
@@ -614,7 +623,7 @@ const websitesPagina = pagina({
 </div></section>
 <section class="sectie licht" id="maten"><div class="wrap">
   <h2 data-in>Kies de maat <span class="serif">die past</span></h2>
-  <ul class="maat-rijen">${maten.map(m => `<li data-in><div><h3>${m.naam}</h3><p>${MAAT_ZIN[m.naam]}</p></div><p class="tijd">${m.vanaf ? 'Planning in overleg' : `Online in ${m.rijen[1][1]}`}</p><p class="bedrag">${m.vanaf ? '<small>vanaf</small> ' : ''}${m.prijs}</p></li>`).join('')}</ul>
+  <ul class="maat-rijen">${maten.map(m => `<li data-in><div><h3>${m.naam}</h3><p>${MAAT_ZIN[m.naam]}</p></div><p class="tijd">${m.vanaf ? 'Planning in overleg' : `Online in ${m.rijen[1][1]}`}</p><p class="bedrag">${m.vanaf ? '<small>vanaf</small> ' : ''}${m.prijs}</p>${kies(sleutelVan(m.naam))}</li>`).join('')}</ul>
   <p class="noot">Prijzen excl. btw. Elke site is goed op mobiel, snel en beveiligd, met een formulier, bel- en WhatsApp-knop. <a class="tekst-link" href="/prijzen#websites">Bekijk alles per maat</a> of lees meer over een <a class="tekst-link" href="/webshop-laten-maken">webshop laten maken</a>, vanaf €1.500.</p>
 </div></section>
 <section class="sectie"><div class="wrap spoor-blok">
@@ -623,7 +632,7 @@ const websitesPagina = pagina({
 </div></section>
 <section class="sectie licht"><div class="wrap">
   <h2 data-in>En als hij <span class="serif">online staat?</span></h2>
-  <div class="wie"><div data-in><h3>Online houden</h3><p>Voor €49 per maand excl. btw regelen we hosting, updates en back-ups.</p></div><div data-in><h3>Zelf hosten</h3><p>Je kiest zelf een hostingpartij en wij helpen met het koppelen. Dan betaal je ons geen maandbedrag.</p></div></div>
+  <div class="wie met-kies"><div data-in><h3>Online houden</h3><p>Voor €49 per maand excl. btw regelen we hosting, updates en back-ups.</p>${kies('online-houden')}</div><div data-in><h3>Zelf hosten</h3><p>Je kiest zelf een hostingpartij en wij helpen met het koppelen. Dan betaal je ons geen maandbedrag.</p>${kies('zelf-hosten')}</div></div>
   <p class="noot">Het domein regelen we apart. Wijzigingen na de oplevering kosten ${UUR}. Wil je ook elke maand beter gevonden worden, kijk dan bij <a class="tekst-link" href="/vindbaar-in-google-en-ai">vindbaar in Google en AI</a>. Staat je site bij ons, dan zit Online houden daar bij in.</p>
 </div></section>
 ${vragenOpen(WEBSITE_FAQ, 'websites', 'Zit je in de buurt? Bekijk wat we bouwden bij <a class="tekst-link" href="/websites-laten-maken-arnhem">website laten maken in Arnhem</a>.', false)}
@@ -651,7 +660,7 @@ const appsPagina = pagina({
 </div></section>
 <section class="sectie licht" id="maten"><div class="wrap">
   <h2 data-in>Hoe groot <span class="serif">is je klus?</span></h2>
-  <div class="trap">${appMaten.map((m, i) => `<div class="trede trede-${i + 1}" data-in><h3>${m.naam}</h3><p>${APP_MAAT[m.naam]}</p><p class="bedrag"><small>vanaf</small> ${m.prijs}</p><p class="klein">${i < 2 ? `Klaar in ${m.rijen[2][1]}, daarna beheer voor ${m.rijen[3][1]} per maand` : 'Planning en beheer in overleg'}</p></div>`).join('')}</div>
+  <div class="trap">${appMaten.map((m, i) => `<div class="trede trede-${i + 1}" data-in><h3>${m.naam}</h3><p>${APP_MAAT[m.naam]}</p><p class="bedrag"><small>vanaf</small> ${m.prijs}</p><p class="klein">${i < 2 ? `Klaar in ${m.rijen[2][1]}, daarna beheer voor ${m.rijen[3][1]} per maand` : 'Planning en beheer in overleg'}</p>${kies(sleutelVan(m.naam))}</div>`).join('')}</div>
   <p class="noot">Prijzen excl. btw. Wat buiten de afgesproken opdracht valt kost extra, en dat melden we vooraf.</p>
 </div></section>
 <section class="sectie"><div class="wrap">
@@ -743,6 +752,7 @@ const webshopPagina = pagina({
     <h2>Dit komt er los bij</h2>
     <ul><li><b>Online houden</b> €49 per maand voor hosting, updates en back-ups. Zelf hosten mag ook.</li><li><b>Wijzigingen na oplevering</b> €85 per uur.</li><li><b>Domein en betaaldienst</b> Die betaal je apart.</li></ul>
     <p class="noot">Alle bedragen excl. btw.</p>
+    ${kies('webshop')}
   </div>
 </div></section>
 <section class="sectie licht" id="prijs"><div class="wrap">
@@ -789,7 +799,7 @@ const PRIJS_FAQ = [
   ['Kan ik een maandpakket opzeggen?', zonderActie('Ja, elke maand, met een maand opzegtermijn. Er is geen minimale looptijd. Alleen bij de actie met de gratis Startsite leg je het pakket een jaar vast.')],
   ['Wat als ik na de oplevering iets wil veranderen?', `De eerste 30 dagen na oplevering lossen we fouten in wat we bouwden gratis op. Nieuwe wensen vallen daar niet onder. ${WIJZIGINGEN} Dat geldt ook als je Online houden hebt. We zeggen vooraf hoeveel uur we verwachten.`],
 ]
-const maatV2 = (naam, bedrag, wat, punten, extra = '') => `<div class="maat${extra}" data-in>${extra.includes('aanrader') ? '<span class="markering">Onze aanrader</span>' : ''}<h3>${naam}</h3><div class="bedrag">${bedrag}</div><p class="wat">${wat}</p><ul>${punten.map(p => `<li>${p}</li>`).join('')}</ul></div>`
+const maatV2 = (naam, bedrag, wat, punten, extra = '') => `<div class="maat${extra}" data-in>${extra.includes('aanrader') ? '<span class="markering">Onze aanrader</span>' : ''}<h3>${naam}</h3><div class="bedrag">${bedrag}</div><p class="wat">${wat}</p><ul>${punten.map(p => `<li>${p}</li>`).join('')}</ul>${kies(sleutelVan(naam), extra.includes('aanrader') ? { klasse: 'knop' } : {})}</div>`
 const prijzen = pagina({
   pad: '/prijzen', actief: 'prijzen',
   titel: 'Prijzen: maandpakketten, websites en apps | AP Digital',
@@ -818,7 +828,7 @@ const prijzen = pagina({
   <div class="kop2" data-in><div><div class="label">Op aanvraag</div><h2 style="margin-top:10px">Automatiseringen met AI</h2></div><p>Een automatisering kan heel klein of heel groot zijn, daarom werken we hier zonder pakketten.</p></div>
   <div class="auto-kaart" data-in>
     <div><h3>Voorbeelden van wat we automatiseren</h3><ul><li>Klanten uit je planning in de snelste route zetten, met een werkbon voor de chauffeur. Zoals de Dozenrit die we voor een verhuisbedrijf bouwden.</li><li>Gegevens ophalen en koppelen tussen systemen die nu los staan.</li><li>Mails en rapporten die op vaste momenten klaarstaan, met een moment waarop jij kijkt of goedkeurt.</li></ul></div>
-    <div class="auto-prijs"><div class="bedrag">Prijs na een gratis gesprek</div><p>Je krijgt de prijs op papier, vóór we beginnen.</p><a class="knop-rand" href="/contact?over=automatisering">Vraag een prijs aan</a></div>
+    <div class="auto-prijs"><div class="bedrag">Prijs na een gratis gesprek</div><p>Je krijgt de prijs op papier, vóór we beginnen.</p><a class="knop-rand" href="/contact?over=automatisering#contactForm">Vraag een prijs aan</a></div>
   </div>
 </div></section>
 <section class="prijsblok licht" id="vragen"><div class="wrap">
@@ -1057,6 +1067,7 @@ const KAART_STIJL = `<style>
 .prijstabel th{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grijs);font-weight:500}
 .prijstabel td:first-child{font-weight:600;color:var(--wit)}
 .prijstabel .bedrag{white-space:nowrap;font-weight:600;color:var(--wit)}
+.prijstabel td{vertical-align:middle}.prijstabel .kies-cel{text-align:right;padding-right:0}.prijstabel .kies{justify-content:center;min-width:158px;box-sizing:border-box;white-space:nowrap}
 .prijs-onder{margin:16px 0 0;font-size:14.5px;color:var(--tekst)}
 .werkgebied{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}
 #kaart{position:relative;z-index:0;isolation:isolate;height:400px;border-radius:18px;overflow:hidden;background:#E8E6DF;border:1px solid var(--lijn-2)}
@@ -1072,7 +1083,8 @@ const KAART_STIJL = `<style>
 .review-arnhem blockquote{margin:12px 0;font-size:19px;line-height:1.55;color:var(--wit)}
 .review-arnhem figcaption{font-size:14px;color:var(--grijs)}
 @media (max-width:900px){.werkgebied,.vraag-lijst{grid-template-columns:1fr}#kaart{height:320px}}
-@media (max-width:640px){.regio-werk{grid-template-columns:1fr}.prijstabel .verberg{display:none}.prijstabel{font-size:14px}.prijstabel th,.prijstabel td{padding:10px 5px;white-space:nowrap}}
+@media (max-width:640px){.regio-werk{grid-template-columns:1fr}.prijstabel .verberg{display:none}.prijstabel{font-size:14px}.prijstabel th,.prijstabel td{padding:10px 5px;white-space:nowrap}
+.prijstabel,.prijstabel thead,.prijstabel tbody{display:block}.prijstabel tr{display:grid;grid-template-columns:1.2fr 1.25fr 1fr 1fr;border-bottom:1px solid var(--lijn-2)}.prijstabel th,.prijstabel td{border-bottom:0}.prijstabel thead .kies-cel{display:none}.prijstabel tbody .kies-cel{grid-column:1/-1;padding:4px 0 16px}.prijstabel .kies{display:flex}}
 </style>`
 // Kaart laadt pas als hij in beeld komt (Leaflet zelf gehost in /kaart/, OSM-tegels met grijsfilter, zie naslag lesson_kaart_tiles_carto_sleutel).
 // Op een touchscherm niet slepen met één vinger (anders blijft de pagina hangen), wel de zoomknoppen.
@@ -1112,7 +1124,7 @@ function arnhemPagina(s) {
 
 <section class="sectie smal licht" id="prijzen"><div class="wrap">
   <div class="sectie-kop"><div><div class="label">Prijzen</div><h2 style="margin-top:12px">${s.prijs.kop}</h2></div><a class="knop-2" href="/prijzen#websites">Alle prijzen</a></div>
-  <table class="prijstabel"><thead><tr><th>Maat</th><th>Prijs</th><th>Pagina's</th><th>Online in</th><th class="verberg">Teksten</th></tr></thead><tbody>${maten.map(m => `<tr><td>${m.naam}</td><td class="bedrag">${m.vanaf ? 'vanaf ' : ''}${m.prijs}</td><td>${m.rijen[0][1]}</td><td>${m.rijen[1][1]}</td><td class="verberg">${m.rijen[2][1]}</td></tr>`).join('')}</tbody></table>
+  <table class="prijstabel"><thead><tr><th>Maat</th><th>Prijs</th><th>Pagina's</th><th>Online in</th><th class="verberg">Teksten</th><td class="kies-cel"></td></tr></thead><tbody>${maten.map(m => `<tr><td>${m.naam}</td><td class="bedrag">${m.vanaf ? 'vanaf ' : ''}${m.prijs}</td><td>${m.rijen[0][1]}</td><td>${m.rijen[1][1]}</td><td class="verberg">${m.rijen[2][1]}</td><td class="kies-cel">${kies(sleutelVan(m.naam), { pagina: ARNHEM, klasse: 'knop-2' })}</td></tr>`).join('')}</tbody></table>
   <p class="prijs-onder">Prijzen excl. btw, vast vooraf. Een herdesign kost hetzelfde als een nieuwe site. ${naDeBouw.keuze} ${naDeBouw.inPakket}</p>
 </div></section>
 
@@ -1159,7 +1171,7 @@ ${vindbaarBlok}
 // ---------- VIER STADSPAGINA'S MET EIGEN OPBOUW (go Alex 27-12-2026): Amstelveen, Doetinchem, Apeldoorn, Veenendaal ----------
 // Teksten, blokken en eigen stijl staan in steden-eigen.mjs. Opmaak van de dienstpagina's (site.css); wat alleen hier nodig is staat in de
 // pagina zelf, zodat site.css en dus de andere pagina's gelijk blijven. Bovenaan een volle gele knop naar het formulier (wens Alex 27-12-2026), alleen op deze vier; de dienstpagina's houden de randknop.
-const EIGEN = stedenEigen({ duo, webshop, maten, appMaten, WERK: WERK_SITES, UUR })
+const EIGEN = stedenEigen({ kies, duo, webshop, maten, appMaten, WERK: WERK_SITES, UUR })
 function stadEigen(s, e) {
   const waTekst = `Hoi AP Digital, ik wil een website laten maken in ${s.naam}.`
   const naam = `Website laten maken in ${s.naam}`
@@ -1459,7 +1471,10 @@ function cssFilter(css) {
 const cssLees = f => readFileSync(join(D, f), 'utf8')
 writeFileSync(join(ROOT, 'site.css'), `/* AP Digital, ontwerp v2 (07-12-2026). Gegenereerd door _bron/build.mjs, niet met de hand bewerken. */\n${cssLees('css/fonts.css')}\n${cssLees('css/basis.css')}\n${cssLees('css/v2.css')}`)
 writeFileSync(join(ROOT, 'inhoud.css'), `/* AP Digital, stadspagina's en juridisch (07-12-2026). Gegenereerd door _bron/build.mjs, niet met de hand bewerken. */\n${cssLees('css/fonts.css')}\n${cssLees('css/basis.css')}\n${cssFilter(cssLees('oud-site.css'))}\n${cssLees('css/inhoud-licht.css')}`)
-writeFileSync(join(ROOT, 'site.js'), cssLees('site.js'))
+// De keuzes uit data.mjs gaan bij de bouw in site.js, zodat knop en formulier uit dezelfde lijst komen.
+const SITE_JS = cssLees('site.js')
+if (SITE_JS.split('/*KEUZES*/{}').length !== 2 || SITE_JS.split('/*ONDERWERPEN*/{}').length !== 2) throw new Error('site.js: plek voor de keuzes niet gevonden')
+writeFileSync(join(ROOT, 'site.js'), SITE_JS.replace('/*KEUZES*/{}', JSON.stringify(Object.fromEntries(Object.entries(keuzes).map(([k, v]) => [k, v[0]])))).replace('/*ONDERWERPEN*/{}', JSON.stringify(onderwerpen)))
 
 // ---------- schrijven ----------
 const pages = {
@@ -1511,6 +1526,11 @@ for (const [f, html] of Object.entries(pages)) {
     if (anker && doel && !doel.includes(`id="${anker}"`)) { console.warn(`ANKER WEG: ${f} -> ${href}`); dood++ }
   }
   for (const [, anker] of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${anker}"`)) { console.warn(`ANKER WEG: ${f} -> #${anker}`); dood++ }
+}
+// Elke knop met een keuze moet een bekende keuze hebben en uitkomen op een pagina met het formulier.
+for (const [f, html] of Object.entries(pages)) for (const [, pad, vraag] of html.matchAll(/href="(\/[^"?#]*)\?([^"#]*)#contactForm"/g)) {
+  const q = new URLSearchParams(vraag.replace(/&amp;/g, '&')), pk = q.get('pakket')
+  if ((pk && !keuzes[pk]) || !pages[pad.slice(1) + '.html']?.includes('id="contactForm"')) { console.warn(`KEUZE KLOPT NIET: ${f} -> ${pad}?${vraag}`); dood++ }
 }
 if (dood) throw new Error(`${dood} dode interne links`)
 
